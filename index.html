@@ -496,6 +496,116 @@
       overflow-y: auto;
       margin: 0 auto;
     }
+
+    /* v5 cognitive-psychology components */
+    .hook-box {
+      background: var(--content);
+      border-left: 3px solid var(--teal);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--fg);
+    }
+    .analogy-box {
+      background: var(--sky-soft);
+      border: 1px solid var(--card-border);
+      border-left: 3px solid var(--sky);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--fg);
+    }
+    .sprint-head {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mini-rail {
+      height: 5px;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--content);
+      overflow: hidden;
+    }
+    .mini-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), var(--sage));
+      transition: width 0.3s ease;
+    }
+    .jump-calc-card {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .jump-calc-card:active { transform: scale(0.99); }
+    .contrast-card {
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .contrast-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .contrast-side {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 9px;
+      padding: 7px 8px;
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--fg);
+    }
+    .leitner-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .leitner-btn {
+      min-height: 46px;
+      padding: 6px 6px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+    }
+    .leitner-btn:active { transform: scale(0.97); }
+    .link-btn {
+      border: 0;
+      background: transparent;
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      padding: 2px 0;
+    }
   </style>
 </head>
 <body>
@@ -506,7 +616,7 @@
           <div class="brand-icon">陶</div>
           <div style="min-width:0;">
             <div style="font-size:15px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">陶瓷工艺学</div>
-            <div id="topProgressText" style="font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;">已掌握 0 / 39</div>
+            <div id="topProgressText" style="font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;">已掌握 0 / 40</div>
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
@@ -530,11 +640,14 @@
         </div>
       </div>
 
-      <!-- TAB 1: 36 ZERO-DUPLICATION KNOWLEDGE UNITS -->
+      <!-- TAB 1: 37 ZERO-DUPLICATION KNOWLEDGE UNITS (COGNITIVE SCAFFOLDING) -->
       <section id="tab-bank" class="stack-col">
         <div class="intuition-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:9px 11px;">
-          <span style="color:var(--muted);">同一考点已去重合并；标明「可考形式」，无论出成哪种题型都能一套通吃。</span>
-          <button type="button" class="pill-btn" style="min-height:30px;padding:0 10px;border-color:var(--terra);color:var(--terra);" onclick="openMnemonicModal()">总口诀</button>
+          <span style="color:var(--muted);line-height:1.45;">已按<strong style="color:var(--fg);">认知心理学</strong>分级轻背：默认先记一句话核心，想看展开再点开。</span>
+          <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+            <button id="compactToggleBtn" type="button" class="pill-btn active-teal" style="min-height:30px;padding:0 10px;" onclick="toggleCompactMode()">极简</button>
+            <button type="button" class="pill-btn" style="min-height:30px;padding:0 9px;border-color:var(--terra);color:var(--terra);" onclick="openMnemonicModal('mnemonic')">口诀·防串词</button>
+          </div>
         </div>
 
         <div id="searchWrap" class="hidden">
@@ -549,10 +662,11 @@
           </span>
         </div>
 
-        <!-- Dual View Switch -->
-        <div class="seg-group">
-          <button id="viewChapterBtn" type="button" class="seg-btn on-teal" onclick="setViewMode('chapter')">按章节主线背</button>
-          <button id="viewFormatBtn" type="button" class="seg-btn" onclick="setViewMode('format')">按可能题型筛</button>
+        <!-- 3-Way View Switch -->
+        <div class="seg-group-3">
+          <button id="viewSprintBtn" type="button" class="seg-btn on-teal" onclick="setViewMode('sprint')">科学冲刺</button>
+          <button id="viewChapterBtn" type="button" class="seg-btn" onclick="setViewMode('chapter')">按章节</button>
+          <button id="viewFormatBtn" type="button" class="seg-btn" onclick="setViewMode('format')">按题型</button>
         </div>
 
         <div id="primaryFilterStrip" class="h-scroll no-scrollbar"></div>
@@ -599,17 +713,20 @@
         <div id="diagramsGallery" class="stack-col"></div>
       </section>
 
-      <!-- TAB 4: SWIPEABLE FLASHCARDS (39 UNIFIED UNITS) -->
+      <!-- TAB 4: SWIPEABLE FLASHCARDS (40 UNIFIED UNITS + LEITNER SPACING) -->
       <section id="tab-flashcard" class="stack-col hidden">
         <div class="row-between" style="gap:6px;">
           <div class="h-scroll no-scrollbar" style="flex:1;min-width:0;">
-            <button type="button" class="pill-btn fc-chip" data-fc="all" onclick="setFlashcardFilter('all')">全部39</button>
+            <button type="button" class="pill-btn fc-chip" data-fc="all" onclick="setFlashcardFilter('all')">全部40</button>
+            <button type="button" class="pill-btn fc-chip" data-fc="s1" onclick="setFlashcardFilter('s1')">1阶速通</button>
+            <button type="button" class="pill-btn fc-chip" data-fc="s2" onclick="setFlashcardFilter('s2')">2阶核心</button>
+            <button type="button" class="pill-btn fc-chip" data-fc="s3" onclick="setFlashcardFilter('s3')">3阶补漏</button>
+            <button type="button" class="pill-btn fc-chip" data-fc="term" onclick="setFlashcardFilter('term')">可考名10</button>
             <button type="button" class="pill-btn fc-chip" data-fc="choice" onclick="setFlashcardFilter('choice')">可考选</button>
             <button type="button" class="pill-btn fc-chip" data-fc="fill" onclick="setFlashcardFilter('fill')">可考填</button>
-            <button type="button" class="pill-btn fc-chip" data-fc="term" onclick="setFlashcardFilter('term')">可考名</button>
             <button type="button" class="pill-btn fc-chip" data-fc="short" onclick="setFlashcardFilter('short')">可考简</button>
-            <button type="button" class="pill-btn fc-chip" data-fc="calc" onclick="setFlashcardFilter('calc')">计算</button>
-            <button type="button" class="pill-btn fc-chip" data-fc="essay" onclick="setFlashcardFilter('essay')">论述</button>
+            <button type="button" class="pill-btn fc-chip" data-fc="calc" onclick="setFlashcardFilter('calc')">计算3</button>
+            <button type="button" class="pill-btn fc-chip" data-fc="essay" onclick="setFlashcardFilter('essay')">论述2</button>
             <button type="button" class="pill-btn fc-chip" data-fc="unmastered" onclick="setFlashcardFilter('unmastered')">未熟</button>
           </div>
           <button type="button" class="pill-btn" onclick="shuffleDeck()">打乱</button>
@@ -619,13 +736,25 @@
           <div id="fcContent" style="flex:1;display:flex;flex-direction:column;justify-content:center;"></div>
           <div class="row-between" style="padding-top:12px;margin-top:12px;border-top:1px solid var(--card-border);font-size:12px;color:var(--muted);">
             <span id="fcHint">点击翻面 · 左右滑动切题</span>
-            <span id="fcCounter" style="font-weight:700;font-variant-numeric:tabular-nums;">1 / 39</span>
+            <span id="fcCounter" style="font-weight:700;font-variant-numeric:tabular-nums;">1 / 40</span>
           </div>
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:8px;">
-          <button type="button" class="thumb-btn" style="color:var(--terra);border-color:var(--terra);" onclick="markCurrentFlashcard(false)">稍后再刷</button>
-          <button type="button" class="thumb-btn" style="background:var(--sage);border-color:var(--sage);color:var(--teal-on);" onclick="markCurrentFlashcard(true)">已记住 · 下一张</button>
+        <div id="fcLeitnerStatus" style="font-size:12px;color:var(--muted);text-align:center;min-height:18px;">提取练习：先回忆再翻面，按掌握度自动安排间隔重考</div>
+
+        <div class="leitner-grid">
+          <button type="button" class="leitner-btn" style="color:var(--brick);border-color:var(--brick);" onclick="markFlashcardLeitner('again')">
+            <span>忘掉了</span>
+            <span style="font-weight:500;color:var(--muted);">3张后重考</span>
+          </button>
+          <button type="button" class="leitner-btn" style="color:var(--amber);border-color:var(--amber);" onclick="markFlashcardLeitner('hard')">
+            <span>模糊</span>
+            <span style="font-weight:500;color:var(--muted);">放队尾复习</span>
+          </button>
+          <button type="button" class="leitner-btn" style="background:var(--sage);border-color:var(--sage);color:var(--teal-on);" onclick="markFlashcardLeitner('good')">
+            <span>稳了</span>
+            <span style="font-weight:500;">已记住</span>
+          </button>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <button type="button" class="thumb-btn" style="min-height:38px;font-size:12px;color:var(--muted);" onclick="moveFlashcard(-1)">← 上一张</button>
@@ -665,14 +794,18 @@
     </div>
   </div>
 
-  <!-- Exam-day 8 Mnemonics Modal -->
+  <!-- Dual Modal: 8 Mnemonics | 8 Anti-Interference Contrast Pairs -->
   <div id="mnemonicModal" class="modal-backdrop hidden" onclick="closeMnemonicModal()">
     <div class="modal-card stack-col" onclick="event.stopPropagation()">
       <div class="row-between">
-        <span style="font-size:15px;font-weight:800;">考前 8 条核心总口诀</span>
+        <span style="font-size:15px;font-weight:800;">考前速记 · 口诀与防串词</span>
         <button type="button" class="pill-btn" onclick="closeMnemonicModal()">关闭</button>
       </div>
-      <div class="stack-col" style="gap:8px;font-size:13px;line-height:1.58;">
+      <div class="seg-group">
+        <button id="modalTabMnemonic" type="button" class="seg-btn on-teal" onclick="switchMnemonicTab('mnemonic')">考前 8 条总口诀</button>
+        <button id="modalTabContrast" type="button" class="seg-btn" onclick="switchMnemonicTab('contrast')">8 组防串词对照</button>
+      </div>
+      <div id="mnemonicTabBody" class="stack-col" style="gap:8px;font-size:13px;line-height:1.58;">
         <div class="note-box"><span class="note-label" style="color:var(--teal);">1. 黏土性能与成分</span><span>可结耐烧吸；硅铝水 + 钾钠（碱金属）+ 钙镁（碱土）+ 铁钛（着色）。</span></div>
         <div class="note-box"><span class="note-label" style="color:var(--teal);">2. 可塑性调节</span><span>粒小、交大、液黏大；增塑 4 剂＝糊胶铝纤（糊精、胶体SiO₂、Al(OH)₃、羧甲基纤维素）；降塑 4 料＝石熟瓷瘠（石英、熟料、瓷粉、瘠性黏土）。</span></div>
         <div class="note-box"><span class="note-label" style="color:var(--teal);">3. 离子交换与触变</span><span>阳氢大锂小，阴羟大硫小；过小软塌难脱修，过大堵管也变形。</span></div>
@@ -681,6 +814,66 @@
         <div class="note-box"><span class="note-label" style="color:var(--teal);">6. 干压 / 排塑 / 烧成</span><span>够压忌过压、双面胜单面（四周等静压最匀）、初压小排气、多次更均匀；排塑排黏剂、得强度、防还原；蒸凝两不变（不缩、密不变）+ 够蒸气压。</span></div>
         <div class="note-box"><span class="note-label" style="color:var(--teal);">7. 快速烧成自身 4 条</span><span>两缩一膨小（干燥收缩、烧成收缩、热膨胀系数），导热性能好，含晶变成分少。</span></div>
         <div class="note-box"><span class="note-label" style="color:var(--terra);">8. 压轴论述两大题</span><span>固废＝一理、四用、一控、四益；流程＝原→料→成→干→釉→烧→冷（两除铁、三料三型、干提强、烧玻化、冷检加）。</span></div>
+      </div>
+      <div id="contrastTabBody" class="stack-col hidden" style="gap:8px;">
+        <div style="font-size:12px;color:var(--muted);">教育心理学「抑制前摄/倒摄干扰」：把最易串词的成对概念并排锚定，只记正确对应关系。</div>
+        <div class="contrast-card">
+          <span class="note-label" style="color:var(--teal);">1. 两个温度范围（看清上限）</span>
+          <div class="contrast-pair">
+            <div class="contrast-side"><strong>烧结范围</strong><br/>烧结温度 → <strong>软化温度</strong></div>
+            <div class="contrast-side"><strong>釉的熔融温度范围</strong><br/>始熔温度 → <strong>完全熔融温度</strong></div>
+          </div>
+        </div>
+        <div class="contrast-card">
+          <span class="note-label" style="color:var(--teal);">2. 两种“膨胀”（触发条件不同）</span>
+          <div class="contrast-pair">
+            <div class="contrast-side"><strong>黏土膨胀性</strong><br/><strong>吸水后</strong>体积增大</div>
+            <div class="contrast-side"><strong>热膨胀</strong><br/><strong>受热</strong>膨胀（快烧要求系数小）</div>
+          </div>
+        </div>
+        <div class="contrast-card">
+          <span class="note-label" style="color:var(--teal);">3. 阴阳离子交换极值</span>
+          <div class="contrast-pair">
+            <div class="contrast-side"><strong>阳离子交换能力</strong><br/><strong>H⁺ 最大</strong>，<strong>Li⁺ 最小</strong></div>
+            <div class="contrast-side"><strong>阴离子交换能力</strong><br/><strong>OH⁻ 最大</strong>，<strong>SO₄²⁻ 最小</strong></div>
+          </div>
+        </div>
+        <div class="contrast-card">
+          <span class="note-label" style="color:var(--teal);">4. 湿法 vs 干法球磨主作用</span>
+          <div class="contrast-pair">
+            <div class="contrast-side"><strong>湿法球磨</strong><br/>主要靠<strong>研磨作用</strong></div>
+            <div class="contrast-side"><strong>干法球磨</strong><br/>主要靠<strong>冲击与磨削作用</strong></div>
+          </div>
+        </div>
+        <div class="contrast-card">
+          <span class="note-label" style="color:var(--teal);">5. 颗粒变细三面效应（方向相反）</span>
+          <div class="contrast-pair">
+            <div class="contrast-side"><strong>可塑性 ↑</strong>（比表面积大）</div>
+            <div class="contrast-side"><strong>流动性 ↓</strong>、<strong>内扩散 ↓</strong>（毛细管细）</div>
+          </div>
+        </div>
+        <div class="contrast-card">
+          <span class="note-label" style="color:var(--teal);">6. 干压三阶段变化节奏</span>
+          <div class="contrast-pair">
+            <div class="contrast-side"><strong>密度变化</strong><br/>急剧↑ → 缓慢↑ → 又迅速↑</div>
+            <div class="contrast-side"><strong>强度变化</strong><br/>变化不大 → 直线↑ → 趋于平缓</div>
+          </div>
+        </div>
+        <div class="contrast-card">
+          <span class="note-label" style="color:var(--teal);">7. 干燥内外扩散作用力</span>
+          <div class="contrast-pair">
+            <div class="contrast-side"><strong>内扩散</strong><br/><strong>扩散渗透力 + 毛细管力</strong></div>
+            <div class="contrast-side"><strong>外扩散</strong><br/>表面与介质<strong>水蒸气分压差</strong></div>
+          </div>
+        </div>
+        <div class="contrast-card">
+          <span class="note-label" style="color:var(--terra);">8. 坯釉热膨胀应力三态</span>
+          <div class="contrast-side"><strong>α釉 略小于 α坯：</strong>适度压应力，<strong>最有利</strong>（提强度、防惊釉）。</div>
+          <div class="contrast-pair">
+            <div class="contrast-side"><strong>α釉 &lt;&lt; α坯（压过大）</strong><br/>单面<strong>上凸</strong> · 圆圈状裂纹/脱落</div>
+            <div class="contrast-side"><strong>α釉 &gt; α坯（张应力）</strong><br/>单面<strong>下凹</strong> · 交错网状裂纹</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -715,210 +908,322 @@
       { id:'ch7', short:'7.论述', title:'压轴论述两大方向' }
     ];
 
-    // ================= 36 ZERO-DUPLICATION KNOWLEDGE CARDS =================
+    // ================= 3 COGNITIVE SCAFFOLDING SPRINTS =================
+    const SPRINTS = [
+      { id:'s1', short:'1阶·速通', title:'第 1 阶｜5 分钟速通建信心', tip:'目标梯度效应：先拿下 10 个最短白给考点，立刻点亮 25% 进度、消除焦虑', time:'约 5–8 分钟' },
+      { id:'s2', short:'2阶·核心', title:'第 2 阶｜核心大头 80/20 抢分包', tip:'帕累托核心：高频简答 + 2 道必考论述 + 3 道计算母题，拿下卷面大头', time:'约 25 分钟' },
+      { id:'s3', short:'3阶·补漏', title:'第 3 阶｜细节补漏拉分冲高', tip:'查漏补缺：规律辨析与进阶细节，确保选择/填空不丢冤枉分', time:'约 15 分钟' }
+    ];
+
+    // ================= 37 ZERO-DUPLICATION KNOWLEDGE CARDS (EXACTLY 10 TERM CARDS) =================
     const KNOW = [
       // Ch1: 9 cards
-      { id:'K01', ch:'ch1', page:'P2', level:'key', formats:['fill','choice'], title:'陶瓷按物理性能分类', points:[
-        '按坯体物理性能分为 {{陶器}} 和 {{瓷器}} 两大类。'
-      ] },
-      { id:'K02', ch:'ch1', page:'P8~9', level:'must', formats:['choice','fill'], diag:'d1', title:'黏土晶体结构、性能与化学组成', points:[
-        '晶体结构：由 {{硅氧四面体}}（[SiO₄]⁴⁻组成的 [Si₂O₅]ₙ 层）和 {{铝氧八面体}}（AlO(OH)₂ 层）以 {{顶角}} 连接成 {{层状结构}}。',
-        '核心性能：良好的 {{可塑性}} 与 {{结合性}}。',
-        '化学组成：主成分 {{SiO₂、Al₂O₃}}（含结晶水 H₂O）；着色氧化物 {{Fe₂O₃、TiO₂}}；碱金属 {{K₂O、Na₂O}}；碱土金属 {{CaO、MgO}}。'
-      ], mnemonic:'硅四铝八顶角连成层；主硅铝水、着色铁钛、碱钾钠、碱土钙镁。' },
-      { id:'K03', ch:'ch1', page:'P17/P136', level:'must', formats:['choice','fill','short'], diag:'d4', title:'黏土可塑性：本质、指标、规律与调节', points:[
-        '本质与指标：成型基础，大小取决于 {{固相和液相的性质和数量}}；可塑性指标近似用 {{σ_y × ε_p}} 表示。',
-        '规律：固相颗粒越{{小}}（分散度高、比表面积大）、离子交换能力越{{强}}、所加液体黏度越{{大}} → 可塑性越{{好}}。',
-        '提高（加塑化剂）：{{糊精}}、{{胶体 SiO₂}}、{{Al(OH)₃}}、{{羧甲基纤维素}}。',
-        '降低（加非可塑/无活性料）：{{石英}}、{{熟料}}、{{瓷粉}}、{{瘠性黏土}}。'
-      ], mnemonic:'粒小交大液黏大；糊胶铝纤增塑，石熟瓷瘠降塑。' },
-      { id:'K04', ch:'ch1', page:'P18~19', level:'must', formats:['term','choice','fill'], diag:'d1', title:'黏土的离子交换性及极值顺序', points:[
-        '定义与来源：[SiO₄]⁴⁻ 中 {{Si⁴⁺ 被 Al³⁺ 取代}} 产生多余负电荷，吸附 {{异号离子}} 补偿电价；这些离子可被其他 {{同电荷离子}} 置换（{{仅发生于颗粒表面，不影响晶体}}）。',
-        '阳离子交换能力：{{H⁺ 最大}}，{{Li⁺ 最小}}（其余一般价态越高，交换越强）。',
-        '阴离子交换能力：{{OH⁻ 最大}}，{{SO₄²⁻ 最小}}。'
-      ], mnemonic:'高价换低价带负电；阳氢大锂小，阴羟大硫小。' },
-      { id:'K05', ch:'ch1', page:'P20', level:'must', formats:['term','short'], diag:'d2', title:'触变性定义与生产意义', points:[
-        '定义：黏土泥浆或泥团受 {{振动、搅拌}} 时黏度降低、流动性增强，{{静置}} 后复原；放置中 {{水分不变}}，黏度重新升高变稠甚至固化，且 {{可反复出现}}。',
-        '生产意义：过小则生坯 {{强度不够}}，影响 {{成型、脱模与修坯}}；过大则泥浆 {{管道输送不便}} 且生坯 {{易变形}}，须控制在合适范围。'
-      ], mnemonic:'振稀静稠、水分不变、可反复；过小软塌难脱修，过大堵管也变形。' },
-      { id:'K06', ch:'ch1', page:'P20', level:'key', formats:['term','choice'], diag:'d2', title:'黏土的膨胀性', points:[
-        '黏土 {{吸水后体积增大}} 的现象。'
-      ] },
-      { id:'K07', ch:'ch1', page:'P29', level:'must', formats:['short','choice'], title:'石英在陶瓷生产中的作用', points:[
-        '① 烧成前作 {{瘠性原料}}，{{调节（降低）}} 可塑性。',
-        '② 作 {{骨架，缩短干燥时间、减少干燥收缩}}，防止变形。',
-        '③ 高温部分形成玻璃相，改善瓷坯的 {{透光度和白度}}。',
-        '④ 在釉中可 {{减小釉的热膨胀系数}}。'
-      ], mnemonic:'石瘠干缩防变形，白透坯体降釉膨。' },
-      { id:'K08', ch:'ch1', page:'P32', level:'must', formats:['short','choice'], title:'长石在陶瓷生产中的作用', points:[
-        '① 作 {{助熔剂}}，降低坯体 {{熔化温度和烧成温度}}，利于成瓷。',
-        '② 熔融液相填充于结晶颗粒之间，利于坯体 {{致密、减少空隙}}。',
-        '③ 形成玻璃相，{{增加透明度}}。',
-        '④ 在生坯中也能 {{缩短干燥时间、减少干燥收缩变形}}。'
-      ], mnemonic:'长石助熔降烧温，填隙致密增透明，生坯一样缩干变。' },
-      { id:'K09', ch:'ch1', page:'P52', level:'must', formats:['short','choice'], title:'滑石预烧原因与石英岩预处理', points:[
-        '因果链：滑石具 {{片状结构}} → 成型易造成 {{泥料分层和颗粒定向排列}} → 引起产品 {{变形开裂}}。',
-        '预烧目的：使其转变为 {{偏硅酸镁}}，{{破坏原有的片状结构}}。',
-        '附：大块石英岩 {{质地坚硬，粉碎困难}}。'
-      ], mnemonic:'片状分层排裂，预烧偏镁破片结。' },
+      { id:'K01', ch:'ch1', tier:'s1', page:'P2', level:'key', formats:['fill','choice'], title:'陶瓷按物理性能分类',
+        hook:'按坯体物理性能分为{{陶器}}和{{瓷器}}两大类。',
+        points:[
+          '按坯体物理性能分为 {{陶器}} 和 {{瓷器}} 两大类。'
+        ] },
+      { id:'K02', ch:'ch1', tier:'s2', page:'P8~9', level:'must', formats:['choice','fill'], diag:'d1', title:'黏土晶体结构、性能与化学组成',
+        hook:'{{硅氧四面体}}与{{铝氧八面体}}顶角相连成{{层状}}；主成分{{SiO₂、Al₂O₃、H₂O}}，核心性能{{可塑性与结合性}}。',
+        analogy:'像一叠涂了水膜的扑克牌：一层层顶角咬合，牌面滑润所以容易捏塑成形。',
+        points:[
+          '晶体结构：由 {{硅氧四面体}}（[SiO₄]⁴⁻组成的 [Si₂O₅]ₙ 层）和 {{铝氧八面体}}（AlO(OH)₂ 层）以 {{顶角}} 连接成 {{层状结构}}。',
+          '核心性能：良好的 {{可塑性}} 与 {{结合性}}。',
+          '化学组成：主成分 {{SiO₂、Al₂O₃}}（含结晶水 H₂O）；着色氧化物 {{Fe₂O₃、TiO₂}}；碱金属 {{K₂O、Na₂O}}；碱土金属 {{CaO、MgO}}。'
+        ], mnemonic:'硅四铝八顶角连成层；主硅铝水、着色铁钛、碱钾钠、碱土钙镁。' },
+      { id:'K03', ch:'ch1', tier:'s2', page:'P17/P136', level:'must', formats:['choice','fill','short'], diag:'d4', title:'黏土可塑性：本质、指标、规律与调节',
+        hook:'{{粒小、交大、液黏大}}可塑性好；增塑加{{糊胶铝纤}}，降塑加{{石熟瓷瘠}}，指标近似{{σ_y × ε_p}}。',
+        analogy:'搓橡皮泥：粉越细、胶水（黏度）越稠越听话；往泥里掺沙子（石英/熟料）立刻变干变脆。',
+        points:[
+          '本质与指标：成型基础，大小取决于 {{固相和液相的性质和数量}}；可塑性指标近似用 {{σ_y × ε_p}} 表示。',
+          '规律：固相颗粒越{{小}}（分散度高、比表面积大）、离子交换能力越{{强}}、所加液体黏度越{{大}} → 可塑性越{{好}}。',
+          '提高（加塑化剂）：{{糊精}}、{{胶体 SiO₂}}、{{Al(OH)₃}}、{{羧甲基纤维素}}。',
+          '降低（加非可塑/无活性料）：{{石英}}、{{熟料}}、{{瓷粉}}、{{瘠性黏土}}。'
+        ], mnemonic:'粒小交大液黏大；糊胶铝纤增塑，石熟瓷瘠降塑。' },
+      { id:'K04', ch:'ch1', tier:'s2', page:'P18~19', level:'must', formats:['term','choice','fill'], diag:'d1', title:'黏土的离子交换性及极值顺序',
+        hook:'{{Si⁴⁺ 被 Al³⁺ 取代}}带负电，表面吸附异号离子并可{{同电荷置换}}；阳{{H⁺大Li⁺小}}，阴{{OH⁻大SO₄²⁻小}}。',
+        analogy:'磁性公告栏表面：少了一点正电就贴上带异号的磁贴，新磁贴随时能换掉旧的，但板子本身不坏。',
+        points:[
+          '定义与来源：[SiO₄]⁴⁻ 中 {{Si⁴⁺ 被 Al³⁺ 取代}} 产生多余负电荷，吸附 {{异号离子}} 补偿电价；这些离子可被其他 {{同电荷离子}} 置换（{{仅发生于颗粒表面，不影响晶体}}）。',
+          '阳离子交换能力：{{H⁺ 最大}}，{{Li⁺ 最小}}（其余一般价态越高，交换越强）。',
+          '阴离子交换能力：{{OH⁻ 最大}}，{{SO₄²⁻ 最小}}。'
+        ], mnemonic:'高价换低价带负电；阳氢大锂小，阴羟大硫小。' },
+      { id:'K05', ch:'ch1', tier:'s2', page:'P20', level:'must', formats:['term','short'], diag:'d2', title:'触变性定义与生产意义',
+        hook:'受{{振动/搅拌}}变稀易流，静置后{{水分不变}}又变稠固化且{{可反复}}；过小难脱修，过大堵管变形。',
+        analogy:'倒瓶装番茄酱：不动时稠得像膏，使劲摇晃立刻顺滑流出，放回桌上又变稠，一滴水也没蒸发。',
+        points:[
+          '定义：黏土泥浆或泥团受 {{振动、搅拌}} 时黏度降低、流动性增强，{{静置}} 后复原；放置中 {{水分不变}}，黏度重新升高变稠甚至固化，且 {{可反复出现}}。',
+          '生产意义：过小则生坯 {{强度不够}}，影响 {{成型、脱模与修坯}}；过大则泥浆 {{管道输送不便}} 且生坯 {{易变形}}，须控制在合适范围。'
+        ], mnemonic:'振稀静稠、水分不变、可反复；过小软塌难脱修，过大堵管也变形。' },
+      { id:'K06', ch:'ch1', tier:'s1', page:'P20', level:'key', formats:['term','choice'], diag:'d2', title:'黏土的膨胀性',
+        hook:'黏土{{吸水后体积增大}}的现象。',
+        analogy:'像干海绵泡水后微微鼓胀变大，和受热膨胀完全是两回事。',
+        points:[
+          '黏土 {{吸水后体积增大}} 的现象。'
+        ] },
+      { id:'K07', ch:'ch1', tier:'s2', page:'P29', level:'must', formats:['short','choice'], title:'石英在陶瓷生产中的作用',
+        hook:'烧前作{{瘠性骨架}}降塑缩干防变形；烧成提{{白度透光度}}；釉中{{降热膨胀系数}}。',
+        analogy:'像钢筋混凝土里的石子：支撑骨架防塌陷，烤后还帮瓷器变白透亮、让釉面少热胀。',
+        points:[
+          '① 烧成前作 {{瘠性原料}}，{{调节（降低）}} 可塑性。',
+          '② 作 {{骨架，缩短干燥时间、减少干燥收缩}}，防止变形。',
+          '③ 高温部分形成玻璃相，改善瓷坯的 {{透光度和白度}}。',
+          '④ 在釉中可 {{减小釉的热膨胀系数}}。'
+        ], mnemonic:'石瘠干缩防变形，白透坯体降釉膨。' },
+      { id:'K08', ch:'ch1', tier:'s2', page:'P32', level:'must', formats:['short','choice'], title:'长石在陶瓷生产中的作用',
+        hook:'作{{助熔剂}}降烧温、液相{{填隙致密}}、增{{透明度}}，生坯中也能{{缩短干时、减少干缩}}。',
+        analogy:'像高温下的“焊接胶水”：早早熔化流进缝隙把颗粒粘密，既省火候又让瓷坯透亮。',
+        points:[
+          '① 作 {{助熔剂}}，降低坯体 {{熔化温度和烧成温度}}，利于成瓷。',
+          '② 熔融液相填充于结晶颗粒之间，利于坯体 {{致密、减少空隙}}。',
+          '③ 形成玻璃相，{{增加透明度}}。',
+          '④ 在生坯中也能 {{缩短干燥时间、减少干燥收缩变形}}。'
+        ], mnemonic:'长石助熔降烧温，填隙致密增透明，生坯一样缩干变。' },
+      { id:'K09', ch:'ch1', tier:'s2', page:'P52', level:'must', formats:['short','choice'], title:'滑石预烧原因与石英岩预处理',
+        hook:'滑石{{片状结构}}易分层定向裂，预烧转变为{{偏硅酸镁}}以{{破坏片状结构}}。',
+        analogy:'滑石片像一摞滑溜的云母纸牌，一压就错层滑开；预烧等于把牌焊成碎石块，打破分层。',
+        points:[
+          '因果链：滑石具 {{片状结构}} → 成型易造成 {{泥料分层和颗粒定向排列}} → 引起产品 {{变形开裂}}。',
+          '预烧目的：使其转变为 {{偏硅酸镁}}，{{破坏原有的片状结构}}。',
+          '附：大块石英岩 {{质地坚硬，粉碎困难}}。'
+        ], mnemonic:'片状分层排裂，预烧偏镁破片结。' },
 
       // Ch2: 6 cards
-      { id:'K10', ch:'ch2', page:'P58~59', level:'key', formats:['choice','fill'], diag:'d3', title:'球磨机作用、研磨体与湿/干法对比', points:[
-        '两大粉碎作用：{{研磨作用}} 和 {{冲击作用}}。',
-        '转速须 {{适当}}（与内径有关），未必越大越好；增大研磨体密度 → 加强 {{冲击作用}}、提装料量与效率。',
-        '{{圆球状}} 冲击力强；圆柱/扁平状研磨作用强。',
-        '湿法主要靠 {{研磨作用}}；干法主要靠 {{冲击与磨削作用}}。'
-      ], mnemonic:'问冲击强选圆球；湿磨干冲削。' },
-      { id:'K11', ch:'ch2', page:'P59', level:'supp', formats:['fill','short'], diag:'d3', title:'湿法球磨特性与料、球、水比例', points:[
-        '湿法特点：颗粒细、产量大、粉尘小，出料可用 {{管道}} 输送。',
-        '料球比：一般 {{1:(1.5~2.0)}}（密度大取下限、小取上限）；难磨或细度要求高提至 {{1:(4~8)}}。',
-        '磨球过多会占有效空间，{{降低物料装料量}}。',
-        '加水量：过少浆料粘团、过多易 {{打滑}}；软料（黏土、TiO₂）{{多加水}}，硬料（长石、石英、方解石）{{少加水}}。'
-      ], mnemonic:'水少粘成团，水多全打滑；软料多加水，硬料少加水。' },
-      { id:'K12', ch:'ch2', page:'P60', level:'must', formats:['term','short'], diag:'d3', title:'二次加料的定义与提效原因', points:[
-        '定义：先将 {{硬质或难磨原料}}（长石、石英、燧石等）磨一段时间后，再加入 {{黏土原料}} 继续研磨。',
-        '提效原因：一次加料动力消耗多、效率差（软黏土先被磨细会包裹缓冲硬质料）；二次加料避免软料干扰，显著提高效率。'
-      ], mnemonic:'先硬难、后黏土，防软料包裹缓冲。' },
-      { id:'K13', ch:'ch2', page:'P102', level:'must', formats:['short'], diag:'d5', title:'坯料陈腐的目的与 4 条机理', points:[
-        '宏观目的：{{水分和组分更均匀、可塑性提高}}，同时 {{黏度降低、流动性增加、空浆性能改善}}。',
-        '① {{毛细管作用}} 使水分分布均匀；',
-        '② {{水与电解质作用}} 使黏土水化、非可塑硅酸盐矿物（白云母、绿泥石、长石等）水解成黏土物质，提可塑性；',
-        '③ {{有机物发酵}} 生成 {{腐殖酸类物质}} 进一步提可塑性；',
-        '④ {{氧化还原反应}}（如 FeS₂→H₂S、CaSO₄→H₂S）产气扩散排出，使泥料 {{松散均匀}}。'
-      ], mnemonic:'毛匀水、电解水、发酵酸、氧化气。' },
-      { id:'K14', ch:'ch2', page:'P102', level:'must', formats:['short'], diag:'d5', title:'真空练泥的目的', points:[
-        '压滤泥饼存在三大问题：{{水分和固体颗粒分布不均匀}}、存在 {{很多气泡}}、泥料带 {{定向结构}}，易引起坯体 {{收缩不均匀、干燥和烧成开裂}}。',
-        '真空练泥可消除上述缺陷，达到 {{改善成型性能}} 的目的。'
-      ], mnemonic:'匀水粒、排气泡、破定向、防开裂。' },
-      { id:'K15', ch:'ch2', page:'P144~145', level:'must', formats:['choice'], diag:'d4', title:'泥浆流动性规律与常用电解质', points:[
-        '流动性：颗粒越{{细}}、越{{不规则}} → 越{{小}}；{{加热（升温）}} → 越{{大}}；水化膜越{{厚}}（结合水多、自由水少） → 越{{差}}。',
-        '工业常用电解质：{{碳酸钠（Na₂CO₃）}}、{{偏硅酸钠（Na₂SiO₃）}}。',
-        '一般 {{不用 NaOH}}，尤其不能用 {{含钙盐（如 Ca(OH)₂）}}（易沉淀使流动性变差）。'
-      ], mnemonic:'细不规则水膜厚→差；常用两钠，禁含钙盐。' },
+      { id:'K10', ch:'ch2', tier:'s3', page:'P58~59', level:'key', formats:['choice','fill'], diag:'d3', title:'球磨机作用、研磨体与湿/干法对比',
+        hook:'粉碎靠{{研磨+冲击}}；{{圆球}}冲击强；湿法主靠{{研磨}}，干法主靠{{冲击与磨削}}。',
+        points:[
+          '两大粉碎作用：{{研磨作用}} 和 {{冲击作用}}。',
+          '转速须 {{适当}}（与内径有关），未必越大越好；增大研磨体密度 → 加强 {{冲击作用}}、提装料量与效率。',
+          '{{圆球状}} 冲击力强；圆柱/扁平状研磨作用强。',
+          '湿法主要靠 {{研磨作用}}；干法主要靠 {{冲击与磨削作用}}。'
+        ], mnemonic:'问冲击强选圆球；湿磨干冲削。' },
+      { id:'K11', ch:'ch2', tier:'s3', page:'P59', level:'supp', formats:['fill','short'], diag:'d3', title:'湿法球磨特性与料、球、水比例',
+        hook:'常规料球比{{1:(1.5~2.0)}}，难磨提至{{1:(4~8)}}；水少粘团、水多{{打滑}}，{{软多硬少}}。',
+        points:[
+          '湿法特点：颗粒细、产量大、粉尘小，出料可用 {{管道}} 输送。',
+          '料球比：一般 {{1:(1.5~2.0)}}（密度大取下限、小取上限）；难磨或细度要求高提至 {{1:(4~8)}}。',
+          '磨球过多会占有效空间，{{降低物料装料量}}。',
+          '加水量：过少浆料粘团、过多易 {{打滑}}；软料（黏土、TiO₂）{{多加水}}，硬料（长石、石英、方解石）{{少加水}}。'
+        ], mnemonic:'水少粘成团，水多全打滑；软料多加水，硬料少加水。' },
+      { id:'K12', ch:'ch2', tier:'s2', page:'P60', level:'must', formats:['term','short'], diag:'d3', title:'二次加料的定义与提效原因',
+        hook:'先磨{{硬质或难磨原料}}，再加{{黏土原料}}继续磨，避免软料包裹缓冲、显著提效。',
+        analogy:'像砸核桃和面粉：先单独把核桃敲碎，再倒进面粉；混在一起时软面粉会包住核桃减震。',
+        points:[
+          '定义：先将 {{硬质或难磨原料}}（长石、石英、燧石等）磨一段时间后，再加入 {{黏土原料}} 继续研磨。',
+          '提效原因：一次加料动力消耗多、效率差（软黏土先被磨细会包裹缓冲硬质料）；二次加料避免软料干扰，显著提高效率。'
+        ], mnemonic:'先硬难、后黏土，防软料包裹缓冲。' },
+      { id:'K13', ch:'ch2', tier:'s2', page:'P102', level:'must', formats:['short'], diag:'d5', title:'坯料陈腐的目的与 4 条机理',
+        hook:'让{{水粒均匀、可塑↑、黏度↓}}；机理四条：{{毛细匀水、电解水解、发酵产酸、氧化排气}}。',
+        analogy:'和好面团后盖湿布“醒面”：水分自然渗透均衡，面团越醒越柔韧好塑形。',
+        points:[
+          '宏观目的：{{水分和组分更均匀、可塑性提高}}，同时 {{黏度降低、流动性增加、空浆性能改善}}。',
+          '① {{毛细管作用}} 使水分分布均匀；',
+          '② {{水与电解质作用}} 使黏土水化、非可塑硅酸盐矿物（白云母、绿泥石、长石等）水解成黏土物质，提可塑性；',
+          '③ {{有机物发酵}} 生成 {{腐殖酸类物质}} 进一步提可塑性；',
+          '④ {{氧化还原反应}}（如 FeS₂→H₂S、CaSO₄→H₂S）产气扩散排出，使泥料 {{松散均匀}}。'
+        ], mnemonic:'毛匀水、电解水、发酵酸、氧化气。' },
+      { id:'K14', ch:'ch2', tier:'s2', page:'P102', level:'must', formats:['short'], diag:'d5', title:'真空练泥的目的',
+        hook:'消除压滤泥饼的{{水粒不均、气泡、定向结构}}，防止{{收缩不均与干烧开裂}}，改善成型性。',
+        analogy:'像揉面加抽真空：把压饼里的空气挤光、把乱糟糟的纹理揉匀，进炉才不会炸裂。',
+        points:[
+          '压滤泥饼存在三大问题：{{水分和固体颗粒分布不均匀}}、存在 {{很多气泡}}、泥料带 {{定向结构}}，易引起坯体 {{收缩不均匀、干燥和烧成开裂}}。',
+          '真空练泥可消除上述缺陷，达到 {{改善成型性能}} 的目的。'
+        ], mnemonic:'匀水粒、排气泡、破定向、防开裂。' },
+      { id:'K15', ch:'ch2', tier:'s3', page:'P144~145', level:'must', formats:['choice'], diag:'d4', title:'泥浆流动性规律与常用电解质',
+        hook:'粒{{细/不规则/水膜厚}}→流动差，{{升温}}→流动大；常用{{Na₂CO₃、Na₂SiO₃}}，禁{{含钙盐}}。',
+        points:[
+          '流动性：颗粒越{{细}}、越{{不规则}} → 越{{小}}；{{加热（升温）}} → 越{{大}}；水化膜越{{厚}}（结合水多、自由水少） → 越{{差}}。',
+          '工业常用电解质：{{碳酸钠（Na₂CO₃）}}、{{偏硅酸钠（Na₂SiO₃）}}。',
+          '一般 {{不用 NaOH}}，尤其不能用 {{含钙盐（如 Ca(OH)₂）}}（易沉淀使流动性变差）。'
+        ], mnemonic:'细不规则水膜厚→差；常用两钠，禁含钙盐。' },
 
       // Ch3: 4 cards
-      { id:'K16', ch:'ch3', page:'P146', level:'must', formats:['term'], title:'挺实能力', points:[
-        '{{脱模时}} 坯体有足够的 {{硬度或湿强度、不致变形}} 的能力。'
-      ] },
-      { id:'K17', ch:'ch3', page:'P152', level:'key', formats:['short','choice'], diag:'d6', title:'粉料含水率对干压成型的影响', points:[
-        '水分偏高时：内摩擦小、{{流动性和可塑性较好}}、所需成型压力较低，但 {{干燥收缩增大}}。',
-        '生产中必须 {{严格控制含水率波动范围}}，并注意 {{水分分布的均匀程度}}。'
-      ], mnemonic:'水高 3 利（摩擦小/流塑好/压低）+ 1 弊（干缩大）。' },
-      { id:'K18', ch:'ch3', page:'P153', level:'must', formats:['choice','short'], diag:'d6', title:'干压粉料致密化三阶段曲线', points:[
-        '第 1 阶段（加压初期）：密度 {{急剧增加}}，强度 {{变化不大}}。',
-        '第 2 阶段（继续加压）：密度 {{增加缓慢}}，强度 {{直线提高}}。',
-        '第 3 阶段（高压区）：密度 {{又迅速增大}}，强度 {{趋于平缓}}（压力过大不能继续提高强度）。'
-      ], mnemonic:'密度急→缓→快；强度小→直线↑→平。' },
-      { id:'K19', ch:'ch3', page:'P154~155', level:'must', formats:['short','choice'], diag:'d6', title:'干压压力不均与加压四原则', points:[
-        '核心问题：摩擦导致 {{坯体压力分布不均匀}}。',
-        '① 必须有 {{足够大的成型压力}}，但忌 {{压力过大}}。',
-        '② {{双面同时加压}} 比单面加压压力与密度更均匀（{{等静压/四周加压最均匀}}）。',
-        '③ {{初加压压力应小}}，便于模内 {{空气排出}}。',
-        '④ 采用 {{多次加压}}，以提高压力分布的均匀性。'
-      ], mnemonic:'够压忌过压、双面胜单面、初压小排气、多次更均匀。' },
+      { id:'K16', ch:'ch3', tier:'s1', page:'P146', level:'must', formats:['term'], title:'挺实能力',
+        hook:'{{脱模时}}坯体有足够的{{硬度或湿强度、不致变形}}的能力。',
+        analogy:'布丁扣出模具那一刻，能自己稳稳站住不塌腰的本事。',
+        points:[
+          '{{脱模时}} 坯体有足够的 {{硬度或湿强度、不致变形}} 的能力。'
+        ] },
+      { id:'K17', ch:'ch3', tier:'s3', page:'P152', level:'key', formats:['short','choice'], diag:'d6', title:'粉料含水率对干压成型的影响',
+        hook:'水分偏高：内摩擦小、{{流塑好、压低}}，但{{干燥收缩增大}}；须严控含水率与分布均匀度。',
+        points:[
+          '水分偏高时：内摩擦小、{{流动性和可塑性较好}}、所需成型压力较低，但 {{干燥收缩增大}}。',
+          '生产中必须 {{严格控制含水率波动范围}}，并注意 {{水分分布的均匀程度}}。'
+        ], mnemonic:'水高 3 利（摩擦小/流塑好/压低）+ 1 弊（干缩大）。' },
+      { id:'K18', ch:'ch3', tier:'s3', page:'P153', level:'must', formats:['choice','short'], diag:'d6', title:'干压粉料致密化三阶段曲线',
+        hook:'密度{{急→缓→快}}；强度{{变化不大→直线↑→趋于平缓}}（高压不能继续增强度）。',
+        analogy:'压行李箱：刚开始一按就下去（密度猛增但不紧实），中段开始真正压瓷实（强度飙升），最后再使劲也只是死挤。',
+        points:[
+          '第 1 阶段（加压初期）：密度 {{急剧增加}}，强度 {{变化不大}}。',
+          '第 2 阶段（继续加压）：密度 {{增加缓慢}}，强度 {{直线提高}}。',
+          '第 3 阶段（高压区）：密度 {{又迅速增大}}，强度 {{趋于平缓}}（压力过大不能继续提高强度）。'
+        ], mnemonic:'密度急→缓→快；强度小→直线↑→平。' },
+      { id:'K19', ch:'ch3', tier:'s2', page:'P154~155', level:'must', formats:['short','choice'], diag:'d6', title:'干压压力不均与加压四原则',
+        hook:'{{够压忌过压}}、{{双面胜单面}}（等静压最匀）、{{初压小排气}}、{{多次加压}}更均匀。',
+        analogy:'做饭团：两只手一起轻捏先挤出空气，再反复换力度按实，比一只手死压匀称得多。',
+        points:[
+          '核心问题：摩擦导致 {{坯体压力分布不均匀}}。',
+          '① 必须有 {{足够大的成型压力}}，但忌 {{压力过大}}。',
+          '② {{双面同时加压}} 比单面加压压力与密度更均匀（{{等静压/四周加压最均匀}}）。',
+          '③ {{初加压压力应小}}，便于模内 {{空气排出}}。',
+          '④ 采用 {{多次加压}}，以提高压力分布的均匀性。'
+        ], mnemonic:'够压忌过压、双面胜单面、初压小排气、多次更均匀。' },
 
       // Ch4: 4 cards
-      { id:'K20', ch:'ch4', page:'P173', level:'must', formats:['fill','choice'], diag:'d7', title:'陶瓷坯体中的三种水分', points:[
-        '分为：{{自由水}}、{{大气吸附水}} 和 {{化学结合水}}。',
-        '干燥时 {{不能排除}} 的是 {{化学结合水}}（自由水极易排，大气吸附水较难排）。'
-      ], mnemonic:'自由易、吸附难、化学结合排不出。' },
-      { id:'K21', ch:'ch4', page:'P174', level:'must', formats:['fill'], diag:'d7', title:'干燥内外扩散的作用力', points:[
-        '内扩散作用力：{{扩散渗透力}} 和 {{毛细管力}}。',
-        '外扩散作用力：{{坯体表面与周围介质的水蒸气分压差}}。'
-      ] },
-      { id:'K22', ch:'ch4', page:'P179', level:'must', formats:['short'], diag:'d7', title:'影响干燥内扩散与外扩散的因素（4+3）', points:[
-        '内扩散（4 点）：① 瘠性料多、{{颗粒粗 → 毛细管径粗 → 阻力小、扩散快}}；② {{坯体温度}} 升高 → 水的表面张力略减、{{黏度显著下降}} → 扩散加快；③ 内部与表面湿度差；④ 内部温度高于表面温度时，{{热扩散与湿扩散方向一致，加强内扩散}}（电热、微波、远红外干燥）。',
-        '外扩散（3 点）：① {{空气温度高、湿度小}} → 外扩散快；② 加快流速、空气与坯体 {{移动方向相反}} → 提高外扩散；③ 加大 {{空气流量}} 带走更多水分。'
-      ], mnemonic:'内看粗管/升温/湿差/热湿同向；外看高温低湿/快风逆流/大流量。' },
-      { id:'K23', ch:'ch4', page:'P187', level:'must', formats:['short'], diag:'d7', title:'排塑（排胶）的三大作用', points:[
-        '① {{排除坯体中的黏合剂（黏结剂）}}，为下一步烧成创造条件。',
-        '② 使坯体获得一定的 {{机械强度}}。',
-        '③ 避免黏合剂在烧成时的 {{还原作用}}。'
-      ], mnemonic:'排黏剂、得强度、防还原。' },
+      { id:'K20', ch:'ch4', tier:'s1', page:'P173', level:'must', formats:['fill','choice'], diag:'d7', title:'陶瓷坯体中的三种水分',
+        hook:'{{自由水}}、{{大气吸附水}}、{{化学结合水}}；干燥{{不能排除化学结合水}}。',
+        points:[
+          '分为：{{自由水}}、{{大气吸附水}} 和 {{化学结合水}}。',
+          '干燥时 {{不能排除}} 的是 {{化学结合水}}（自由水极易排，大气吸附水较难排）。'
+        ], mnemonic:'自由易、吸附难、化学结合排不出。' },
+      { id:'K21', ch:'ch4', tier:'s1', page:'P174', level:'must', formats:['fill'], diag:'d7', title:'干燥内外扩散的作用力',
+        hook:'内扩散：{{扩散渗透力 + 毛细管力}}；外扩散：{{表面与介质水蒸气分压差}}。',
+        points:[
+          '内扩散作用力：{{扩散渗透力}} 和 {{毛细管力}}。',
+          '外扩散作用力：{{坯体表面与周围介质的水蒸气分压差}}。'
+        ] },
+      { id:'K22', ch:'ch4', tier:'s2', page:'P179', level:'must', formats:['short'], diag:'d7', title:'影响干燥内扩散与外扩散的因素（4+3）',
+        hook:'内看{{粗管、升温降黏、湿差、热湿同向}}；外看{{高温低湿、快风逆流、大流量}}。',
+        analogy:'吹干厚毛巾：内部由粗纤维和热气把水往外推（内扩散），外面用大热风迎面迅速吹走水汽（外扩散）。',
+        points:[
+          '内扩散（4 点）：① 瘠性料多、{{颗粒粗 → 毛细管径粗 → 阻力小、扩散快}}；② {{坯体温度}} 升高 → 水的表面张力略减、{{黏度显著下降}} → 扩散加快；③ 内部与表面湿度差；④ 内部温度高于表面温度时，{{热扩散与湿扩散方向一致，加强内扩散}}（电热、微波、远红外干燥）。',
+          '外扩散（3 点）：① {{空气温度高、湿度小}} → 外扩散快；② 加快流速、空气与坯体 {{移动方向相反}} → 提高外扩散；③ 加大 {{空气流量}} 带走更多水分。'
+        ], mnemonic:'内看粗管/升温/湿差/热湿同向；外看高温低湿/快风逆流/大流量。' },
+      { id:'K23', ch:'ch4', tier:'s1', page:'P187', level:'must', formats:['short'], diag:'d7', title:'排塑（排胶）的三大作用',
+        hook:'{{排黏合剂}}（创造烧成条件）、{{获机械强度}}、{{防烧成还原}}。',
+        points:[
+          '① {{排除坯体中的黏合剂（黏结剂）}}，为下一步烧成创造条件。',
+          '② 使坯体获得一定的 {{机械强度}}。',
+          '③ 避免黏合剂在烧成时的 {{还原作用}}。'
+        ], mnemonic:'排黏剂、得强度、防还原。' },
 
-      // Ch5: 8 cards
-      { id:'K24', ch:'ch5', page:'P22', level:'must', formats:['term'], diag:'d8', title:'烧结温度与烧结范围', points:[
-        '烧结温度（完全烧结温度）：坯体加热至液相填充气孔，{{开口气孔率降至最低、收缩率最大、致密度最高}} 时的温度。',
-        '烧结范围：从 {{烧结温度}} 到 {{软化温度}} 之间的温度范围。'
-      ], mnemonic:'三极：孔最小、缩最大、密最高；上限是软化温度。' },
-      { id:'K25', ch:'ch5', page:'P189', level:'must', formats:['term','choice'], diag:'d8', title:'固相烧结 vs 液相烧结', points:[
-        '固相烧结：粉末 {{完全在固相情况}} 下达到致密化的烧结过程。',
-        '液相烧结：烧结过程中 {{有液相生成参与反应}}（可 {{降低烧结温度、提高坯体密度}}）。'
-      ] },
-      { id:'K26', ch:'ch5', page:'P190', level:'must', formats:['fill','short'], diag:'d8', title:'烧结的热力学驱动力', points:[
-        '热力学上，烧结是 {{系统总能量减小}} 的过程；由 {{致密化}} 和 {{晶粒长大}} 共同作用，使 {{总界面能降低}}。'
-      ] },
-      { id:'K27', ch:'ch5', page:'P192', level:'must', formats:['short','choice'], diag:'d8', title:'蒸发-凝聚传质特点', points:[
-        '① 坯体 {{不发生收缩}}；② 坯体 {{密度不变}}；③ 物质需加热到产生 {{足够蒸气压}} 的温度。'
-      ], mnemonic:'蒸凝两不变（不缩、密不变）+ 够蒸气压。' },
-      { id:'K28', ch:'ch5', page:'P194', level:'must', formats:['fill','short'], diag:'d8', title:'烧结后期的扩散传质特征', points:[
-        '气孔完全孤立，仅能通过 {{晶界扩散}} 或 {{体积扩散}} 排除；晶粒明显长大；累计总收缩率达 {{90%~100%}}，因此 {{本阶段收缩率比较小}}。'
-      ] },
-      { id:'K29', ch:'ch5', page:'P197', level:'key', formats:['term','short'], diag:'d8', title:'团聚的定义与对烧结的影响', points:[
-        '定义：粉末颗粒经过 {{牢固结合}} 和/或 {{化学反应}} 形成的 {{巨大颗粒}}。',
-        '影响：团聚体间大间隙需要 {{更长的烧结时间}}；团聚体内部先收缩会 {{进一步拉大相互间隙}}；导致 {{生坯密度不均}}、烧结速率不同产生 {{内应力}}，易形成 {{界面缝隙、裂纹和残余大孔}}，阻碍致密化、降低可靠性。'
-      ] },
-      { id:'K30', ch:'ch5', page:'P205', level:'key', formats:['short'], diag:'d8', title:'冷却速度过快对产品性能的影响', points:[
-        '① 影响坯体中 {{晶相的大小}}，尤其是 {{晶体的应力状态}}。',
-        '② 含玻璃相多的致密坯体，冷却至玻璃相由 {{塑性状态转为固态}} 时结构显著变化，引起较大应力。',
-        '③ 冷却太快导致 {{内外散热不均匀}}，造成 {{应力不均匀而开裂}}。'
-      ] },
-      { id:'K31', ch:'ch5', page:'P205+', level:'must', formats:['short'], diag:'d10', title:'快速烧成应满足的工艺条件', points:[
-        '坯釉料自身 4 项（重点）：① {{干燥收缩和烧成收缩均小}}；② {{热膨胀系数小}}；③ {{导热性能（系数）好}}；④ {{含晶型转变的成分少}}。',
-        '外部 4 条：减少入窑水分提高入窑温度；控制坯体厚度/形状/大小；选用温差小保温良好的窑炉；选用 {{抗热震性}} 良好的窑具。'
-      ], mnemonic:'两缩一膨小，导热好，晶变少。' },
+      // Ch5: 9 cards (K24 split into K24 + K24b so Term count = EXACTLY 10)
+      { id:'K24', ch:'ch5', tier:'s1', page:'P22', level:'must', formats:['term'], diag:'d8', title:'烧结温度',
+        hook:'液相填孔达到{{三极}}：{{开口气孔率最低、收缩率最大、致密度最高}}时的温度。',
+        analogy:'海绵吸满水再拧紧到极致：孔隙最少、缩到最小、最紧实的那一刻。',
+        points:[
+          '又称完全烧结温度：坯体加热至相当数量液相填充气孔，{{开口气孔率降至最低、收缩率最大、致密度最高}} 时对应的温度。'
+        ], mnemonic:'记三极：孔最小、缩最大、密最高。' },
+      { id:'K24b', ch:'ch5', tier:'s1', page:'P22', level:'must', formats:['term'], diag:'d8', title:'烧结范围',
+        hook:'从{{烧结温度}}到{{软化温度}}之间的温度区间。',
+        analogy:'煮饺子“刚熟到煮烂变形”之间的安全火候窗口，上限是软化而不是完全熔化。',
+        points:[
+          '从 {{烧结温度}} 到 {{软化温度}} 之间的温度范围（上限为软化温度）。'
+        ], mnemonic:'烧结范围上限是软化温度；釉熔融范围上限是完全熔融温度。' },
+      { id:'K25', ch:'ch5', tier:'s1', page:'P189', level:'must', formats:['term','choice'], diag:'d8', title:'固相烧结 vs 液相烧结',
+        hook:'固相烧结{{完全固相}}致密化；液相烧结{{有液相参与}}（可{{降烧温、提密度}}）。',
+        points:[
+          '固相烧结：粉末 {{完全在固相情况}} 下达到致密化的烧结过程。',
+          '液相烧结：烧结过程中 {{有液相生成参与反应}}（可 {{降低烧结温度、提高坯体密度}}）。'
+        ] },
+      { id:'K26', ch:'ch5', tier:'s3', page:'P190', level:'must', formats:['fill','short'], diag:'d8', title:'烧结的热力学驱动力',
+        hook:'系统{{总能量减小}}；由{{致密化}}与{{晶粒长大}}共同作用，使{{总界面能降低}}。',
+        points:[
+          '热力学上，烧结是 {{系统总能量减小}} 的过程；由 {{致密化}} 和 {{晶粒长大}} 共同作用，使 {{总界面能降低}}。'
+        ] },
+      { id:'K27', ch:'ch5', tier:'s3', page:'P192', level:'must', formats:['short','choice'], diag:'d8', title:'蒸发-凝聚传质特点',
+        hook:'两不变（{{不收缩、密度不变}}）+ 需加热到产生{{足够蒸气压}}的温度。',
+        analogy:'像冰块之间升华结冰搭桥：颗粒表面长出颈部连起来，但中心距离没拉近、整体没缩水。',
+        points:[
+          '① 坯体 {{不发生收缩}}；② 坯体 {{密度不变}}；③ 物质需加热到产生 {{足够蒸气压}} 的温度。'
+        ], mnemonic:'蒸凝两不变（不缩、密不变）+ 够蒸气压。' },
+      { id:'K28', ch:'ch5', tier:'s3', page:'P194', level:'must', formats:['fill','short'], diag:'d8', title:'烧结后期的扩散传质特征',
+        hook:'孤立气孔仅靠{{晶界扩散/体积扩散}}排除；累计收缩达{{90%~100%}}，{{本阶段收缩率小}}。',
+        points:[
+          '气孔完全孤立，仅能通过 {{晶界扩散}} 或 {{体积扩散}} 排除；晶粒明显长大；累计总收缩率达 {{90%~100%}}，因此 {{本阶段收缩率比较小}}。'
+        ] },
+      { id:'K29', ch:'ch5', tier:'s3', page:'P197', level:'key', formats:['term','short'], diag:'d8', title:'团聚的定义与对烧结的影响',
+        hook:'颗粒经{{牢固结合/化学反应}}成{{巨大颗粒}}；大缝隙难烧密、内先缩产生{{应力裂纹与大孔}}。',
+        analogy:'像面粉结成大疙瘩：疙瘩自己先变硬缩紧，和周围拉开大裂缝，怎么蒸也揉不匀。',
+        points:[
+          '定义：粉末颗粒经过 {{牢固结合}} 和/或 {{化学反应}} 形成的 {{巨大颗粒}}。',
+          '影响：团聚体间大间隙需要 {{更长的烧结时间}}；团聚体内部先收缩会 {{进一步拉大相互间隙}}；导致 {{生坯密度不均}}、烧结速率不同产生 {{内应力}}，易形成 {{界面缝隙、裂纹和残余大孔}}，阻碍致密化、降低可靠性。'
+        ] },
+      { id:'K30', ch:'ch5', tier:'s3', page:'P205', level:'key', formats:['short'], diag:'d8', title:'冷却速度过快对产品性能的影响',
+        hook:'影响{{晶相大小与应力}}；玻璃相{{塑性→固态}}生大应力；{{内外散热不均}}导致开裂。',
+        analogy:'滚烫玻璃杯立刻浇冷水：表层先缩紧变成硬壳，里面还滚烫胀着，内外拉扯当场裂开。',
+        points:[
+          '① 影响坯体中 {{晶相的大小}}，尤其是 {{晶体的应力状态}}。',
+          '② 含玻璃相多的致密坯体，冷却至玻璃相由 {{塑性状态转为固态}} 时结构显著变化，引起较大应力。',
+          '③ 冷却太快导致 {{内外散热不均匀}}，造成 {{应力不均匀而开裂}}。'
+        ] },
+      { id:'K31', ch:'ch5', tier:'s2', page:'P205+', level:'must', formats:['short'], diag:'d10', title:'快速烧成应满足的工艺条件',
+        hook:'自身 4 条（{{两缩一膨小、导热好、晶变成分少}}）+ 外部控水升温、控厚形、好窑炉与{{抗热震}}窑具。',
+        analogy:'像短跑选手：自己不变形（缩膨小）、散热传热快（导热好）、少折腾（晶变少），再配轻快跑道。',
+        points:[
+          '坯釉料自身 4 项（重点）：① {{干燥收缩和烧成收缩均小}}；② {{热膨胀系数小}}；③ {{导热性能（系数）好}}；④ {{含晶型转变的成分少}}。',
+          '外部 4 条：减少入窑水分提高入窑温度；控制坯体厚度/形状/大小；选用温差小保温良好的窑炉；选用 {{抗热震性}} 良好的窑具。'
+        ], mnemonic:'两缩一膨小，导热好，晶变少。' },
 
       // Ch6: 3 cards
-      { id:'K32', ch:'ch6', page:'P107~108', level:'must', formats:['choice','short'], diag:'d9', title:'釉层特点与作用', points:[
-        '特点：属硅酸盐 {{玻璃态物质}}、{{无固定熔点}}、{{各向同性}}；含较多 {{Al₂O₃}}（增黏防流釉），具 {{非均质性}}（含玻璃相、晶相、气泡）。',
-        '作用：① 表面 {{平滑呈光泽}}，良好 {{装饰效果}}；② 致密釉层 {{阻止液体和气体渗入}}；③ 提高制品 {{强度、表面硬度及热稳定性}}。'
-      ], mnemonic:'玻璃态无固定熔点、各向同性、非均质。' },
-      { id:'K33', ch:'ch6', page:'P109', level:'must', formats:['term','fill'], diag:'d9', title:'釉的熔融温度范围', points:[
-        '由 {{始熔温度}} 至 {{完全熔融温度}} 之间的温度范围。'
-      ], mnemonic:'上限是完全熔融温度（烧结范围上限是软化温度）。' },
-      { id:'K34', ch:'ch6', page:'P115~116', level:'must', formats:['choice','short'], diag:'d9', title:'坯釉热膨胀应力三态与中间层作用', points:[
-        '{{α(釉) 略小于 α(坯)}}：产生 {{适度压应力}}，{{最有利}}（提高强度、防惊釉）。',
-        '{{α(釉) << α(坯)（压应力过大）}}：单面施釉 {{上凸}}，产生 {{圆圈状裂纹/脱落}}。',
-        '{{α(釉) > α(坯)}}：釉受 {{张应力（拉伸应力）}}，单面施釉 {{下凹}}，产生 {{交错网状裂纹}}。',
-        '{{α(釉) ≈ α(坯)}}：无应力或极小应力。',
-        '中间层 3 作用：① {{调节膨胀匹配}}；② {{强化坯釉结合}}；③ 使 {{接触面粗糙}}，增加釉料 {{黏附力}}。'
-      ], mnemonic:'适压有利，过压上凸圆裂，釉大拉凹网裂；调膨胀、强结合、粗面增黏附。' },
+      { id:'K32', ch:'ch6', tier:'s3', page:'P107~108', level:'must', formats:['choice','short'], diag:'d9', title:'釉层特点与作用',
+        hook:'{{玻璃态、无固定熔点、各向同性、非均质}}（含较多{{Al₂O₃}}）；作用为{{装饰、防渗、提强热稳}}。',
+        points:[
+          '特点：属硅酸盐 {{玻璃态物质}}、{{无固定熔点}}、{{各向同性}}；含较多 {{Al₂O₃}}（增黏防流釉），具 {{非均质性}}（含玻璃相、晶相、气泡）。',
+          '作用：① 表面 {{平滑呈光泽}}，良好 {{装饰效果}}；② 致密釉层 {{阻止液体和气体渗入}}；③ 提高制品 {{强度、表面硬度及热稳定性}}。'
+        ], mnemonic:'玻璃态无固定熔点、各向同性、非均质。' },
+      { id:'K33', ch:'ch6', tier:'s1', page:'P109', level:'must', formats:['term','fill'], diag:'d9', title:'釉的熔融温度范围',
+        hook:'由{{始熔温度}}至{{完全熔融温度}}之间的温度范围。',
+        analogy:'像奶酪开始软化拉丝，直到完全化成一滩液体的那一段温度窗口。',
+        points:[
+          '由 {{始熔温度}} 至 {{完全熔融温度}} 之间的温度范围。'
+        ], mnemonic:'上限是完全熔融温度（烧结范围上限是软化温度）。' },
+      { id:'K34', ch:'ch6', tier:'s2', page:'P115~116', level:'must', formats:['choice','short'], diag:'d9', title:'坯釉热膨胀应力三态与中间层作用',
+        hook:'{{α釉略小适压最有利}}；{{过压上凸圆裂}}；{{α釉大拉凹网裂}}；中间层{{调膨胀、强结合、粗面增黏附}}。',
+        analogy:'像贴手机膜：膜比屏幕略收紧贴得牢；膜缩得太狠会把板翘拱起边；膜撑得太大表面会绷出蛛网裂纹。',
+        points:[
+          '{{α(釉) 略小于 α(坯)}}：产生 {{适度压应力}}，{{最有利}}（提高强度、防惊釉）。',
+          '{{α(釉) << α(坯)（压应力过大）}}：单面施釉 {{上凸}}，产生 {{圆圈状裂纹/脱落}}。',
+          '{{α(釉) > α(坯)}}：釉受 {{张应力（拉伸应力）}}，单面施釉 {{下凹}}，产生 {{交错网状裂纹}}。',
+          '{{α(釉) ≈ α(坯)}}：无应力或极小应力。',
+          '中间层 3 作用：① {{调节膨胀匹配}}；② {{强化坯釉结合}}；③ 使 {{接触面粗糙}}，增加釉料 {{黏附力}}。'
+        ], mnemonic:'适压有利，过压上凸圆裂，釉大拉凹网裂；调膨胀、强结合、粗面增黏附。' },
 
       // Ch7: 2 essay cards
-      { id:'E01', ch:'ch7', page:'课堂点名', level:'must', formats:['essay','short'], diag:'d10', title:'固废资源在陶瓷行业中的利用途径、问题及意义', points:[
-        '1. 预处理（一理 4 步）：{{分类、破碎、除铁、均化}}（除杂并保证成分均一）。',
-        '2. 利用途径（四用）：① 回配坯釉（内三废）：{{废坯、废瓷、抛光废渣}}；② 替代原料（外三废）：{{粉煤灰、尾矿、煤矸石}}；③ 助熔节能：{{废玻璃}} 可 {{助熔降能耗}}；④ 制备新品：{{透水砖、发泡陶瓷}}。',
-        '3. 问题与控制（一控）：固废 {{成分波动大}}，必须 {{严格控制掺量和工艺}}，避免 {{开裂、变形}} 等缺陷。',
-        '4. 综合意义（四益）：{{节约原料、减少污染、降低成本}}，推动陶瓷行业 {{绿色发展}}。'
-      ], mnemonic:'一理、四用、一控、四益。' },
-      { id:'E02', ch:'ch7', page:'课堂点名', level:'must', formats:['essay','short'], diag:'d10', title:'陶瓷完整工艺流程（7 大环节）', points:[
-        '① 原料预处理：{{破碎、除铁、粉磨、筛分}}（第 1 次除铁）。',
-        '② 坯料制备：按配方配料混合，经 {{球磨、除铁、过筛、陈腐}} 等制成 {{可塑泥料、注浆料或干粉料}}（第 2 次除铁 + 陈腐）。',
-        '③ 成型：分别采用 {{可塑成型、注浆成型、干压成型}} 等制成坯体（三料配三型）。',
-        '④ 干燥：{{排除水分、提高坯体强度}}（防止烧成开裂）。',
-        '⑤ 按需施釉：形成平滑致密釉面（先施釉，再烧成）。',
-        '⑥ 高温烧成：发生 {{烧结、玻化，形成致密瓷体}}。',
-        '⑦ 冷却与后段：{{冷却、检选及必要的后加工}}，得到成品。'
-      ], mnemonic:'原→料→成→干→釉→烧→冷（两除铁、三料三型）。' }
+      { id:'E01', ch:'ch7', tier:'s2', page:'课堂点名', level:'must', formats:['essay','short'], diag:'d10', title:'固废资源在陶瓷行业中的利用途径、问题及意义',
+        hook:'按{{一理、四用、一控、四益}}展开：预处理 4 步 → 内/外三废+废玻璃+新品 → 严控掺量 → 节料减污降本绿色发展。',
+        points:[
+          '1. 预处理（一理 4 步）：{{分类、破碎、除铁、均化}}（除杂并保证成分均一）。',
+          '2. 利用途径（四用）：① 回配坯釉（内三废）：{{废坯、废瓷、抛光废渣}}；② 替代原料（外三废）：{{粉煤灰、尾矿、煤矸石}}；③ 助熔节能：{{废玻璃}} 可 {{助熔降能耗}}；④ 制备新品：{{透水砖、发泡陶瓷}}。',
+          '3. 问题与控制（一控）：固废 {{成分波动大}}，必须 {{严格控制掺量和工艺}}，避免 {{开裂、变形}} 等缺陷。',
+          '4. 综合意义（四益）：{{节约原料、减少污染、降低成本}}，推动陶瓷行业 {{绿色发展}}。'
+        ], mnemonic:'一理、四用、一控、四益。' },
+      { id:'E02', ch:'ch7', tier:'s2', page:'课堂点名', level:'must', formats:['essay','short'], diag:'d10', title:'陶瓷完整工艺流程（7 大环节）',
+        hook:'{{原→料→成→干→釉→烧→冷}}（{{两除铁、三料配三型}}、干提强、烧玻化、冷检加）。',
+        points:[
+          '① 原料预处理：{{破碎、除铁、粉磨、筛分}}（第 1 次除铁）。',
+          '② 坯料制备：按配方配料混合，经 {{球磨、除铁、过筛、陈腐}} 等制成 {{可塑泥料、注浆料或干粉料}}（第 2 次除铁 + 陈腐）。',
+          '③ 成型：分别采用 {{可塑成型、注浆成型、干压成型}} 等制成坯体（三料配三型）。',
+          '④ 干燥：{{排除水分、提高坯体强度}}（防止烧成开裂）。',
+          '⑤ 按需施釉：形成平滑致密釉面（先施釉，再烧成）。',
+          '⑥ 高温烧成：发生 {{烧结、玻化，形成致密瓷体}}。',
+          '⑦ 冷却与后段：{{冷却、检选及必要的后加工}}，得到成品。'
+        ], mnemonic:'原→料→成→干→釉→烧→冷（两除铁、三料三型）。' }
     ];
 
     // ================= 3 CALCULATION MOTHER PROBLEMS =================
     const CALC_ITEMS = [
-      { id:'M01', ch:'calc', page:'P105', level:'must', formats:['calc'], title:'母题 2-4：配制 Mg₂Al₄[Si₅O₁₈] 原料质量', points:[
-        '第 1 步算 M：目标物 {{584 g/mol}}；碱式碳酸镁 {{364 g/mol}}（含 {{4 个 Mg}}）；Al(OH)₃ {{78 g/mol}}；SiO₂ {{60 g/mol}}。',
-        '第 2 步算 n（50g）：{{50 ÷ 584 ≈ 0.08562 mol}}。',
-        '第 3 步守恒：碱式碳酸镁 {{(2÷4)×364×n ≈ 15.58 g}}；Al(OH)₃ {{26.71 g}}；SiO₂ {{25.68 g}}。'
-      ], mnemonic:'碱式碳酸镁 1 分子含 4 个 Mg，系数为 2÷4！' },
-      { id:'M02', ch:'calc', page:'P105', level:'must', formats:['calc'], title:'母题 2-5：配制 Li₂ZnTi₃O₈ 原料质量', points:[
-        '第 1 步算 M：目标物 {{350.98 g/mol}}；Li₂CO₃ {{73.88 g/mol}}（含 {{2 个 Li}}）；Zn(NO₃)₂ {{189.40 g/mol}}；TiO₂ {{79.90 g/mol}}。',
-        '第 2 步算 n（100g）：{{100 ÷ 350.98 ≈ 0.28492 mol}}。',
-        '第 3 步守恒：Li₂CO₃ {{21.05 g}}；Zn(NO₃)₂ {{53.96 g}}；TiO₂ {{68.29 g}}。'
-      ], mnemonic:'若题干给六水 Zn(NO₃)₂·6H₂O，M 改为 297.40！' },
-      { id:'M03', ch:'calc', page:'P105', level:'must', formats:['calc'], title:'母题 2-6：化学组成（表 2.23）改写实验式', points:[
-        '第 1 步：{{先撇掉灼减 4.90%}}，各氧化物 wt% ÷ 摩尔质量得摩尔份数。',
-        '第 2 步：坯料默认基准 {{Al₂O₃ + Fe₂O₃ = 0.18939 + 0.00551 = 0.19490}}。',
-        '第 3 步：{{(0.107 CaO · 0.005 MgO · 0.150 K₂O · 0.036 Na₂O) · (0.972 Al₂O₃ · 0.028 Fe₂O₃) · 6.022 SiO₂}}。'
-      ], mnemonic:'先撇灼减 → 除摩尔质量 → 归一 → 碱·中·酸排序。' }
+      { id:'M01', ch:'calc', page:'P105', level:'must', formats:['calc'], title:'母题 2-4：配制 Mg₂Al₄[Si₅O₁₈] 原料质量',
+        hook:'先算 M（{{584 / 364 / 78 / 60}}），50g 得 n≈{{0.08562}}，碱式碳酸镁按{{2÷4}}折算＝{{15.58 g}}。',
+        points:[
+          '第 1 步算 M：目标物 {{584 g/mol}}；碱式碳酸镁 {{364 g/mol}}（含 {{4 个 Mg}}）；Al(OH)₃ {{78 g/mol}}；SiO₂ {{60 g/mol}}。',
+          '第 2 步算 n（50g）：{{50 ÷ 584 ≈ 0.08562 mol}}。',
+          '第 3 步守恒：碱式碳酸镁 {{(2÷4)×364×n ≈ 15.58 g}}；Al(OH)₃ {{26.71 g}}；SiO₂ {{25.68 g}}。'
+        ], mnemonic:'碱式碳酸镁 1 分子含 4 个 Mg，系数为 2÷4！' },
+      { id:'M02', ch:'calc', page:'P105', level:'must', formats:['calc'], title:'母题 2-5：配制 Li₂ZnTi₃O₈ 原料质量',
+        hook:'先算 M（{{350.98 / 73.88 / 189.40 / 79.90}}），100g 得 n≈{{0.28492}}，Li₂CO₃={{21.05 g}}。',
+        points:[
+          '第 1 步算 M：目标物 {{350.98 g/mol}}；Li₂CO₃ {{73.88 g/mol}}（含 {{2 个 Li}}）；Zn(NO₃)₂ {{189.40 g/mol}}；TiO₂ {{79.90 g/mol}}。',
+          '第 2 步算 n（100g）：{{100 ÷ 350.98 ≈ 0.28492 mol}}。',
+          '第 3 步守恒：Li₂CO₃ {{21.05 g}}；Zn(NO₃)₂ {{53.96 g}}；TiO₂ {{68.29 g}}。'
+        ], mnemonic:'若题干给六水 Zn(NO₃)₂·6H₂O，M 改为 297.40！' },
+      { id:'M03', ch:'calc', page:'P105', level:'must', formats:['calc'], title:'母题 2-6：化学组成（表 2.23）改写实验式',
+        hook:'先撇掉灼减{{4.90%}} → 各 wt% ÷ M → 按{{Al₂O₃+Fe₂O₃=0.19490}}归一 → 碱·中·酸排序。',
+        points:[
+          '第 1 步：{{先撇掉灼减 4.90%}}，各氧化物 wt% ÷ 摩尔质量得摩尔份数。',
+          '第 2 步：坯料默认基准 {{Al₂O₃ + Fe₂O₃ = 0.18939 + 0.00551 = 0.19490}}。',
+          '第 3 步：{{(0.107 CaO · 0.005 MgO · 0.150 K₂O · 0.036 Na₂O) · (0.972 Al₂O₃ · 0.028 Fe₂O₃) · 6.022 SiO₂}}。'
+        ], mnemonic:'先撇灼减 → 除摩尔质量 → 归一 → 碱·中·酸排序。' }
     ];
 
     const ALL_ITEMS = [...KNOW, ...CALC_ITEMS];
@@ -947,12 +1252,17 @@
     try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); if (Array.isArray(s)) mastered = new Set(s); } catch (_) {}
 
     let activeTab = 'bank';
-    let viewMode = 'chapter'; // 'chapter' | 'format'
+    let viewMode = 'sprint'; // 'sprint' | 'chapter' | 'format'
+    let sprintFilter = 'all';
     let chFilter = 'all';
     let fmtFilter = 'all';
     let bankSub = 'all';
     let searchQuery = '';
     let maskMode = false;
+    let compactMode = true;
+    try { if (localStorage.getItem('ceramic_compact_v5') === '0') compactMode = false; } catch (_) {}
+    let expandedIds = new Set();
+    let mnemonicTab = 'mnemonic';
 
     let thixoState = 'shake';
     let pressStage = 2;
@@ -966,6 +1276,9 @@
     let fcDeck = ALL_ITEMS.map(x => x.id);
     let fcIndex = 0;
     let fcFlipped = false;
+    let fcHintShown = false;
+    let fcStreak = 0;
+    let fcStatusMsg = '';
 
     function saveMastered() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(mastered))); } catch (_) {}
@@ -996,7 +1309,34 @@
       w.classList.toggle('hidden');
       if (!w.classList.contains('hidden')) document.getElementById('searchInput').focus();
     }
-    function openMnemonicModal() { document.getElementById('mnemonicModal').classList.remove('hidden'); }
+    function syncCompactBtn() {
+      const btn = document.getElementById('compactToggleBtn');
+      if (!btn) return;
+      btn.textContent = compactMode ? '极简' : '全文';
+      btn.classList.toggle('active-teal', compactMode);
+    }
+    function toggleCompactMode() {
+      compactMode = !compactMode;
+      expandedIds.clear();
+      try { localStorage.setItem('ceramic_compact_v5', compactMode ? '1' : '0'); } catch (_) {}
+      syncCompactBtn();
+      renderBank();
+    }
+    function toggleCardExpand(id) {
+      if (expandedIds.has(id)) expandedIds.delete(id); else expandedIds.add(id);
+      renderBank();
+    }
+    function switchMnemonicTab(tab) {
+      mnemonicTab = tab;
+      document.getElementById('modalTabMnemonic').classList.toggle('on-teal', tab === 'mnemonic');
+      document.getElementById('modalTabContrast').classList.toggle('on-teal', tab === 'contrast');
+      document.getElementById('mnemonicTabBody').classList.toggle('hidden', tab !== 'mnemonic');
+      document.getElementById('contrastTabBody').classList.toggle('hidden', tab !== 'contrast');
+    }
+    function openMnemonicModal(tab) {
+      switchMnemonicTab(tab || 'mnemonic');
+      document.getElementById('mnemonicModal').classList.remove('hidden');
+    }
     function closeMnemonicModal() { document.getElementById('mnemonicModal').classList.add('hidden'); }
 
     function switchTab(tab, jumpId) {
@@ -1023,14 +1363,16 @@
       if (activeTab === 'flashcard') renderFlashcard();
     }
 
-    // ================= TAB 1: DUAL-VIEW KNOWLEDGE BANK =================
+    // ================= TAB 1: 3-WAY COGNITIVE KNOWLEDGE BANK =================
     function setViewMode(mode) {
       viewMode = mode;
+      document.getElementById('viewSprintBtn').classList.toggle('on-teal', mode === 'sprint');
       document.getElementById('viewChapterBtn').classList.toggle('on-teal', mode === 'chapter');
       document.getElementById('viewFormatBtn').classList.toggle('on-teal', mode === 'format');
       renderPrimaryFilterStrip();
       renderBank();
     }
+    function setSprintFilter(s) { sprintFilter = s; renderPrimaryFilterStrip(); renderBank(); }
     function setChFilter(c) { chFilter = c; renderPrimaryFilterStrip(); renderBank(); }
     function setFmtFilter(f) { fmtFilter = f; renderPrimaryFilterStrip(); renderBank(); }
     function setBankSub(s) { bankSub = s; renderBank(); }
@@ -1038,13 +1380,20 @@
 
     function renderPrimaryFilterStrip() {
       const strip = document.getElementById('primaryFilterStrip');
-      if (viewMode === 'chapter') {
-        strip.innerHTML = `<button type="button" class="pill-btn ${chFilter==='all'?'active-teal':''}" onclick="setChFilter('all')">全部 36</button>` +
+      if (viewMode === 'sprint') {
+        strip.innerHTML = `<button type="button" class="pill-btn ${sprintFilter==='all'?'active-teal':''}" onclick="setSprintFilter('all')">全部 ${KNOW.length}</button>` +
+          SPRINTS.map(s => {
+            const cnt = KNOW.filter(k => k.tier === s.id).length;
+            return `<button type="button" class="pill-btn ${sprintFilter===s.id?'active-teal':''}" onclick="setSprintFilter('${s.id}')">${s.short} ${cnt}</button>`;
+          }).join('');
+      } else if (viewMode === 'chapter') {
+        strip.innerHTML = `<button type="button" class="pill-btn ${chFilter==='all'?'active-teal':''}" onclick="setChFilter('all')">全部 ${KNOW.length}</button>` +
           CHAPTERS.map(c => `<button type="button" class="pill-btn ${chFilter===c.id?'active-teal':''}" onclick="setChFilter('${c.id}')">${c.short}</button>`).join('');
       } else {
-        strip.innerHTML = ['all','choice','fill','term','short','essay'].map(f =>
-          `<button type="button" class="pill-btn ${fmtFilter===f?'active-teal':''}" onclick="setFmtFilter('${f}')">${FMT_LONG[f]}</button>`
-        ).join('');
+        strip.innerHTML = ['all','choice','fill','term','short','essay'].map(f => {
+          const cnt = f === 'all' ? KNOW.length : KNOW.filter(k => k.formats.includes(f)).length;
+          return `<button type="button" class="pill-btn ${fmtFilter===f?'active-teal':''}" onclick="setFmtFilter('${f}')">${FMT_LONG[f]} ${cnt}</button>`;
+        }).join('');
       }
     }
 
@@ -1055,12 +1404,13 @@
       });
 
       const list = KNOW.filter(it => {
+        if (viewMode === 'sprint' && sprintFilter !== 'all' && it.tier !== sprintFilter) return false;
         if (viewMode === 'chapter' && chFilter !== 'all' && it.ch !== chFilter) return false;
         if (viewMode === 'format' && fmtFilter !== 'all' && !it.formats.includes(fmtFilter)) return false;
         if (bankSub === 'must' && it.level !== 'must') return false;
         if (bankSub === 'unmastered' && mastered.has(it.id)) return false;
         if (searchQuery) {
-          const hay = `${it.id} ${it.page} ${it.title} ${it.points.join(' ')} ${it.mnemonic||''}`.toLowerCase();
+          const hay = `${it.id} ${it.page} ${it.title} ${it.hook||''} ${it.analogy||''} ${it.points.join(' ')} ${it.mnemonic||''}`.toLowerCase();
           if (!hay.includes(searchQuery)) return false;
         }
         return true;
@@ -1074,7 +1424,29 @@
 
       const renderCard = it => {
         const done = mastered.has(it.id);
+        const isCompact = compactMode && !expandedIds.has(it.id);
         const lvTag = it.level === 'must' ? '<span class="tag tag-brick">必考</span>' : it.level === 'supp' ? '<span class="tag tag-sky">补·书页</span>' : '';
+        if (isCompact) {
+          return `<article class="card ${done?'card-mastered':''} stack-col" style="gap:8px;padding:12px;">
+            <div class="row-between" style="align-items:flex-start;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0;">
+                <span class="tag tag-muted">${it.id}</span>
+                ${lvTag}
+                <span class="tag tag-muted">${it.page}</span>
+              </div>
+              <button type="button" class="pill-btn ${done?'active-sage':''}" style="min-height:30px;padding:0 10px;" onclick="toggleMastered('${it.id}')">${done?'已会':'打卡'}</button>
+            </div>
+            <div style="font-size:14px;font-weight:700;line-height:1.38;">${it.title}</div>
+            <div class="hook-box">${fmtKw(it.hook)}</div>
+            <div class="row-between" style="gap:6px;padding-top:2px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;">
+                <button type="button" class="link-btn" style="color:var(--teal);" onclick="toggleCardExpand('${it.id}')">展开详情 ▾</button>
+                ${it.formats.map(f => `<span class="tag ${FMT_CLS[f]}" style="padding:1px 6px;">${FMT_NAME[f]}</span>`).join('')}
+              </div>
+              ${it.diag ? `<button type="button" class="link-btn" style="color:var(--terra);" onclick="jumpToDiagram('${it.diag}')">看图解 →</button>` : ''}
+            </div>
+          </article>`;
+        }
         return `<article class="card ${done?'card-mastered':''} stack-col" style="gap:9px;">
           <div class="row-between" style="align-items:flex-start;">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0;">
@@ -1089,17 +1461,54 @@
             <span style="font-size:12px;color:var(--muted);">可考：</span>
             ${it.formats.map(f => `<span class="tag ${FMT_CLS[f]}">${FMT_NAME[f]}</span>`).join('')}
           </div>
+          <div class="hook-box"><strong style="color:var(--teal);">一句话：</strong>${fmtKw(it.hook)}</div>
           <ul class="point-list">
             ${it.points.map(p => `<li class="point-item"><span style="color:var(--teal);font-weight:700;">•</span><span>${fmtKw(p)}</span></li>`).join('')}
           </ul>
-          ${(it.mnemonic || it.diag) ? `<div class="row-between" style="padding-top:8px;border-top:1px solid var(--card-border);font-size:12px;color:var(--muted);">
-            <span>${it.mnemonic ? `<strong style="color:var(--teal);">口诀：</strong>${it.mnemonic}` : ''}</span>
-            ${it.diag ? `<button type="button" onclick="jumpToDiagram('${it.diag}')" style="border:0;background:transparent;color:var(--terra);font-weight:700;font-size:12px;white-space:nowrap;cursor:pointer;">看图解 →</button>` : ''}
+          ${it.analogy ? `<div class="analogy-box"><strong style="color:var(--sky);">生活画面：</strong>${it.analogy}</div>` : ''}
+          ${(it.mnemonic || it.diag || compactMode) ? `<div class="row-between" style="padding-top:8px;border-top:1px solid var(--card-border);font-size:12px;color:var(--muted);gap:8px;flex-wrap:wrap;">
+            <span style="flex:1;min-width:140px;">${it.mnemonic ? `<strong style="color:var(--teal);">口诀：</strong>${it.mnemonic}` : ''}</span>
+            <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+              ${compactMode ? `<button type="button" class="link-btn" style="color:var(--muted);" onclick="toggleCardExpand('${it.id}')">收起 ▴</button>` : ''}
+              ${it.diag ? `<button type="button" class="link-btn" style="color:var(--terra);" onclick="jumpToDiagram('${it.diag}')">看图解 →</button>` : ''}
+            </div>
           </div>` : ''}
         </article>`;
       };
 
-      if (viewMode === 'chapter') {
+      if (viewMode === 'sprint') {
+        const calcDone = CALC_ITEMS.filter(x => mastered.has(x.id)).length;
+        const blocks = [];
+        for (const sp of SPRINTS) {
+          const items = list.filter(x => x.tier === sp.id);
+          if (!items.length) continue;
+          const spDone = items.filter(x => mastered.has(x.id)).length;
+          const pct = Math.round((spDone / items.length) * 100);
+          const calcJump = sp.id === 's2' ? `<div class="jump-calc-card" onclick="switchTab('calc')">
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:800;color:var(--amber);">去刷 3 道计算母题（P105）</div>
+              <div style="font-size:12px;color:var(--muted);">套用万能三步模板，80/20 抢分最稳 · 已掌握 ${calcDone}/3</div>
+            </div>
+            <span style="font-size:13px;font-weight:800;color:var(--amber);white-space:nowrap;">进入 →</span>
+          </div>` : '';
+          blocks.push(`<div class="stack-col" style="gap:10px;">
+            <div class="sprint-head">
+              <div class="row-between">
+                <span style="font-size:15px;font-weight:800;">${sp.title}</span>
+                <span class="tag tag-teal">${spDone}/${items.length}</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);">
+                <span style="line-height:1.4;">${sp.tip}</span>
+                <span class="tag tag-amber">${sp.time}</span>
+              </div>
+              <div class="mini-rail"><div class="mini-fill" style="width:${pct}%"></div></div>
+            </div>
+            ${calcJump}
+            ${items.map(renderCard).join('')}
+          </div>`);
+        }
+        el.innerHTML = blocks.join('');
+      } else if (viewMode === 'chapter') {
         const blocks = [];
         for (const ch of CHAPTERS) {
           const items = list.filter(x => x.ch === ch.id);
@@ -1562,36 +1971,74 @@
         </article>`).join('');
     }
 
-    // ================= TAB 4: FLASHCARDS (39 UNIFIED UNITS) =================
+    // ================= TAB 4: FLASHCARDS (40 UNIFIED UNITS + LEITNER SPACING) =================
     function rebuildDeck() {
       fcDeck = ALL_ITEMS.filter(x => {
         if (fcFilter === 'all') return true;
         if (fcFilter === 'unmastered') return !mastered.has(x.id);
+        if (fcFilter === 's1' || fcFilter === 's2' || fcFilter === 's3') return x.tier === fcFilter;
         return x.formats.includes(fcFilter);
       }).map(x => x.id);
-      fcIndex = 0; fcFlipped = false;
+      fcIndex = 0; fcFlipped = false; fcHintShown = false;
     }
-    function setFlashcardFilter(f) { fcFilter = f; rebuildDeck(); renderFlashcard(); }
+    function setFlashcardFilter(f) { fcFilter = f; fcStatusMsg = ''; rebuildDeck(); renderFlashcard(); }
     function shuffleDeck() {
       for (let i = fcDeck.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]]; }
-      fcIndex = 0; fcFlipped = false; renderFlashcard();
+      fcIndex = 0; fcFlipped = false; fcHintShown = false; fcStatusMsg = '已打乱顺序，开始交叉提取练习'; renderFlashcard();
     }
     function flipFlashcard() { if (!fcDeck.length) return; fcFlipped = !fcFlipped; renderFlashcard(); }
-    function moveFlashcard(d) { if (!fcDeck.length) return; fcIndex = (fcIndex + d + fcDeck.length) % fcDeck.length; fcFlipped = false; renderFlashcard(); }
-    function markCurrentFlashcard(ok) {
+    function revealFcHint(ev) { if (ev) ev.stopPropagation(); fcHintShown = true; renderFlashcard(); }
+    function moveFlashcard(d) {
+      if (!fcDeck.length) return;
+      fcIndex = (fcIndex + d + fcDeck.length) % fcDeck.length;
+      fcFlipped = false; fcHintShown = false; renderFlashcard();
+    }
+    function markFlashcardLeitner(rating) {
       if (!fcDeck.length) return;
       const id = fcDeck[fcIndex];
-      if (ok) mastered.add(id); else mastered.delete(id);
+      if (rating === 'again') {
+        mastered.delete(id);
+        fcStreak = 0;
+        fcStatusMsg = '已排到 3 张后重考';
+        if (fcDeck.length > 1) {
+          fcDeck.splice(fcIndex, 1);
+          const insertAt = Math.min(fcIndex + 3, fcDeck.length);
+          fcDeck.splice(insertAt, 0, id);
+          if (fcIndex >= fcDeck.length) fcIndex = 0;
+        }
+      } else if (rating === 'hard') {
+        mastered.delete(id);
+        fcStreak = 0;
+        fcStatusMsg = '已移至本组末尾复习';
+        if (fcDeck.length > 1) {
+          const wasLast = fcIndex === fcDeck.length - 1;
+          fcDeck.splice(fcIndex, 1);
+          fcDeck.push(id);
+          if (wasLast) fcIndex = 0;
+        }
+      } else {
+        mastered.add(id);
+        fcStreak += 1;
+        fcStatusMsg = `本轮连稳 ${fcStreak} 题`;
+        if (fcFilter === 'unmastered') {
+          fcDeck.splice(fcIndex, 1);
+          if (fcIndex >= fcDeck.length) fcIndex = 0;
+        } else {
+          fcIndex = (fcIndex + 1) % fcDeck.length;
+        }
+      }
       saveMastered();
-      if (fcFilter === 'unmastered' && ok) { fcDeck.splice(fcIndex, 1); if (fcIndex >= fcDeck.length) fcIndex = 0; }
-      else fcIndex = (fcIndex + 1) % fcDeck.length;
-      fcFlipped = false; renderFlashcard();
+      fcFlipped = false;
+      fcHintShown = false;
+      renderFlashcard();
     }
     function renderFlashcard() {
       document.querySelectorAll('.fc-chip').forEach(b => b.classList.toggle('active-teal', b.dataset.fc === fcFilter));
       const box = document.getElementById('fcContent');
       const cnt = document.getElementById('fcCounter');
       const hint = document.getElementById('fcHint');
+      const st = document.getElementById('fcLeitnerStatus');
+      if (st) st.textContent = fcStatusMsg || '提取练习：先回忆再翻面，按掌握度自动安排间隔重考';
       if (!fcDeck.length) {
         cnt.textContent = '0 / 0';
         box.innerHTML = `<div style="text-align:center;padding:30px 0;"><div style="font-size:16px;font-weight:700;color:var(--sage);">本组已全部记住！</div><p style="font-size:12px;color:var(--muted);">切换其他筛选继续巩固。</p></div>`;
@@ -1600,16 +2047,21 @@
       }
       const item = ALL_MAP[fcDeck[fcIndex]];
       cnt.textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+      const tierLabel = item.tier === 's1' ? '1阶速通' : item.tier === 's2' ? '2阶核心' : item.tier === 's3' ? '3阶补漏' : '';
       if (!fcFlipped) {
         box.innerHTML = `<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;">
           <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;">
             <span class="tag tag-muted">${item.id}</span>
             <span class="tag tag-muted">${item.page}</span>
+            ${tierLabel ? `<span class="tag tag-amber">${tierLabel}</span>` : ''}
             ${item.formats.map(f => `<span class="tag ${FMT_CLS[f]}">可考${FMT_NAME[f]}</span>`).join('')}
             ${mastered.has(item.id)?'<span class="tag tag-sage">已会</span>':''}
           </div>
           <div style="font-size:19px;font-weight:700;line-height:1.35;">${item.title}</div>
-          <span class="tag tag-terra" style="margin-top:6px;padding:6px 12px;">先想采分关键词，再点翻面</span>
+          <span class="tag tag-terra" style="margin-top:4px;padding:6px 12px;white-space:normal;line-height:1.4;">先在脑中提取「一句话核心」与关键词，再点翻面</span>
+          ${item.analogy ? (fcHintShown
+            ? `<div class="analogy-box" style="text-align:left;width:100%;" onclick="event.stopPropagation()"><strong style="color:var(--sky);">画面提示：</strong>${item.analogy}</div>`
+            : `<button type="button" class="pill-btn" style="border-color:var(--sky);color:var(--sky);min-height:32px;" onclick="revealFcHint(event)">偷看画面提示</button>`) : ''}
         </div>`;
         hint.textContent = '点击翻看答案 · 左右滑切题';
       } else {
@@ -1619,9 +2071,11 @@
             <span class="tag tag-muted">${item.id}</span>
             <span style="font-size:15px;font-weight:700;">${item.title}</span>
           </div>
+          ${item.hook ? `<div class="hook-box">${clean(item.hook)}</div>` : ''}
           <ul class="point-list">
             ${item.points.map(p => `<li class="point-item"><span style="color:var(--sage);font-weight:700;">•</span><span>${clean(p)}</span></li>`).join('')}
           </ul>
+          ${item.analogy ? `<div class="analogy-box"><strong style="color:var(--sky);">画面：</strong>${item.analogy}</div>` : ''}
           ${item.mnemonic ? `<div class="intuition-box"><strong style="color:var(--terra);">口诀：</strong>${item.mnemonic}</div>` : ''}
         </div>`;
         hint.textContent = '点击翻回题目 · 左右滑切题';
@@ -1638,6 +2092,7 @@
 
     // Bootstrap
     syncThemeBtn();
+    syncCompactBtn();
     updateProgress();
     renderPrimaryFilterStrip();
     switchTab('bank');
