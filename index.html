@@ -4,36 +4,119 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>《陶瓷工艺学》手机背诵版</title>
-  <meta name="theme-color" content="#4f9da6" />
+  <meta name="theme-color" content="#0f8a8a" id="themeColorMeta" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('ceramic_theme_v1');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
   <style>
     :root {
-      --bg: #f7f4ee;
+      --bg: #f5f6f8;
       --card: #ffffff;
-      --content: #f2eee6;
-      --border: #e3dcd0;
-      --card-border: #ece6db;
-      --fg: #2c2a28;
-      --muted: #6f6a62;
-      --placeholder: #9a948a;
+      --content: #f1f4f7;
+      --svg-bg: #f8fafc;
+      --border: #e2e8f0;
+      --card-border: #edf2f7;
+      --fg: #182026;
+      --muted: #5c6876;
+      --placeholder: #8d99a6;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.045);
+
+      --teal: #0f8a8a;
+      --teal-soft: rgba(15, 138, 138, 0.12);
+      --teal-on: #ffffff;
+      --terra: #c85c32;
+      --terra-soft: rgba(200, 92, 50, 0.12);
+      --sage: #248a54;
+      --sage-soft: rgba(36, 138, 84, 0.12);
+      --sky: #2574c4;
+      --sky-soft: rgba(37, 116, 196, 0.12);
+      --amber: #c97316;
+      --amber-soft: rgba(201, 115, 22, 0.13);
+      --brick: #cc3f45;
+      --brick-soft: rgba(204, 63, 69, 0.12);
+      --clay-fill: #c97e55;
+      --clay-dark: #9c5633;
+      --clay-light: #e2ab88;
+      --steel: #64748b;
     }
+
     @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #18191b;
-        --card: #222427;
-        --content: #2a2d31;
-        --border: #383c42;
-        --card-border: #30343a;
-        --fg: #ebe8e2;
-        --muted: #a8a39a;
-        --placeholder: #7a766e;
+      :root:not([data-theme="light"]) {
+        --bg: #0f1318;
+        --card: #181e26;
+        --content: #202833;
+        --svg-bg: #141a22;
+        --border: #2c3645;
+        --card-border: #252f3d;
+        --fg: #f1f5f9;
+        --muted: #9aa8ba;
+        --placeholder: #6e7d91;
+        --shadow: none;
+
+        --teal: #4fd1c5;
+        --teal-soft: rgba(79, 209, 197, 0.16);
+        --teal-on: #092020;
+        --terra: #f6ad7b;
+        --terra-soft: rgba(246, 173, 123, 0.16);
+        --sage: #68d391;
+        --sage-soft: rgba(104, 211, 145, 0.16);
+        --sky: #63b3ed;
+        --sky-soft: rgba(99, 179, 237, 0.16);
+        --amber: #f6c453;
+        --amber-soft: rgba(246, 196, 83, 0.16);
+        --brick: #fc8181;
+        --brick-soft: rgba(252, 129, 129, 0.16);
+        --clay-fill: #d48960;
+        --clay-dark: #a65f3a;
+        --clay-light: #ebb695;
+        --steel: #94a3b8;
       }
     }
+
+    :root[data-theme="dark"] {
+      --bg: #0f1318;
+      --card: #181e26;
+      --content: #202833;
+      --svg-bg: #141a22;
+      --border: #2c3645;
+      --card-border: #252f3d;
+      --fg: #f1f5f9;
+      --muted: #9aa8ba;
+      --placeholder: #6e7d91;
+      --shadow: none;
+
+      --teal: #4fd1c5;
+      --teal-soft: rgba(79, 209, 197, 0.16);
+      --teal-on: #092020;
+      --terra: #f6ad7b;
+      --terra-soft: rgba(246, 173, 123, 0.16);
+      --sage: #68d391;
+      --sage-soft: rgba(104, 211, 145, 0.16);
+      --sky: #63b3ed;
+      --sky-soft: rgba(99, 179, 237, 0.16);
+      --amber: #f6c453;
+      --amber-soft: rgba(246, 196, 83, 0.16);
+      --brick: #fc8181;
+      --brick-soft: rgba(252, 129, 129, 0.16);
+      --clay-fill: #d48960;
+      --clay-dark: #a65f3a;
+      --clay-light: #ebb695;
+      --steel: #94a3b8;
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; padding: 0; overflow-x: hidden; scroll-behavior: smooth; }
     body {
@@ -41,10 +124,11 @@
       color: var(--fg);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
     }
     .app-shell {
-      max-width: 440px;
+      max-width: 460px;
       margin: 0 auto;
       min-height: 100vh;
       position: relative;
@@ -63,7 +147,20 @@
       justify-content: space-between;
       gap: 8px;
       padding: 10px 14px;
-      min-height: 52px;
+      min-height: 54px;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--teal);
+      color: var(--teal-on);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
     .progress-rail {
       height: 3px;
@@ -74,7 +171,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #4f9da6, #4d9a6a);
+      background: linear-gradient(90deg, var(--teal), var(--sage));
       transition: width 0.3s ease;
     }
     .bottom-nav {
@@ -83,7 +180,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       z-index: 50;
       background: var(--card);
       border-top: 1px solid var(--border);
@@ -105,24 +202,24 @@
       font-weight: 500;
       cursor: pointer;
       border-radius: 10px;
-      transition: color 0.16s ease, background 0.16s ease;
     }
     .nav-item.active {
-      color: #4f9da6;
+      color: var(--teal);
       font-weight: 700;
-      background: rgba(79, 157, 166, 0.12);
+      background: var(--teal-soft);
     }
     .page-body {
-      padding: 12px 12px calc(88px + env(safe-area-inset-bottom, 0px));
+      padding: 12px 12px calc(90px + env(safe-area-inset-bottom, 0px));
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px;
+      box-shadow: var(--shadow);
     }
     .card-mastered {
-      border-left: 4px solid #4d9a6a;
+      border-left: 4px solid var(--sage);
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -134,7 +231,7 @@
     }
     .pill-btn {
       min-height: 34px;
-      padding: 0 12px;
+      padding: 0 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
@@ -148,31 +245,26 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      transition: all 0.16s ease;
     }
-    .pill-btn.active-celadon {
-      background: #4f9da6;
-      border-color: #4f9da6;
-      color: #ffffff;
-    }
-    .pill-btn.active-sage {
-      background: #4d9a6a;
-      border-color: #4d9a6a;
-      color: #ffffff;
-    }
+    .pill-btn.active-teal { background: var(--teal); border-color: var(--teal); color: var(--teal-on); }
+    .pill-btn.active-sage { background: var(--sage); border-color: var(--sage); color: var(--teal-on); }
     .tag {
       display: inline-flex;
       align-items: center;
-      padding: 2px 7px;
-      border-radius: 6px;
+      padding: 2px 8px;
+      border-radius: 7px;
       font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
     }
     .tag-muted { background: var(--content); color: var(--muted); border: 1px solid var(--card-border); }
-    .tag-celadon { background: rgba(79, 157, 166, 0.15); color: #4f9da6; }
-    .tag-terra { background: rgba(196, 123, 83, 0.15); color: #c47b53; }
-    .tag-sage { background: rgba(77, 154, 106, 0.16); color: #4d9a6a; }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); }
+    .tag-terra { background: var(--terra-soft); color: var(--terra); }
+    .tag-sage { background: var(--sage-soft); color: var(--sage); }
+    .tag-sky { background: var(--sky-soft); color: var(--sky); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+    .tag-brick { background: var(--brick-soft); color: var(--brick); }
+
     .kw-mask {
       display: inline;
       padding: 1px 5px;
@@ -180,8 +272,8 @@
       border-radius: 5px;
       font-weight: 600;
       color: var(--fg);
-      background: rgba(79, 157, 166, 0.14);
-      border-bottom: 2px solid #4f9da6;
+      background: var(--teal-soft);
+      border-bottom: 2px solid var(--teal);
     }
     body.mask-on .kw-mask:not(.revealed) {
       color: transparent;
@@ -207,10 +299,66 @@
     }
     body.mask-on .kw-mask.revealed {
       cursor: pointer;
-      background: rgba(77, 154, 106, 0.18);
-      border-bottom: 2px solid #4d9a6a;
+      background: var(--sage-soft);
+      border-bottom: 2px solid var(--sage);
       color: var(--fg);
     }
+
+    .svg-frame {
+      background: var(--svg-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      cursor: zoom-in;
+      position: relative;
+    }
+    .svg-zoom-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    svg { width: 100%; height: auto; display: block; }
+    svg text { font-family: inherit; }
+
+    .note-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .note-box {
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .note-label { font-size: 12px; font-weight: 700; }
+    .note-text { font-size: 13px; line-height: 1.5; color: var(--fg); }
+
+    .intuition-box {
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--fg);
+    }
+    .grad-bar {
+      height: 10px;
+      border-radius: 999px;
+      margin: 4px 0;
+    }
+
     .thumb-btn {
       min-height: 44px;
       border-radius: 12px;
@@ -226,15 +374,6 @@
       padding: 0 12px;
     }
     .thumb-btn:active { transform: scale(0.97); }
-    .intuition-box {
-      background: var(--content);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12px;
-      line-height: 1.55;
-      color: var(--fg);
-    }
     .search-box {
       width: 100%;
       min-height: 38px;
@@ -247,10 +386,8 @@
       outline: none;
     }
     .search-box::placeholder { color: var(--placeholder); }
-    .search-box:focus { border-color: #4f9da6; }
+    .search-box:focus { border-color: var(--teal); }
     .hidden { display: none !important; }
-    svg { width: 100%; height: auto; display: block; }
-    svg text { font-family: inherit; }
     .stack-col { display: flex; flex-direction: column; gap: 12px; }
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .point-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -262,7 +399,7 @@
       padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
     .fc-surface {
       background: var(--card);
@@ -276,11 +413,12 @@
       cursor: pointer;
       touch-action: pan-y;
       user-select: none;
+      box-shadow: var(--shadow);
     }
     .seg-group {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
+      gap: 5px;
       background: var(--content);
       padding: 4px;
       border-radius: 12px;
@@ -302,13 +440,36 @@
       background: transparent;
       color: var(--muted);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
-    .seg-btn.on-cel { background: #4f9da6; color: #ffffff; }
-    .seg-btn.on-ter { background: #c47b53; color: #ffffff; }
-    .seg-btn.on-sag { background: #4d9a6a; color: #ffffff; }
-    .seg-btn.on-bri { background: #d15b56; color: #ffffff; }
+    .seg-btn.on-teal { background: var(--teal); color: var(--teal-on); }
+    .seg-btn.on-terra { background: var(--terra); color: var(--teal-on); }
+    .seg-btn.on-sage { background: var(--sage); color: var(--teal-on); }
+    .seg-btn.on-brick { background: var(--brick); color: var(--teal-on); }
+
+    /* Fullscreen Lightbox for Zooming Diagrams */
+    .zoom-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 14, 20, 0.88);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 16px;
+      gap: 12px;
+    }
+    .zoom-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+    }
   </style>
 </head>
 <body>
@@ -316,14 +477,15 @@
     <header class="top-bar">
       <div class="top-inner">
         <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-          <div style="width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#4f9da6,#3b7e86);color:#ffffff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">陶</div>
+          <div class="brand-icon">陶</div>
           <div style="min-width:0;">
             <div style="font-size:15px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">陶瓷工艺学</div>
             <div id="topProgressText" style="font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;">已掌握 0 / 42</div>
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-          <button id="searchToggleBtn" type="button" class="pill-btn hidden" onclick="toggleSearchBar()" style="padding:0 10px;" aria-label="搜索">搜</button>
+          <button id="themeToggleBtn" type="button" class="pill-btn" onclick="toggleTheme()" style="padding:0 9px;" aria-label="切换浅色或深色模式">夜</button>
+          <button id="searchToggleBtn" type="button" class="pill-btn hidden" onclick="toggleSearchBar()" style="padding:0 9px;" aria-label="搜索">搜</button>
           <button id="maskToggleBtn" type="button" class="pill-btn" onclick="toggleMaskMode()">遮词</button>
         </div>
       </div>
@@ -331,24 +493,26 @@
     </header>
 
     <main class="page-body">
-      <div id="pwaInstallBanner" class="hidden card" style="margin-bottom:12px;padding:10px 12px;border-color:rgba(79,157,166,0.45);display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div id="pwaInstallBanner" class="hidden card" style="margin-bottom:12px;padding:10px 12px;border-color:var(--teal);display:flex;align-items:center;justify-content:space-between;gap:8px;">
         <div style="min-width:0;">
-          <div style="font-size:13px;font-weight:700;color:#4f9da6;">安装到手机桌面 · 永久离线秒开</div>
-          <div id="pwaInstallHint" style="font-size:12px;color:var(--muted);line-height:1.4;">点右侧按钮或浏览器菜单 ⋮ → 添加到主屏幕 / 安装应用</div>
+          <div style="font-size:13px;font-weight:700;color:var(--teal);">安装到手机桌面 · 离线秒开</div>
+          <div id="pwaInstallHint" style="font-size:12px;color:var(--muted);line-height:1.4;">点按钮或浏览器菜单 ⋮ → 添加到主屏幕</div>
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-          <button id="pwaInstallBtn" type="button" class="pill-btn active-celadon hidden" style="min-height:32px;padding:0 10px;" onclick="triggerPwaInstall()">安装</button>
+          <button id="pwaInstallBtn" type="button" class="pill-btn active-teal hidden" style="min-height:32px;padding:0 10px;" onclick="triggerPwaInstall()">安装</button>
           <button type="button" class="pill-btn" style="min-height:32px;padding:0 8px;color:var(--muted);" onclick="dismissPwaBanner()" aria-label="关闭提示">×</button>
         </div>
       </div>
+
+      <!-- TAB 1: ROADMAP -->
       <section id="tab-roadmap" class="stack-col hidden">
         <div id="searchWrap" class="hidden">
           <input id="searchInput" type="search" class="search-box" oninput="handleSearch(this.value)" placeholder="搜编号或关键词，如 石英、#27…" />
         </div>
-        <div id="maskTipBar" class="hidden intuition-box" style="border-color:rgba(79,157,166,0.45);display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <span>遮词中：点虚线框揭晓</span>
+        <div id="maskTipBar" class="hidden intuition-box" style="border-color:var(--teal);display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span>遮词中：点虚线框揭晓关键词</span>
           <span style="display:flex;gap:10px;flex-shrink:0;">
-            <button type="button" onclick="revealAllMasks(true)" style="border:0;background:transparent;color:#4f9da6;font-weight:700;font-size:12px;cursor:pointer;">全开</button>
+            <button type="button" onclick="revealAllMasks(true)" style="border:0;background:transparent;color:var(--teal);font-weight:700;font-size:12px;cursor:pointer;">全开</button>
             <button type="button" onclick="revealAllMasks(false)" style="border:0;background:transparent;color:var(--muted);font-weight:700;font-size:12px;cursor:pointer;">全遮</button>
           </span>
         </div>
@@ -361,24 +525,22 @@
         <div id="stagesContainer" class="stack-col"></div>
       </section>
 
+      <!-- TAB 2: CLEAN VISUAL DIAGRAMS + CRISP HTML NOTES -->
       <section id="tab-diagrams" class="stack-col">
         <div class="h-scroll no-scrollbar" id="diagJumpStrip"></div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px 10px;padding:0 2px;font-size:12px;color:var(--muted);">
-          <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:3px;background:#c47b53;display:inline-block;"></span>陶土/坯</span>
-          <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:3px;background:#4f9da6;display:inline-block;"></span>青瓷/密度</span>
-          <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:3px;background:#5b9bd5;display:inline-block;"></span>水/气/冷</span>
-          <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:3px;background:#dd7a3a;display:inline-block;"></span>热/压/强</span>
-          <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:3px;background:#4d9a6a;display:inline-block;"></span>有利/循环</span>
-          <span style="display:inline-flex;align-items:center;gap:4px;"><span style="width:9px;height:9px;border-radius:3px;background:#d15b56;display:inline-block;"></span>裂/拉应力</span>
+        <div class="intuition-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span style="font-size:12px;color:var(--muted);">已重构为「简洁大图 + 清晰文字」，点击任意图可全屏放大。</span>
         </div>
         <div id="diagramsGallery" class="stack-col"></div>
       </section>
 
+      <!-- TAB 3: STACKED COMPARISON CARDS -->
       <section id="tab-compare" class="stack-col hidden">
-        <div class="intuition-box">手机竖排速记卡：把最易混的 9 组考点拆成上下对照，打开右上角「遮词」即可边滑边抽背。</div>
+        <div class="intuition-box">竖排对照速记卡：打开右上角「遮词」，边滑边抽背最易混的 9 组考点。</div>
         <div id="compareContainer" class="stack-col"></div>
       </section>
 
+      <!-- TAB 4: SWIPEABLE FLASHCARDS -->
       <section id="tab-flashcard" class="stack-col hidden">
         <div class="row-between">
           <div class="h-scroll no-scrollbar" style="flex:1;min-width:0;">
@@ -400,8 +562,8 @@
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1.35fr;gap:8px;">
-          <button type="button" class="thumb-btn" style="color:#c47b53;border-color:rgba(196,123,83,0.45);" onclick="markCurrentFlashcard(false)">稍后再刷</button>
-          <button type="button" class="thumb-btn" style="background:#4d9a6a;border-color:#4d9a6a;color:#ffffff;" onclick="markCurrentFlashcard(true)">已记住 · 下一张</button>
+          <button type="button" class="thumb-btn" style="color:var(--terra);border-color:var(--terra);" onclick="markCurrentFlashcard(false)">稍后再刷</button>
+          <button type="button" class="thumb-btn" style="background:var(--sage);border-color:var(--sage);color:var(--teal-on);" onclick="markCurrentFlashcard(true)">已记住 · 下一张</button>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <button type="button" class="thumb-btn" style="min-height:38px;font-size:12px;color:var(--muted);" onclick="moveFlashcard(-1)">← 上一张</button>
@@ -430,7 +592,39 @@
     </nav>
   </div>
 
+  <!-- Fullscreen Diagram Zoom Modal -->
+  <div id="zoomModal" class="zoom-modal hidden" onclick="closeZoom()">
+    <div class="zoom-card stack-col" onclick="event.stopPropagation()">
+      <div class="row-between">
+        <span id="zoomTitle" style="font-size:15px;font-weight:700;"></span>
+        <button type="button" class="pill-btn" onclick="closeZoom()">关闭</button>
+      </div>
+      <div id="zoomBody" style="background:var(--svg-bg);border:1px solid var(--card-border);border-radius:14px;padding:12px;"></div>
+    </div>
+  </div>
+
   <script>
+    // ================= THEME TOGGLE =================
+    function getEffectiveTheme() {
+      const attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'dark' || attr === 'light') return attr;
+      return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    function syncThemeBtn() {
+      const t = getEffectiveTheme();
+      const btn = document.getElementById('themeToggleBtn');
+      const meta = document.getElementById('themeColorMeta');
+      btn.textContent = t === 'dark' ? '日' : '夜';
+      meta.setAttribute('content', t === 'dark' ? '#181e26' : '#0f8a8a');
+    }
+    function toggleTheme() {
+      const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('ceramic_theme_v1', next); } catch (_) {}
+      syncThemeBtn();
+    }
+
+    // ================= DATA: STAGES & ALL 42 POINTS =================
     const STAGES = [
       { id: 's1', short: '1.原料', title: '原料基础与黏土特性', ids: [1,2,3,4,5,6,7,9,10,11,22], causal: '晶体结构、细度、可塑性与熔融特性 → 决定制备、成型与烧成制度。' },
       { id: 's2', short: '2.制备', title: '粉体与泥料制备', ids: [12,13,14,15,16,23,24], causal: '球磨、加料、电解质调浆、陈腐与真空练泥 → 消除不均与定向结构。' },
@@ -515,18 +709,19 @@
     ];
 
     const DIAGRAM_META = [
-      { id: 'd1', num: '图 1', title: '黏土“三明治”与离子交换', ref: '#02 #05', interactive: false, intuition: '把黏土看成“硅氧屋顶 + 铝氧地板”三明治：Si⁴⁺ 换成 Al³⁺ 少一个正电，夹层带负电就吸住阳离子；氢最大，锂最小。' },
-      { id: 'd2', num: '图 2', title: '触变性烧杯实验与吸水膨胀', ref: '#06 #07', interactive: true, intuition: '像摇晃酸奶：搅一搅变稀好倒；盖盖（水分不变）放着又变稠固化，可反复。' },
-      { id: 'd3', num: '图 3', title: '球磨滚筒、湿/干法与加料漏斗', ref: '#12 #13 #14', interactive: false, intuition: '高处落球“砸（冲击）”，底部滚球“搓（研磨）”。湿磨重研磨，干磨重冲击+磨削；二次加料先硬后黏土。' },
-      { id: 'd4', num: '图 4', title: '显微镜细颗粒三面效应与配料瓶', ref: '#03 #04 #22–#24', interactive: false, intuition: '颗粒细了水膜抱得紧：捏泥好塑（↑），流浆堵车（↓），内部排湿道窄（阻力↑）。' },
-      { id: 'd5', num: '图 5', title: '陈腐与真空练泥：竖向三连画', ref: '#15 #16', interactive: false, intuition: '压滤泥饼一边湿一边干、泥片朝同方向排；醒泥+抽真空绞龙揉均匀，烧起来才不开裂。' },
-      { id: 'd6', num: '图 6', title: '干压曲线快照与钢模加压', ref: '#26–#29', interactive: true, intuition: '像压蓬松棉花：先瘪下去填大缝（密度急↑），再咬紧变硬（强度直升），最后压微孔；双面一起压最均匀。' },
-      { id: 'd7', num: '图 7', title: '热风干燥室、三种水分与排塑', ref: '#30–#33', interactive: false, intuition: '内扩散靠粗毛细管走水，外扩散靠干热风带走水汽；自由水最易跑，化学结合水锁在晶格里。' },
-      { id: 'd8', num: '图 8', title: '烧结竖向四宫格全特写', ref: '#08 #34–#39', interactive: false, intuition: '蒸发-凝聚球心距锁死不收缩；后期扩散排孔晶粒长大；团聚缩得快会撕裂周围；玻璃相快冷憋应力。' },
-      { id: 'd9', num: '图 9', title: '青瓷釉面切片与拉链中间层', ref: '#17–#21', interactive: true, intuition: '釉小底坯缩得多，釉被挤紧（压缩应力）；釉大釉想多缩，被扯着拉紧（拉伸应力）。中间层像拉链焊牢两者。' },
-      { id: 'd10', num: '图 10', title: '陶瓷 7 步 S 型流程与固废闭环', ref: '#40 #41 #42', interactive: false, intuition: '从碎石到成品走完 7 个工位；废坯废瓷和粉煤灰/尾矿/废玻璃经除铁均化，回炉变新瓷或透水砖。' }
+      { id: 'd1', num: '图 1', title: '黏土晶体与离子交换', ref: '#02 #05', interactive: false },
+      { id: 'd2', num: '图 2', title: '触变性实验与吸水膨胀', ref: '#06 #07', interactive: true },
+      { id: 'd3', num: '图 3', title: '球磨机、湿干法与加料', ref: '#12–#14', interactive: false },
+      { id: 'd4', num: '图 4', title: '细颗粒三面效应与配料', ref: '#03 #04 #22–#24', interactive: false },
+      { id: 'd5', num: '图 5', title: '陈腐与真空练泥对比', ref: '#15 #16', interactive: false },
+      { id: 'd6', num: '图 6', title: '干压三阶段与钢模加压', ref: '#26–#29', interactive: true },
+      { id: 'd7', num: '图 7', title: '干燥内外扩散与排塑', ref: '#30–#33', interactive: false },
+      { id: 'd8', num: '图 8', title: '烧结传质、团聚与快冷', ref: '#08 #34–#39', interactive: false },
+      { id: 'd9', num: '图 9', title: '青瓷釉面应力与中间层', ref: '#17–#21', interactive: true },
+      { id: 'd10', num: '图 10', title: '7 步流程与固废闭环', ref: '#40–#42', interactive: false }
     ];
 
+    // State
     const STORAGE_KEY = 'ceramic_review_offline_v1';
     let mastered = new Set();
     try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); if (Array.isArray(s)) mastered = new Set(s); } catch (_) {}
@@ -566,7 +761,7 @@
       const btn = document.getElementById('maskToggleBtn');
       const tip = document.getElementById('maskTipBar');
       btn.textContent = maskMode ? '遮词中' : '遮词';
-      btn.classList.toggle('active-celadon', maskMode);
+      btn.classList.toggle('active-teal', maskMode);
       tip.classList.toggle('hidden', !maskMode);
       if (maskMode) document.querySelectorAll('.kw-mask.revealed').forEach(el => el.classList.remove('revealed'));
     }
@@ -600,408 +795,398 @@
     }
     function jumpToDiagram(did) { switchTab('diagrams', 'diag-' + did); }
 
-    function buildSVG(id, p) {
+    // ================= CLEAN, MINIMAL VISUAL SVGs (画归画) =================
+    function buildCleanSVG(id, p) {
       switch (id) {
         case 'd1': return `
-          <svg viewBox="0 0 360 286">
-            <defs>
-              <linearGradient id="${p}-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d8976d"/><stop offset="100%" stop-color="#b4673f"/></linearGradient>
-              <linearGradient id="${p}-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6cb3bb"/><stop offset="100%" stop-color="#3f858d"/></linearGradient>
-              <linearGradient id="${p}-i" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4d9a6a"/><stop offset="100%" stop-color="#d8b989"/></linearGradient>
-            </defs>
-            <rect x="6" y="6" width="348" height="176" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-            <text x="18" y="28" font-size="13" font-weight="700" fill="var(--fg)">硅氧屋顶 [SiO₄]⁴⁻（同晶取代）</text>
-            <polygon points="24,84 56,42 88,84" fill="url(#${p}-t)"/>
-            <text x="56" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Si⁴⁺</text>
-            <ellipse cx="148" cy="64" rx="42" ry="26" fill="rgba(209,91,86,0.16)" stroke="#d15b56" stroke-dasharray="4 2" stroke-width="1.5"/>
-            <polygon points="116,84 148,40 180,84" fill="#c94f4a"/>
-            <text x="148" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Al³⁺</text>
-            <text x="198" y="58" font-size="12" font-weight="700" fill="#d15b56">取代 Si⁴⁺</text>
-            <text x="198" y="76" font-size="12" font-weight="600" fill="var(--fg)">→ 晶格带负电(-)</text>
-            <circle cx="96" cy="108" r="12" fill="#4f9da6"/>
-            <text x="96" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">+</text>
-            <circle cx="148" cy="108" r="12" fill="#4f9da6"/>
-            <text x="148" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">+</text>
-            <text x="170" y="112" font-size="12" font-weight="600" fill="#4f9da6">吸附异号阳离子补电价</text>
-            <polygon points="24,162 44,134 94,134 114,162 94,170 44,170" fill="url(#${p}-c)"/>
-            <polygon points="128,162 148,134 198,134 218,162 198,170 148,170" fill="url(#${p}-c)"/>
-            <text x="232" y="156" font-size="12" font-weight="700" fill="#4f9da6">铝氧八面体地板</text>
+          <svg viewBox="0 0 360 166">
+            <polygon points="36,64 76,18 116,64" fill="var(--clay-fill)"/>
+            <text x="76" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Si⁴⁺</text>
 
-            <rect x="6" y="192" width="348" height="88" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-            <text x="18" y="216" font-size="13" font-weight="700" fill="var(--fg)">阳离子交换能力极值</text>
-            <rect x="22" y="238" width="316" height="14" rx="7" fill="url(#${p}-i)"/>
-            <circle cx="32" cy="245" r="13" fill="#4d9a6a" stroke="var(--card)" stroke-width="2"/>
-            <text x="32" y="249" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">H</text>
-            <circle cx="328" cy="245" r="10" fill="#c47b53" stroke="var(--card)" stroke-width="2"/>
-            <text x="52" y="268" font-size="12" font-weight="700" fill="#4d9a6a">最大：氢 (H⁺)</text>
-            <text x="336" y="268" text-anchor="end" font-size="12" font-weight="700" fill="#c47b53">最小：锂 (Li⁺)</text>
+            <ellipse cx="180" cy="44" rx="46" ry="30" fill="var(--brick-soft)" stroke="var(--brick)" stroke-width="2" stroke-dasharray="5 3"/>
+            <polygon points="140,64 180,16 220,64" fill="var(--brick)"/>
+            <text x="180" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Al³⁺</text>
+            <text x="234" y="42" font-size="14" font-weight="800" fill="var(--brick)">(-)</text>
+
+            <polygon points="244,64 284,18 324,64" fill="var(--clay-fill)"/>
+            <text x="284" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Si⁴⁺</text>
+
+            <circle cx="144" cy="92" r="14" fill="var(--teal)"/>
+            <text x="144" y="97" text-anchor="middle" font-size="16" font-weight="800" fill="var(--teal-on)">+</text>
+            <circle cx="216" cy="92" r="14" fill="var(--teal)"/>
+            <text x="216" y="97" text-anchor="middle" font-size="16" font-weight="800" fill="var(--teal-on)">+</text>
+
+            <polygon points="34,148 56,118 106,118 128,148 106,156 56,156" fill="var(--teal)" opacity="0.88"/>
+            <polygon points="134,148 156,118 206,118 228,148 206,156 156,156" fill="var(--teal)" opacity="0.88"/>
+            <polygon points="234,148 256,118 306,118 328,148 306,156 256,156" fill="var(--teal)" opacity="0.88"/>
+            <text x="180" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="var(--teal-on)">铝氧八面体层</text>
           </svg>`;
 
         case 'd2': {
           const s = thixoState === 'shake';
           return `
-            <div class="seg-group" style="margin-bottom:10px;">
-              <button type="button" class="seg-btn ${s?'on-cel':''}" onclick="setThixoState('shake')">搅拌 / 振动</button>
-              <button type="button" class="seg-btn ${!s?'on-ter':''}" onclick="setThixoState('rest')">盖盖静置（水分不变）</button>
-            </div>
-            <svg viewBox="0 0 360 254">
-              <rect x="6" y="6" width="348" height="146" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-              <text x="18" y="28" font-size="13" font-weight="700" fill="${s?'#4f9da6':'#c47b53'}">${s?'变稀好倒：黏度降 · 流动性强':'变稠固化：复原 · 可反复出现'}</text>
-              <rect x="24" y="48" width="110" height="90" rx="8" fill="var(--card)" stroke="#7c98a1" stroke-width="2.5"/>
-              <rect x="28" y="72" width="102" height="62" rx="4" fill="#c47b53" opacity="${s?'0.82':'0.96'}"/>
+            <svg viewBox="0 0 360 154">
+              <!-- Beaker -->
+              <rect x="34" y="34" width="110" height="96" rx="10" fill="var(--card)" stroke="var(--steel)" stroke-width="3"/>
+              <rect x="39" y="64" width="100" height="61" rx="6" fill="var(--clay-fill)" opacity="${s?'0.82':'0.96'}"/>
               ${s ? `
-                <line x1="106" y1="36" x2="66" y2="122" stroke="#6c7b88" stroke-width="5" stroke-linecap="round"/>
-                <path d="M 42 96 Q 80 86 118 96" fill="none" stroke="#ffffff" stroke-width="2"/>
-                <path d="M 152 94 L 188 94 M 180 86 L 188 94 L 180 102" stroke="#4f9da6" stroke-width="2.5" fill="none"/>
-                <g transform="translate(222,82) rotate(32)"><rect x="-22" y="-20" width="44" height="44" rx="4" fill="var(--card)" stroke="#7c98a1" stroke-width="2"/><rect x="-18" y="0" width="36" height="22" rx="2" fill="#c47b53"/></g>
-                <path d="M 244 82 Q 274 88 274 128" fill="none" stroke="#c47b53" stroke-width="9" stroke-linecap="round"/>
-                <ellipse cx="274" cy="130" rx="28" ry="6" fill="#c47b53"/>
-                <text x="306" y="102" font-size="12" font-weight="700" fill="#4f9da6">顺畅</text>
-                <text x="306" y="120" font-size="12" font-weight="700" fill="#4f9da6">流出</text>
+                <line x1="112" y1="16" x2="72" y2="112" stroke="var(--steel)" stroke-width="6" stroke-linecap="round"/>
+                <path d="M 52 92 Q 89 80 126 92" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.85"/>
+                <path d="M 164 82 L 204 82 M 194 73 L 204 82 L 194 91" stroke="var(--teal)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <g transform="translate(248,68) rotate(34)"><rect x="-26" y="-24" width="52" height="52" rx="6" fill="var(--card)" stroke="var(--steel)" stroke-width="2.5"/><rect x="-21" y="0" width="42" height="24" rx="3" fill="var(--clay-fill)"/></g>
+                <path d="M 274 68 Q 308 76 308 122" fill="none" stroke="var(--clay-fill)" stroke-width="11" stroke-linecap="round"/>
+                <ellipse cx="308" cy="126" rx="32" ry="8" fill="var(--clay-fill)"/>
               ` : `
-                <rect x="18" y="40" width="122" height="9" rx="4" fill="#4f9da6"/>
-                <text x="79" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#4f9da6">水分不变</text>
-                <g stroke="#f8e8d9" stroke-width="2.8" stroke-linecap="round">
-                  <line x1="46" y1="84" x2="46" y2="124"/><line x1="46" y1="84" x2="82" y2="84"/><line x1="82" y1="84" x2="82" y2="124"/><line x1="82" y1="106" x2="116" y2="106"/><line x1="116" y1="82" x2="116" y2="124"/>
+                <rect x="26" y="23" width="126" height="11" rx="5" fill="var(--teal)"/>
+                <g stroke="#fff8f0" stroke-width="3.5" stroke-linecap="round">
+                  <line x1="58" y1="78" x2="58" y2="114"/><line x1="58" y1="78" x2="96" y2="78"/><line x1="96" y1="78" x2="96" y2="114"/><line x1="96" y1="98" x2="126" y2="98"/>
                 </g>
-                <path d="M 152 94 L 188 94 M 180 86 L 188 94 L 180 102" stroke="#c47b53" stroke-width="2.5" fill="none"/>
-                <g transform="translate(230,90) rotate(48)"><rect x="-22" y="-22" width="44" height="48" rx="4" fill="var(--card)" stroke="#7c98a1" stroke-width="2"/><rect x="-18" y="-4" width="36" height="26" rx="2" fill="#c47b53"/></g>
-                <text x="278" y="92" font-size="12" font-weight="700" fill="#c47b53">倒置不流</text>
-                <text x="278" y="114" font-size="12" fill="var(--muted)">再搅又变稀</text>
+                <path d="M 164 82 L 204 82 M 194 73 L 204 82 L 194 91" stroke="var(--terra)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                <g transform="translate(264,76) rotate(52)"><rect x="-26" y="-28" width="52" height="58" rx="6" fill="var(--card)" stroke="var(--steel)" stroke-width="2.5"/><rect x="-21" y="-6" width="42" height="32" rx="3" fill="var(--clay-fill)"/></g>
+                <text x="316" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="var(--terra)">不流动</text>
               `}
-
-              <rect x="6" y="162" width="348" height="86" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-              <text x="18" y="184" font-size="13" font-weight="700" fill="var(--fg)">膨胀性：黏土吸水体积增大（#07）</text>
-              <rect x="34" y="200" width="60" height="36" rx="6" fill="#c47b53"/>
-              <text x="64" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">干黏土</text>
-              <path d="M 142 192 C 142 192 135 202 135 206 A 7 7 0 0 0 149 206 C 149 202 142 192 142 192 Z" fill="#5b9bd5"/>
-              <path d="M 114 218 L 176 218 M 168 211 L 176 218 L 168 225" stroke="#5b9bd5" stroke-width="2.5" fill="none"/>
-              <rect x="192" y="190" width="136" height="50" rx="8" fill="#8992a8" stroke="#5b9bd5" stroke-width="2" stroke-dasharray="4 3"/>
-              <text x="260" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">体积增大</text>
             </svg>`;
         }
 
         case 'd3': return `
-          <svg viewBox="0 0 360 352">
-            <defs><radialGradient id="${p}-b" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#e5eaef"/><stop offset="100%" stop-color="#606a74"/></radialGradient></defs>
-            <rect x="6" y="6" width="348" height="162" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-            <text x="18" y="28" font-size="13" font-weight="700" fill="var(--fg)">球磨滚筒两大作用（#12）</text>
-            <circle cx="102" cy="100" r="56" fill="var(--card)" stroke="#6c7b88" stroke-width="5"/>
-            <path d="M 52 128 Q 102 156 152 128 L 142 142 Q 102 158 62 142 Z" fill="#d3936b" opacity="0.7"/>
-            <circle cx="62" cy="96" r="8" fill="url(#${p}-b)"/><circle cx="72" cy="76" r="8" fill="url(#${p}-b)"/>
-            <path d="M 80 72 Q 116 54 134 116" fill="none" stroke="#dd7a3a" stroke-width="2" stroke-dasharray="4 2"/>
-            <circle cx="114" cy="76" r="8" fill="url(#${p}-b)" stroke="#dd7a3a" stroke-width="2"/>
-            <circle cx="82" cy="134" r="8" fill="url(#${p}-b)"/><circle cx="102" cy="142" r="8" fill="url(#${p}-b)"/><circle cx="124" cy="134" r="8" fill="url(#${p}-b)"/>
-            <text x="176" y="72" font-size="13" font-weight="700" fill="#dd7a3a">• 砸：下落冲击作用</text>
-            <text x="176" y="96" font-size="13" font-weight="700" fill="#4f9da6">• 搓：球/壁研磨作用</text>
-            <text x="176" y="122" font-size="12" fill="var(--muted)">转速合适(非越大越好)</text>
-            <text x="176" y="142" font-size="12" fill="var(--muted)">高密度圆球冲击力强</text>
+          <svg viewBox="0 0 360 162">
+            <defs><radialGradient id="${p}-ball" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#526071"/></radialGradient></defs>
+            <circle cx="118" cy="82" r="64" fill="var(--card)" stroke="var(--steel)" stroke-width="6"/>
+            <path d="M 60 112 Q 118 148 176 112 L 166 128 Q 118 152 70 128 Z" fill="var(--clay-fill)" opacity="0.72"/>
+            <path d="M 52 54 A 72 72 0 0 1 92 14" fill="none" stroke="var(--teal)" stroke-width="3"/>
+            <polygon points="88,8 100,14 90,22" fill="var(--teal)"/>
+            <circle cx="72" cy="82" r="10" fill="url(#${p}-ball)"/>
+            <circle cx="84" cy="56" r="10" fill="url(#${p}-ball)"/>
+            <path d="M 94 50 Q 138 28 158 102" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <circle cx="132" cy="52" r="10" fill="url(#${p}-ball)" stroke="var(--amber)" stroke-width="2.5"/>
+            <circle cx="96" cy="120" r="10" fill="url(#${p}-ball)"/>
+            <circle cx="118" cy="128" r="10" fill="url(#${p}-ball)"/>
+            <circle cx="142" cy="120" r="10" fill="url(#${p}-ball)"/>
 
-            <rect x="6" y="178" width="169" height="78" rx="12" fill="var(--content)" stroke="var(--card-border)"/>
-            <rect x="6" y="178" width="5" height="78" rx="2" fill="#5b9bd5"/>
-            <text x="20" y="204" font-size="13" font-weight="700" fill="#5b9bd5">湿法球磨</text>
-            <text x="20" y="228" font-size="12" font-weight="600" fill="var(--fg)">主要靠：研磨作用</text>
-            <text x="20" y="246" font-size="12" fill="var(--muted)">#13</text>
-
-            <rect x="185" y="178" width="169" height="78" rx="12" fill="var(--content)" stroke="var(--card-border)"/>
-            <rect x="185" y="178" width="5" height="78" rx="2" fill="#dd7a3a"/>
-            <text x="199" y="204" font-size="13" font-weight="700" fill="#dd7a3a">干法球磨</text>
-            <text x="199" y="228" font-size="12" font-weight="600" fill="var(--fg)">冲击 + 磨削作用</text>
-            <text x="199" y="246" font-size="12" fill="var(--muted)">#13</text>
-
-            <rect x="6" y="266" width="348" height="80" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-            <text x="18" y="288" font-size="13" font-weight="700" fill="var(--fg)">加料顺序（#14）</text>
-            <rect x="18" y="298" width="150" height="36" rx="8" fill="var(--card)" stroke="#4f9da6"/>
-            <text x="93" y="321" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">一次：硬+软同时加足</text>
-            <rect x="178" y="298" width="84" height="36" rx="8" fill="var(--card)" stroke="#dd7a3a"/>
-            <text x="220" y="321" text-anchor="middle" font-size="12" font-weight="700" fill="#dd7a3a">①先硬难</text>
-            <rect x="270" y="298" width="72" height="36" rx="8" fill="var(--card)" stroke="#4d9a6a"/>
-            <text x="306" y="321" text-anchor="middle" font-size="12" font-weight="700" fill="#4d9a6a">②后黏土</text>
+            <text x="210" y="64" font-size="15" font-weight="800" fill="var(--amber)">砸 · 冲击作用</text>
+            <text x="210" y="92" font-size="15" font-weight="800" fill="var(--teal)">搓 · 研磨作用</text>
+            <text x="210" y="122" font-size="13" font-weight="600" fill="var(--muted)">圆球冲击强</text>
           </svg>`;
 
         case 'd4': return `
-          <svg viewBox="0 0 360 338">
-            <rect x="6" y="6" width="348" height="178" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-            <text x="18" y="28" font-size="13" font-weight="700" fill="var(--fg)">显微镜：粗粒 vs 细粒“三面效应”</text>
-            <circle cx="88" cy="76" r="34" fill="var(--card)" stroke="#8c96a3" stroke-width="3.5"/>
-            <circle cx="74" cy="68" r="12" fill="#c47b53"/><circle cx="102" cy="72" r="11" fill="#c47b53"/><circle cx="88" cy="94" r="10" fill="#c47b53"/>
-            <text x="88" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">粗颗粒(缝宽)</text>
+          <svg viewBox="0 0 360 144">
+            <circle cx="88" cy="64" r="46" fill="var(--card)" stroke="var(--steel)" stroke-width="4.5"/>
+            <circle cx="68" cy="52" r="16" fill="var(--clay-fill)"/>
+            <circle cx="106" cy="56" r="15" fill="var(--clay-fill)"/>
+            <circle cx="86" cy="84" r="14" fill="var(--clay-fill)"/>
+            <text x="88" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">粗颗粒 · 缝宽</text>
 
-            <path d="M 134 76 L 160 76 M 152 69 L 160 76 L 152 83" stroke="#4f9da6" stroke-width="2.5" fill="none"/>
+            <path d="M 152 64 L 204 64 M 194 55 L 204 64 L 194 73" stroke="var(--teal)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
 
-            <circle cx="206" cy="76" r="34" fill="rgba(91,155,213,0.16)" stroke="#4f9da6" stroke-width="3.5"/>
-            <circle cx="192" cy="62" r="6" fill="#c47b53"/><circle cx="206" cy="58" r="6" fill="#c47b53"/><circle cx="220" cy="64" r="6" fill="#c47b53"/>
-            <circle cx="190" cy="78" r="6" fill="#c47b53"/><circle cx="206" cy="76" r="6" fill="#c47b53"/><circle cx="222" cy="80" r="6" fill="#c47b53"/>
-            <circle cx="196" cy="94" r="6" fill="#c47b53"/><circle cx="214" cy="94" r="6" fill="#c47b53"/>
-            <text x="206" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#4f9da6">细颗粒(水膜紧)</text>
-
-            <rect x="252" y="44" width="92" height="32" rx="7" fill="var(--card)" stroke="#4d9a6a"/>
-            <text x="298" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#4d9a6a">可塑性 ↑</text>
-            <rect x="252" y="84" width="92" height="32" rx="7" fill="var(--card)" stroke="#d15b56"/>
-            <text x="298" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#d15b56">流动性 ↓</text>
-            <rect x="252" y="124" width="92" height="32" rx="7" fill="var(--card)" stroke="#dd7a3a"/>
-            <text x="298" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#dd7a3a">排湿阻力 ↑</text>
-            <text x="18" y="170" font-size="12" fill="var(--muted)">指标：σ_y × ε_p（#22） · 泥浆加热流动性↑、水化膜厚↓</text>
-
-            <rect x="6" y="194" width="170" height="86" rx="12" fill="var(--content)" stroke="var(--card-border)"/>
-            <rect x="6" y="194" width="5" height="86" rx="2" fill="#4d9a6a"/>
-            <text x="18" y="216" font-size="12" font-weight="700" fill="#4d9a6a">提高：塑化剂（#04）</text>
-            <text x="18" y="238" font-size="12" fill="var(--fg)">糊精、胶体 SiO₂</text>
-            <text x="18" y="258" font-size="12" fill="var(--fg)">Al(OH)₃、羧甲基纤维素</text>
-
-            <rect x="184" y="194" width="170" height="86" rx="12" fill="var(--content)" stroke="var(--card-border)"/>
-            <rect x="184" y="194" width="5" height="86" rx="2" fill="#c47b53"/>
-            <text x="196" y="216" font-size="12" font-weight="700" fill="#c47b53">降低：非可塑（#04）</text>
-            <text x="196" y="238" font-size="12" fill="var(--fg)">石英、熟料</text>
-            <text x="196" y="258" font-size="12" fill="var(--fg)">瓷粉、瘠性黏土</text>
-
-            <rect x="6" y="290" width="348" height="42" rx="12" fill="var(--content)" stroke="var(--card-border)"/>
-            <text x="18" y="316" font-size="12" font-weight="700" fill="#4f9da6">电解质：</text>
-            <text x="72" y="316" font-size="12" font-weight="600" fill="var(--fg)">碳酸钠、偏硅酸钠 ✓ · 一般不用氢氧化钠</text>
+            <circle cx="272" cy="64" r="46" fill="var(--sky-soft)" stroke="var(--teal)" stroke-width="4.5"/>
+            <circle cx="250" cy="44" r="8" fill="var(--clay-fill)"/><circle cx="272" cy="38" r="8" fill="var(--clay-fill)"/><circle cx="294" cy="46" r="8" fill="var(--clay-fill)"/>
+            <circle cx="246" cy="66" r="8" fill="var(--clay-fill)"/><circle cx="270" cy="64" r="8" fill="var(--clay-fill)"/><circle cx="296" cy="68" r="8" fill="var(--clay-fill)"/>
+            <circle cx="256" cy="88" r="8" fill="var(--clay-fill)"/><circle cx="282" cy="88" r="8" fill="var(--clay-fill)"/>
+            <text x="272" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="var(--teal)">细颗粒 · 水膜紧</text>
           </svg>`;
 
         case 'd5': return `
-          <svg viewBox="0 0 360 330">
-            <defs><linearGradient id="${p}-u" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8b5332"/><stop offset="100%" stop-color="#e8c3a5"/></linearGradient></defs>
-            <rect x="6" y="6" width="348" height="90" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-            <text x="18" y="28" font-size="13" font-weight="700" fill="#d15b56">处理前：压滤泥饼（不均 + 定向）</text>
-            <rect x="18" y="38" width="160" height="44" rx="8" fill="url(#${p}-u)"/>
-            <line x1="30" y1="52" x2="88" y2="52" stroke="#f7e7d8" stroke-width="3"/><line x1="38" y1="68" x2="96" y2="68" stroke="#f7e7d8" stroke-width="3"/>
-            <circle cx="144" cy="58" r="6" fill="var(--card)" stroke="#8b5332"/>
-            <text x="190" y="56" font-size="12" font-weight="600" fill="var(--fg)">水分颗粒不均</text>
-            <text x="190" y="76" font-size="12" font-weight="700" fill="#d15b56">→ 干烧易开裂</text>
+          <svg viewBox="0 0 360 132">
+            <defs><linearGradient id="${p}-uv" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8b5332"/><stop offset="100%" stop-color="#ebb695"/></linearGradient></defs>
+            <!-- Uneven cake -->
+            <rect x="14" y="28" width="128" height="66" rx="10" fill="url(#${p}-uv)"/>
+            <line x1="28" y1="48" x2="80" y2="48" stroke="#fff7ed" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="36" y1="68" x2="88" y2="68" stroke="#fff7ed" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="114" cy="52" r="8" fill="var(--card)" stroke="var(--clay-dark)" stroke-width="1.5"/>
+            <text x="78" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="var(--brick)">不均 + 定向</text>
 
-            <path d="M 180 100 L 180 116 M 173 110 L 180 116 L 187 110" stroke="#4f9da6" stroke-width="2.5" fill="none"/>
+            <path d="M 154 61 L 204 61 M 194 52 L 204 61 L 194 70" stroke="var(--teal)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
 
-            <rect x="6" y="120" width="348" height="100" rx="14" fill="var(--content)" stroke="#4f9da6"/>
-            <text x="18" y="142" font-size="13" font-weight="700" fill="#4f9da6">陈腐（#15）+ 真空练泥（#16）</text>
-            <text x="18" y="166" font-size="12" font-weight="600" fill="var(--fg)">① 毛细管作用匀水   ② 矿物水解↑可塑性</text>
-            <text x="18" y="188" font-size="12" font-weight="600" fill="var(--fg)">③ 发酵产腐殖酸     ④ 氧化还原排气松散</text>
-            <text x="18" y="210" font-size="12" font-weight="700" fill="#4f9da6">+ 真空绞龙抽气，彻底打破定向结构</text>
-
-            <path d="M 180 224 L 180 240 M 173 234 L 180 240 L 187 234" stroke="#4d9a6a" stroke-width="2.5" fill="none"/>
-
-            <rect x="6" y="244" width="348" height="80" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-            <text x="18" y="266" font-size="13" font-weight="700" fill="#4d9a6a">处理后：均质泥段（松散无定向）</text>
-            <rect x="18" y="276" width="160" height="36" rx="10" fill="#c47b53"/>
-            <g stroke="#f7e7d8" stroke-width="2.8" stroke-linecap="round"><line x1="34" y1="288" x2="54" y2="300"/><line x1="78" y1="284" x2="72" y2="304"/><line x1="112" y1="300" x2="136" y2="286"/><line x1="150" y1="284" x2="162" y2="304"/></g>
-            <text x="190" y="294" font-size="12" font-weight="600" fill="var(--fg)">无气泡 · 收缩一致</text>
-            <text x="190" y="312" font-size="12" font-weight="700" fill="#4d9a6a">→ 防干燥烧成开裂</text>
+            <!-- Smooth uniform cylinder -->
+            <rect x="218" y="28" width="128" height="66" rx="16" fill="var(--clay-fill)"/>
+            <g stroke="#fff7ed" stroke-width="3.2" stroke-linecap="round">
+              <line x1="236" y1="44" x2="256" y2="58"/><line x1="282" y1="42" x2="274" y2="70"/>
+              <line x1="306" y1="74" x2="328" y2="48"/>
+            </g>
+            <text x="282" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="var(--sage)">均匀 + 无定向</text>
           </svg>`;
 
         case 'd6': {
-          const hx = pressStage === 1 ? 38 : pressStage === 2 ? 140 : 242;
-          const stTxt = { 1:'第1阶段：密度急↑ · 强度变化不大', 2:'第2阶段：密度缓↑ · 强度直线↑', 3:'第3阶段：密度又快↑ · 强度平坦' }[pressStage];
+          const hx = pressStage === 1 ? 34 : pressStage === 2 ? 138 : 242;
           return `
-            <div class="seg-group-3" style="margin-bottom:10px;">
-              ${[1,2,3].map(n => `<button type="button" class="seg-btn ${pressStage===n?'on-cel':''}" onclick="setPressStage(${n})">第 ${n} 阶段</button>`).join('')}
-            </div>
-            <svg viewBox="0 0 360 362">
-              <defs><linearGradient id="${p}-sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a85e37"/><stop offset="100%" stop-color="#ebd0b9"/></linearGradient></defs>
-              <rect x="6" y="6" width="348" height="222" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-              <text x="18" y="28" font-size="12" font-weight="700" fill="#4f9da6">${stTxt}</text>
-              <rect x="${hx}" y="40" width="102" height="114" fill="rgba(79,157,166,0.14)"/>
-              <line x1="140" y1="40" x2="140" y2="154" stroke="var(--border)" stroke-dasharray="4 3"/>
-              <line x1="242" y1="40" x2="242" y2="154" stroke="var(--border)" stroke-dasharray="4 3"/>
-              <line x1="38" y1="154" x2="344" y2="154" stroke="var(--fg)" stroke-width="1.5"/>
-              <line x1="38" y1="154" x2="38" y2="40" stroke="var(--fg)" stroke-width="1.5"/>
-              <polyline points="38,146 140,98 242,88 338,48" fill="none" stroke="#4f9da6" stroke-width="3.2" stroke-linecap="round"/>
-              <text x="304" y="48" font-size="12" font-weight="700" fill="#4f9da6">密度</text>
-              <polyline points="38,148 140,140 242,72 338,66" fill="none" stroke="#dd7a3a" stroke-width="3.2" stroke-linecap="round"/>
-              <text x="304" y="88" font-size="12" font-weight="700" fill="#dd7a3a">强度</text>
+            <svg viewBox="0 0 360 186">
+              <rect x="${hx}" y="16" width="104" height="106" fill="var(--teal-soft)"/>
+              <line x1="138" y1="16" x2="138" y2="122" stroke="var(--border)" stroke-dasharray="4 3"/>
+              <line x1="242" y1="16" x2="242" y2="122" stroke="var(--border)" stroke-dasharray="4 3"/>
+              <line x1="34" y1="122" x2="348" y2="122" stroke="var(--fg)" stroke-width="2"/>
+              <line x1="34" y1="122" x2="34" y2="16" stroke="var(--fg)" stroke-width="2"/>
 
-              <rect x="46" y="164" width="84" height="38" rx="6" fill="var(--card)" stroke="${pressStage===1?'#4f9da6':'var(--border)'}" stroke-width="${pressStage===1?'2':'1'}"/>
-              <circle cx="62" cy="176" r="5" fill="#c47b53"/><circle cx="88" cy="184" r="5" fill="#c47b53"/><circle cx="114" cy="176" r="5" fill="#c47b53"/>
-              <text x="88" y="218" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">1.填大缝</text>
+              <polyline points="34,114 138,68 242,58 340,22" fill="none" stroke="var(--teal)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="304" y="24" font-size="13" font-weight="800" fill="var(--teal)">密度</text>
 
-              <rect x="148" y="164" width="84" height="38" rx="6" fill="var(--card)" stroke="${pressStage===2?'#4f9da6':'var(--border)'}" stroke-width="${pressStage===2?'2':'1'}"/>
-              <circle cx="166" cy="178" r="6" fill="#c47b53"/><circle cx="182" cy="178" r="6" fill="#c47b53"/><circle cx="198" cy="178" r="6" fill="#c47b53"/><circle cx="214" cy="178" r="6" fill="#c47b53"/>
-              <text x="190" y="218" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">2.咬合硬</text>
+              <polyline points="34,116 138,108 242,42 340,36" fill="none" stroke="var(--amber)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="304" y="64" font-size="13" font-weight="800" fill="var(--amber)">强度</text>
 
-              <rect x="250" y="164" width="84" height="38" rx="6" fill="#b46942" stroke="${pressStage===3?'#4f9da6':'var(--border)'}" stroke-width="${pressStage===3?'2':'1'}"/>
-              <text x="292" y="187" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">致密压实</text>
-              <text x="292" y="218" text-anchor="middle" font-size="12" font-weight="600" fill="var(--fg)">3.压微孔</text>
+              <!-- 3 Powder Snapshots -->
+              <rect x="44" y="132" width="84" height="36" rx="6" fill="var(--card)" stroke="${pressStage===1?'var(--teal)':'var(--border)'}" stroke-width="${pressStage===1?'2.5':'1.2'}"/>
+              <circle cx="62" cy="144" r="5" fill="var(--clay-fill)"/><circle cx="88" cy="154" r="5" fill="var(--clay-fill)"/><circle cx="114" cy="144" r="5" fill="var(--clay-fill)"/>
 
-              <rect x="6" y="238" width="348" height="118" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-              <text x="18" y="260" font-size="13" font-weight="700" fill="var(--fg)">钢模加压对比与四原则（#28 #29）</text>
-              <rect x="26" y="272" width="48" height="11" rx="2" fill="#6c7b88"/>
-              <rect x="22" y="285" width="56" height="52" fill="url(#${p}-sg)" stroke="#6c7b88" stroke-width="1.5"/>
-              <text x="50" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">上紧</text>
-              <text x="50" y="330" text-anchor="middle" font-size="12" font-weight="700" fill="#5e3620">下松</text>
+              <rect x="148" y="132" width="84" height="36" rx="6" fill="var(--card)" stroke="${pressStage===2?'var(--teal)':'var(--border)'}" stroke-width="${pressStage===2?'2.5':'1.2'}"/>
+              <circle cx="166" cy="150" r="6" fill="var(--clay-fill)"/><circle cx="182" cy="150" r="6" fill="var(--clay-fill)"/><circle cx="198" cy="150" r="6" fill="var(--clay-fill)"/><circle cx="214" cy="150" r="6" fill="var(--clay-fill)"/>
 
-              <rect x="98" y="272" width="48" height="11" rx="2" fill="#6c7b88"/>
-              <rect x="94" y="285" width="56" height="44" fill="#b86c43" stroke="#4d9a6a" stroke-width="2"/>
-              <text x="122" y="311" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">均匀</text>
-              <rect x="98" y="331" width="48" height="11" rx="2" fill="#6c7b88"/>
+              <rect x="252" y="132" width="84" height="36" rx="6" fill="var(--clay-dark)" stroke="${pressStage===3?'var(--teal)':'var(--border)'}" stroke-width="${pressStage===3?'2.5':'1.2'}"/>
+              <text x="294" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">致密压实</text>
 
-              <text x="168" y="286" font-size="12" font-weight="600" fill="var(--fg)">• 足够大的成型压力</text>
-              <text x="168" y="306" font-size="12" font-weight="700" fill="#4d9a6a">• 双面加压优于单面</text>
-              <text x="168" y="326" font-size="12" font-weight="600" fill="var(--fg)">• 初压宜小 · 多次加压</text>
-              <text x="168" y="346" font-size="12" fill="var(--muted)">水分高：流塑好/压低/干缩大</text>
+              <text x="86" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="${pressStage===1?'var(--teal)':'var(--muted)'}">一阶段</text>
+              <text x="190" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="${pressStage===2?'var(--teal)':'var(--muted)'}">二阶段</text>
+              <text x="294" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="${pressStage===3?'var(--teal)':'var(--muted)'}">三阶段</text>
             </svg>`;
         }
 
         case 'd7': return `
-          <svg viewBox="0 0 360 342">
-            <rect x="6" y="6" width="348" height="148" rx="14" fill="var(--content)" stroke="#c47b53" stroke-width="1.5"/>
-            <text x="18" y="28" font-size="13" font-weight="700" fill="#c47b53">内扩散：看坯体自身（#31 #32）</text>
-            <rect x="20" y="42" width="318" height="24" rx="12" fill="var(--card)" stroke="#4d9a6a"/>
-            <path d="M 38 54 L 318 54 M 308 48 L 318 54 L 308 60" stroke="#5b9bd5" stroke-width="3" fill="none"/>
-            <text x="34" y="84" font-size="12" font-weight="600" fill="#4d9a6a">粗粒 / 粗毛细管：阻力小跑得快</text>
-            <rect x="20" y="96" width="318" height="12" rx="6" fill="var(--card)" stroke="#dd7a3a"/>
-            <path d="M 38 102 L 180 102 M 172 97 L 180 102 L 172 107" stroke="#5b9bd5" stroke-width="2" fill="none"/>
-            <text x="34" y="126" font-size="12" fill="var(--fg)">力：扩散渗透力 + 毛细管力；坯温高→快</text>
-            <text x="34" y="144" font-size="12" fill="var(--muted)">外扩散：表面与空气蒸气分压差；气温高·湿度小→快</text>
+          <svg viewBox="0 0 360 138">
+            <rect x="18" y="18" width="214" height="102" rx="14" fill="var(--terra-soft)" stroke="var(--clay-fill)" stroke-width="2.5"/>
+            <!-- Wide capillary -->
+            <rect x="34" y="38" width="180" height="24" rx="12" fill="var(--card)" stroke="var(--sage)" stroke-width="2"/>
+            <path d="M 52 50 L 198 50 M 186 43 L 198 50 L 186 57" stroke="var(--sky)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <!-- Narrow capillary -->
+            <rect x="34" y="84" width="180" height="12" rx="6" fill="var(--card)" stroke="var(--amber)" stroke-width="2"/>
+            <path d="M 52 90 L 128 90 M 120 85 L 128 90 L 120 95" stroke="var(--sky)" stroke-width="2.5" fill="none"/>
 
-            <rect x="6" y="164" width="348" height="106" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-            <text x="18" y="186" font-size="13" font-weight="700" fill="var(--fg)">坯体三种水分（#30）</text>
-            <circle cx="34" cy="212" r="9" fill="#5b9bd5"/><text x="52" y="216" font-size="12" font-weight="600" fill="var(--fg)">1. 自由水（孔隙游离，最易跑）</text>
-            <circle cx="34" cy="236" r="10" fill="none" stroke="#5b9bd5" stroke-width="2.5"/><circle cx="34" cy="236" r="5" fill="#c47b53"/><text x="52" y="240" font-size="12" font-weight="600" fill="var(--fg)">2. 大气吸附水（紧贴颗粒表面）</text>
-            <polygon points="34,251 43,259 34,267 25,259" fill="#4f9da6"/><text x="52" y="263" font-size="12" font-weight="600" fill="var(--fg)">3. 化学结合水（锁在晶格内部）</text>
+            <!-- Steam waves -->
+            <path d="M 244 46 Q 262 36 276 48 T 308 48" fill="none" stroke="var(--sky)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 244 82 Q 262 72 276 84 T 308 84" fill="none" stroke="var(--sky)" stroke-width="3" stroke-linecap="round"/>
 
-            <rect x="6" y="280" width="348" height="56" rx="14" fill="var(--content)" stroke="#dd7a3a"/>
-            <text x="18" y="302" font-size="13" font-weight="700" fill="#dd7a3a">排塑作用（#33）</text>
-            <text x="18" y="324" font-size="12" font-weight="600" fill="var(--fg)">① 排除黏合剂  ② 获机械强度  ③ 防烧成还原</text>
+            <circle cx="326" cy="65" r="22" fill="var(--card)" stroke="var(--sky)" stroke-width="2.5"/>
+            <path d="M 326 49 C 336 55 335 65 326 65 C 316 59 318 49 326 49 Z" fill="var(--sky)"/>
+            <path d="M 326 81 C 316 75 317 65 326 65 C 336 71 334 81 326 81 Z" fill="var(--sky)"/>
+
+            <text x="125" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="var(--terra)">内扩散（坯内）</text>
+            <text x="300" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="var(--sky)">外扩散（热风）</text>
           </svg>`;
 
         case 'd8': return `
-          <svg viewBox="0 0 360 442">
-            <rect x="6" y="6" width="348" height="106" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-            <text x="18" y="28" font-size="13" font-weight="700" fill="var(--fg)">① 温度尺与固/液相（#08 #34 #35）</text>
-            <line x1="28" y1="62" x2="332" y2="62" stroke="var(--border)" stroke-width="4" stroke-linecap="round"/>
-            <rect x="114" y="53" width="136" height="18" rx="9" fill="rgba(221,122,58,0.22)" stroke="#dd7a3a"/>
-            <circle cx="114" cy="62" r="5" fill="#4d9a6a"/><circle cx="250" cy="62" r="5" fill="#d15b56"/>
-            <text x="114" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#4d9a6a">烧结温度</text>
-            <text x="182" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#dd7a3a">烧结范围</text>
-            <text x="250" y="46" text-anchor="middle" font-size="12" font-weight="700" fill="#d15b56">软化温度</text>
-            <text x="18" y="96" font-size="12" fill="var(--fg)">驱动力：致密化+晶粒长大 → 总界面能降低</text>
+          <svg viewBox="0 0 360 176">
+            <!-- Evaporation-Condensation -->
+            <circle cx="62" cy="52" r="26" fill="var(--clay-light)" stroke="var(--sky)" stroke-width="2"/>
+            <circle cx="118" cy="52" r="26" fill="var(--clay-light)" stroke="var(--sky)" stroke-width="2"/>
+            <line x1="62" y1="20" x2="118" y2="20" stroke="var(--fg)" stroke-width="2"/>
+            <line x1="62" y1="15" x2="62" y2="25" stroke="var(--fg)" stroke-width="2"/>
+            <line x1="118" y1="15" x2="118" y2="25" stroke="var(--fg)" stroke-width="2"/>
+            <text x="90" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="var(--sky)">蒸发-凝聚 · 不收缩</text>
 
-            <rect x="6" y="122" width="348" height="114" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-            <text x="18" y="144" font-size="13" font-weight="700" fill="var(--fg)">② 蒸发-凝聚 vs 扩散传质（#36 #37）</text>
-            <circle cx="64" cy="182" r="20" fill="#d9976d" stroke="#5b9bd5"/><circle cx="114" cy="182" r="20" fill="#d9976d" stroke="#5b9bd5"/>
-            <line x1="64" y1="158" x2="114" y2="158" stroke="var(--fg)" stroke-width="1.5"/>
-            <text x="89" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#5b9bd5">蒸发-凝聚</text>
-            <text x="89" y="232" text-anchor="middle" font-size="12" fill="var(--muted)">不收缩·密度不变</text>
+            <!-- Late-stage Diffusion -->
+            <circle cx="246" cy="52" r="28" fill="var(--clay-fill)"/>
+            <circle cx="286" cy="52" r="28" fill="var(--clay-fill)"/>
+            <circle cx="266" cy="52" r="6" fill="var(--card)" stroke="var(--brick)" stroke-width="2"/>
+            <text x="266" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="var(--sage)">扩散传质 · 排孔长大</text>
 
-            <circle cx="242" cy="182" r="22" fill="#c47b53"/><circle cx="278" cy="182" r="22" fill="#c47b53"/>
-            <circle cx="260" cy="182" r="5" fill="var(--card)" stroke="#d15b56" stroke-width="1.5"/>
-            <text x="260" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#4d9a6a">扩散传质(后期)</text>
-            <text x="260" y="232" text-anchor="middle" font-size="12" fill="var(--muted)">晶界/体积扩散排孔</text>
+            <!-- Divider -->
+            <line x1="18" y1="108" x2="342" y2="108" stroke="var(--border)"/>
 
-            <rect x="6" y="246" width="348" height="92" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-            <text x="18" y="268" font-size="13" font-weight="700" fill="#d15b56">③ 粉体团聚为何会裂（#38）</text>
-            <rect x="18" y="278" width="96" height="50" rx="8" fill="#dfb99e"/>
-            <circle cx="66" cy="303" r="16" fill="#9a5631"/>
-            <path d="M 46 292 A 20 20 0 0 1 86 292" fill="none" stroke="#d15b56" stroke-width="3.5"/>
-            <text x="128" y="294" font-size="12" font-weight="600" fill="var(--fg)">密度不均、烧结速率不同</text>
-            <text x="128" y="314" font-size="12" font-weight="700" fill="#d15b56">→ 内应力、缝隙裂纹大孔</text>
+            <!-- Agglomerate crack -->
+            <rect x="28" y="120" width="124" height="44" rx="10" fill="var(--terra-soft)" stroke="var(--clay-fill)"/>
+            <circle cx="90" cy="142" r="15" fill="var(--clay-dark)"/>
+            <path d="M 70 132 A 22 22 0 0 1 110 132" fill="none" stroke="var(--brick)" stroke-width="4" stroke-linecap="round"/>
 
-            <rect x="6" y="348" width="348" height="88" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-            <text x="18" y="370" font-size="13" font-weight="700" fill="#5b9bd5">④ 快冷对含玻璃相坯体（#39）</text>
-            <rect x="18" y="382" width="110" height="42" rx="8" fill="#4f9da6"/>
-            <polyline points="30,404 46,394 62,414 78,394 94,414 114,404" fill="none" stroke="#ffd2d0" stroke-width="2.5"/>
-            <text x="142" y="400" font-size="12" font-weight="600" fill="var(--fg)">玻璃相：塑性状态 → 固态</text>
-            <text x="142" y="420" font-size="12" font-weight="700" fill="#d15b56">结构显著变化 → 较大应力</text>
+            <!-- Fast cooling glass stress -->
+            <rect x="208" y="120" width="124" height="44" rx="10" fill="var(--teal)"/>
+            <polyline points="224,142 240,130 256,154 272,130 288,154 316,140" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
           </svg>`;
 
         case 'd9': {
           const c = glazeState === 'compress';
-          const gc = c ? '#4f9da6' : '#c76e6a';
+          const col = c ? 'var(--teal)' : 'var(--brick)';
           return `
-            <div class="seg-group" style="margin-bottom:10px;">
-              <button type="button" class="seg-btn ${c?'on-sag':''}" onclick="setGlazeState('compress')">α(釉) &lt; α(坯体)</button>
-              <button type="button" class="seg-btn ${!c?'on-bri':''}" onclick="setGlazeState('tension')">α(釉) &gt; α(坯体)</button>
-            </div>
-            <svg viewBox="0 0 360 286">
-              <defs><linearGradient id="${p}-gz" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${c?'#7cc0c8':'#e09692'}"/><stop offset="100%" stop-color="${gc}"/></linearGradient></defs>
-              <rect x="6" y="6" width="348" height="176" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-              <rect x="44" y="24" width="272" height="50" rx="10" fill="url(#${p}-gz)"/>
-              <path d="M 68 24 L 94 24 L 78 74 L 54 74 Z" fill="#ffffff" opacity="0.22"/>
-              <text x="180" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">${c?'釉小受压 → 压缩应力 ←':'← 釉大受拉 · 拉伸应力 →'}</text>
-              <text x="180" y="64" text-anchor="middle" font-size="12" fill="#f7fbfc">玻璃态 · 非均质 · 各向同性</text>
-              ${c ? `<path d="M 14 49 L 40 49 M 32 42 L 40 49 L 32 56" stroke="#4d9a6a" stroke-width="3.5" fill="none"/><path d="M 346 49 L 320 49 M 328 42 L 320 49 L 328 56" stroke="#4d9a6a" stroke-width="3.5" fill="none"/>` : `<path d="M 40 49 L 14 49 M 22 42 L 14 49 L 22 56" stroke="#d15b56" stroke-width="3.5" fill="none"/><path d="M 320 49 L 346 49 M 338 42 L 346 49 L 338 56" stroke="#d15b56" stroke-width="3.5" fill="none"/>`}
-              <path d="M 44 82 Q 66 72 88 82 T 132 82 T 176 82 T 220 82 T 264 82 T 316 82 L 316 116 Q 294 126 272 116 T 228 116 T 184 116 T 140 116 T 96 116 T 44 116 Z" fill="${gc}" opacity="0.88"/>
-              <text x="180" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">中间层：调膨胀 · 强结合 · 提黏附</text>
-              <rect x="44" y="120" width="272" height="46" rx="10" fill="#c47b53"/>
-              <text x="180" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">陶瓷坯体（热膨胀基准）</text>
+            <svg viewBox="0 0 360 154">
+              <rect x="48" y="20" width="264" height="48" rx="10" fill="${col}"/>
+              <path d="M 76 20 L 106 20 L 88 68 L 60 68 Z" fill="#ffffff" opacity="0.2"/>
+              <text x="180" y="50" text-anchor="middle" font-size="14" font-weight="800" fill="var(--teal-on)">${c ? '釉层受压缩应力' : '釉层受拉伸应力'}</text>
 
-              <rect x="6" y="192" width="348" height="88" rx="14" fill="var(--content)" stroke="var(--card-border)"/>
-              <text x="18" y="216" font-size="12" font-weight="700" fill="var(--fg)">釉的作用：装饰 · 强度 · 表面硬度 · 热稳定性（#18）</text>
-              <line x1="22" y1="242" x2="338" y2="242" stroke="#4f9da6" stroke-width="6" stroke-linecap="round"/>
-              <circle cx="22" cy="242" r="6" fill="#dd7a3a"/><circle cx="338" cy="242" r="6" fill="#d15b56"/>
-              <text x="18" y="268" font-size="12" font-weight="600" fill="var(--fg)">始熔温度（#19）</text>
-              <text x="342" y="268" text-anchor="end" font-size="12" font-weight="600" fill="var(--fg)">完全熔融温度</text>
+              ${c
+                ? `<path d="M 10 44 L 42 44 M 32 35 L 42 44 L 32 53" stroke="var(--sage)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M 350 44 L 318 44 M 328 35 L 318 44 L 328 53" stroke="var(--sage)" stroke-width="4" fill="none" stroke-linecap="round"/>`
+                : `<path d="M 42 44 L 10 44 M 20 35 L 10 44 L 20 53" stroke="var(--brick)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M 318 44 L 350 44 M 340 35 L 350 44 L 340 53" stroke="var(--brick)" stroke-width="4" fill="none" stroke-linecap="round"/>`}
+
+              <!-- Wavy zipper layer -->
+              <path d="M 48 76 Q 74 66 100 76 T 152 76 T 204 76 T 256 76 T 312 76 L 312 96 Q 286 106 260 96 T 208 96 T 156 96 T 104 96 T 48 96 Z" fill="${col}" opacity="0.72"/>
+              <rect x="48" y="100" width="264" height="40" rx="10" fill="var(--clay-fill)"/>
+              <text x="180" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">陶瓷坯体</text>
             </svg>`;
         }
 
         case 'd10': return `
-          <svg viewBox="0 0 360 356">
-            <rect x="6" y="6" width="80" height="72" rx="10" fill="var(--content)" stroke="var(--card-border)"/><rect x="6" y="6" width="80" height="4" rx="2" fill="#8c96a3"/>
-            <text x="46" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">1.预处理</text>
-            <text x="46" y="54" text-anchor="middle" font-size="12" fill="var(--muted)">破碎除铁</text>
-            <text x="46" y="70" text-anchor="middle" font-size="12" fill="var(--muted)">粉磨筛分</text>
+          <svg viewBox="0 0 360 154">
+            <!-- Row 1: 1 -> 2 -> 3 -> 4 -->
+            <rect x="8" y="10" width="76" height="42" rx="10" fill="var(--content)" stroke="var(--border)"/>
+            <text x="46" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">1.选料</text>
+            <path d="M 86 31 L 96 31" stroke="var(--teal)" stroke-width="2.5"/>
+            <rect x="98" y="10" width="76" height="42" rx="10" fill="var(--content)" stroke="var(--border)"/>
+            <text x="136" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">2.制料</text>
+            <path d="M 176 31 L 186 31" stroke="var(--teal)" stroke-width="2.5"/>
+            <rect x="188" y="10" width="76" height="42" rx="10" fill="var(--content)" stroke="var(--border)"/>
+            <text x="226" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">3.成型</text>
+            <path d="M 266 31 L 276 31" stroke="var(--teal)" stroke-width="2.5"/>
+            <rect x="278" y="10" width="74" height="42" rx="10" fill="var(--content)" stroke="var(--border)"/>
+            <text x="315" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">4.干燥</text>
 
-            <path d="M 88 42 L 94 42" stroke="var(--muted)" stroke-width="2"/>
-            <rect x="96" y="6" width="80" height="72" rx="10" fill="var(--content)" stroke="var(--card-border)"/><rect x="96" y="6" width="80" height="4" rx="2" fill="#5b9bd5"/>
-            <text x="136" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">2.制料</text>
-            <text x="136" y="54" text-anchor="middle" font-size="12" fill="var(--muted)">球磨过筛</text>
-            <text x="136" y="70" text-anchor="middle" font-size="12" fill="var(--muted)">陈腐成料</text>
+            <path d="M 315 54 L 315 70" stroke="var(--teal)" stroke-width="2.5"/>
 
-            <path d="M 178 42 L 184 42" stroke="var(--muted)" stroke-width="2"/>
-            <rect x="186" y="6" width="80" height="72" rx="10" fill="var(--content)" stroke="var(--card-border)"/><rect x="186" y="6" width="80" height="4" rx="2" fill="#c47b53"/>
-            <text x="226" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">3.成型</text>
-            <text x="226" y="54" text-anchor="middle" font-size="12" fill="var(--muted)">注浆/干压</text>
-            <text x="226" y="70" text-anchor="middle" font-size="12" fill="var(--muted)">可塑成型</text>
+            <!-- Row 2: 7 <- 6 <- 5 -->
+            <rect x="252" y="72" width="100" height="42" rx="10" fill="var(--teal-soft)" stroke="var(--teal)"/>
+            <text x="302" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="var(--teal)">5.施釉</text>
+            <path d="M 250 93 L 236 93" stroke="var(--amber)" stroke-width="2.5"/>
+            <rect x="130" y="72" width="104" height="42" rx="10" fill="var(--amber-soft)" stroke="var(--amber)"/>
+            <text x="182" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="var(--amber)">6.高温烧成</text>
+            <path d="M 128 93 L 114 93" stroke="var(--sage)" stroke-width="2.5"/>
+            <rect x="8" y="72" width="104" height="42" rx="10" fill="var(--sage-soft)" stroke="var(--sage)"/>
+            <text x="60" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="var(--sage)">7.冷却成品</text>
 
-            <path d="M 268 42 L 274 42" stroke="var(--muted)" stroke-width="2"/>
-            <rect x="276" y="6" width="78" height="72" rx="10" fill="var(--content)" stroke="var(--card-border)"/><rect x="276" y="6" width="78" height="4" rx="2" fill="#4f9da6"/>
-            <text x="315" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">4.干燥</text>
-            <text x="315" y="54" text-anchor="middle" font-size="12" fill="var(--muted)">排除水分</text>
-            <text x="315" y="70" text-anchor="middle" font-size="12" fill="var(--muted)">提高强度</text>
-
-            <path d="M 315 80 L 315 104" stroke="var(--muted)" stroke-width="2"/>
-
-            <rect x="256" y="106" width="98" height="74" rx="10" fill="var(--content)" stroke="var(--card-border)"/><rect x="256" y="106" width="98" height="4" rx="2" fill="#4f9da6"/>
-            <text x="305" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">5.施釉</text>
-            <text x="305" y="158" text-anchor="middle" font-size="12" fill="var(--muted)">按需施釉</text>
-
-            <path d="M 254 143 L 242 143" stroke="var(--muted)" stroke-width="2"/>
-            <rect x="132" y="106" width="108" height="74" rx="10" fill="var(--content)" stroke="var(--card-border)"/><rect x="132" y="106" width="108" height="4" rx="2" fill="#dd7a3a"/>
-            <text x="186" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">6.高温烧成</text>
-            <text x="186" y="158" text-anchor="middle" font-size="12" fill="var(--muted)">烧结 · 玻化</text>
-
-            <path d="M 130 143 L 118 143" stroke="var(--muted)" stroke-width="2"/>
-            <rect x="6" y="106" width="110" height="74" rx="10" fill="var(--content)" stroke="var(--card-border)"/><rect x="6" y="106" width="110" height="4" rx="2" fill="#4d9a6a"/>
-            <text x="61" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="var(--fg)">7.冷却成品</text>
-            <text x="61" y="158" text-anchor="middle" font-size="12" fill="var(--muted)">检选 · 后加工</text>
-
-            <rect x="6" y="192" width="348" height="48" rx="12" fill="var(--content)" stroke="#dd7a3a"/>
-            <text x="180" y="213" text-anchor="middle" font-size="12" font-weight="700" fill="#dd7a3a">快烧五条件（#40）</text>
-            <text x="180" y="231" text-anchor="middle" font-size="12" fill="var(--fg)">料适应 · 水少温高 · 控尺寸 · 好窑炉 · 抗热震窑具</text>
-
-            <rect x="6" y="250" width="348" height="100" rx="14" fill="var(--content)" stroke="#4d9a6a" stroke-dasharray="5 3" stroke-width="1.5"/>
-            <text x="18" y="274" font-size="13" font-weight="700" fill="#4d9a6a">固废绿色循环闭环（#41）</text>
-            <text x="18" y="296" font-size="12" font-weight="600" fill="var(--fg)">• 废坯/废瓷/抛光渣 → 分类破碎除铁均化</text>
-            <text x="18" y="316" font-size="12" font-weight="600" fill="var(--fg)">• 粉煤灰/尾矿/煤矸石/废玻璃 → 替料助熔</text>
-            <text x="18" y="336" font-size="12" fill="var(--muted)">制透水砖/发泡陶瓷；严控掺量防开裂变形</text>
+            <!-- Recycling arrow -->
+            <path d="M 60 116 L 60 138 L 302 138 L 302 126" fill="none" stroke="var(--sage)" stroke-width="2.5" stroke-dasharray="5 4"/>
+            <text x="180" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="var(--sage)">固废分类除铁均化 · 回用循环</text>
           </svg>`;
       }
     }
 
-    function setThixoState(s) { thixoState = s; const el = document.getElementById('slot-d2'); if (el) el.innerHTML = buildSVG('d2', 'o'); }
-    function setPressStage(n) { pressStage = n; const el = document.getElementById('slot-d6'); if (el) el.innerHTML = buildSVG('d6', 'o'); }
-    function setGlazeState(s) { glazeState = s; const el = document.getElementById('slot-d9'); if (el) el.innerHTML = buildSVG('d9', 'o'); }
+    // ================= CLEAN NATIVE HTML NOTES (字归字，锐利清晰) =================
+    function buildDiagramNotes(id) {
+      switch (id) {
+        case 'd1': return `
+          <div class="note-box">
+            <div class="row-between"><span class="note-label" style="color:var(--sage);">最大：氢 (H⁺)</span><span class="note-label" style="color:var(--terra);">最小：锂 (Li⁺)</span></div>
+            <div class="grad-bar" style="background:linear-gradient(90deg,var(--sage),var(--terra));"></div>
+          </div>
+          <div class="intuition-box">• ${fmtKw('{{[SiO₄]⁴⁻}} 四面体中 {{Si⁴⁺}} 被 {{Al³⁺}} 取代带负电，吸附异号离子补偿电价。')}<br/>• 两大性能：${fmtKw('{{可塑性}}、{{结合性}}')}；结构为硅氧四面体 + 铝氧八面体。</div>`;
 
+        case 'd2': {
+          const s = thixoState === 'shake';
+          return `
+            <div class="seg-group">
+              <button type="button" class="seg-btn ${s?'on-teal':''}" onclick="setThixoState('shake')">搅拌 / 振动</button>
+              <button type="button" class="seg-btn ${!s?'on-terra':''}" onclick="setThixoState('rest')">盖盖静置（水分不变）</button>
+            </div>
+            <div class="intuition-box" style="border-color:${s?'var(--teal)':'var(--terra)'}">
+              <strong style="color:${s?'var(--teal)':'var(--terra)'}">${s?'当前：变稀好倒':'当前：变稠固化'}</strong><br/>
+              ${s ? fmtKw('受振动或搅拌时 {{黏度降低、流动性增强}}，静置后又会复原。') : fmtKw('放置中 {{水分不变}}，黏度升高、变稠甚至固化，且 {{可反复出现}}。')}
+            </div>
+            <div class="note-box"><span class="note-label" style="color:var(--sky);">膨胀性（#07）</span><span class="note-text">${fmtKw('黏土 {{吸水后体积增大}} 的现象。')}</span></div>`;
+        }
+
+        case 'd3': return `
+          <div class="note-grid">
+            <div class="note-box"><span class="note-label" style="color:var(--sky);">湿法球磨</span><span class="note-text">${fmtKw('主要靠 {{研磨作用}}')}</span></div>
+            <div class="note-box"><span class="note-label" style="color:var(--amber);">干法球磨</span><span class="note-text">${fmtKw('{{冲击与磨削作用}}')}</span></div>
+            <div class="note-box"><span class="note-label" style="color:var(--teal);">一次加料</span><span class="note-text">${fmtKw('硬+软 {{一次加足}}')}</span></div>
+            <div class="note-box"><span class="note-label" style="color:var(--sage);">二次加料</span><span class="note-text">${fmtKw('先 {{硬/难磨}} 后 {{黏土}}')}</span></div>
+          </div>
+          <div class="intuition-box">转速要合适（非越大越好）；增大研磨体密度可提装料量与效率。</div>`;
+
+        case 'd4': return `
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+            <div class="note-box" style="text-align:center;"><span class="note-label" style="color:var(--sage);">可塑性</span><span class="note-text"><strong>↑ 变好</strong></span></div>
+            <div class="note-box" style="text-align:center;"><span class="note-label" style="color:var(--brick);">流动性</span><span class="note-text"><strong>↓ 变差</strong></span></div>
+            <div class="note-box" style="text-align:center;"><span class="note-label" style="color:var(--amber);">排湿阻力</span><span class="note-text"><strong>↑ 增大</strong></span></div>
+          </div>
+          <div class="note-grid">
+            <div class="note-box"><span class="note-label" style="color:var(--sage);">塑化剂(提塑)</span><span class="note-text">${fmtKw('{{糊精、胶体SiO₂、Al(OH)₃、羧甲基纤维素}}')}</span></div>
+            <div class="note-box"><span class="note-label" style="color:var(--terra);">非可塑(降塑)</span><span class="note-text">${fmtKw('{{石英、熟料、瓷粉、瘠性黏土}}')}</span></div>
+          </div>
+          <div class="intuition-box">常用电解质：${fmtKw('{{碳酸钠}}、{{偏硅酸钠}}')}（一般${fmtKw('{{不用氢氧化钠}}')}）；指标 ${fmtKw('{{σ_y × ε_p}}')}。</div>`;
+
+        case 'd5': return `
+          <div class="note-grid">
+            <div class="note-box"><span class="note-label" style="color:var(--teal);">陈腐 ①②</span><span class="note-text">毛细管匀水 · 矿物水解↑塑</span></div>
+            <div class="note-box"><span class="note-label" style="color:var(--teal);">陈腐 ③④</span><span class="note-text">发酵产腐殖酸 · 排气松散</span></div>
+          </div>
+          <div class="intuition-box"><strong>真空练泥（#16）：</strong>改善压滤泥饼${fmtKw('{{水分和颗粒不均}}')}，消除${fmtKw('{{定向结构}}')}，防干燥和烧成开裂。</div>`;
+
+        case 'd6': {
+          const desc = {
+            1: '一阶段（初加压）：颗粒重新排挤填大缝，密度<strong>急剧增加</strong>，强度<strong>变化不大</strong>。',
+            2: '二阶段（继续加压）：颗粒压紧互相咬合，密度<strong>增加缓慢</strong>，强度<strong>直线提高</strong>。',
+            3: '三阶段（高压区）：压碎微孔继续致密，密度<strong>又迅速增大</strong>，强度<strong>变化较平坦</strong>。'
+          }[pressStage];
+          return `
+            <div class="seg-group-3">
+              ${[1,2,3].map(n => `<button type="button" class="seg-btn ${pressStage===n?'on-teal':''}" onclick="setPressStage(${n})">第 ${n} 阶段</button>`).join('')}
+            </div>
+            <div class="intuition-box" style="border-color:var(--teal);">${desc}</div>
+            <div class="note-grid">
+              <div class="note-box"><span class="note-label" style="color:var(--amber);">单面加压</span><span class="note-text">上紧下松，压力不均</span></div>
+              <div class="note-box"><span class="note-label" style="color:var(--sage);">双面加压(优)</span><span class="note-text">压力分布更均匀</span></div>
+            </div>
+            <div class="intuition-box">四原则：${fmtKw('{{足够压力}}、{{双面优于单面}}、{{初压应小}}、{{多次加压}}')}；水分偏高→流塑好/压低，但干缩大。</div>`;
+        }
+
+        case 'd7': return `
+          <div class="note-grid">
+            <div class="note-box"><span class="note-label" style="color:var(--terra);">内扩散</span><span class="note-text">${fmtKw('{{扩散渗透力+毛细管力}}；粗粒粗管/坯温高快')}</span></div>
+            <div class="note-box"><span class="note-label" style="color:var(--sky);">外扩散</span><span class="note-text">${fmtKw('{{蒸气分压差}}；气温高/湿度小快')}</span></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="tag tag-sky">1. 自由水</span><span class="tag tag-teal">2. 大气吸附水</span><span class="tag tag-terra">3. 化学结合水</span>
+          </div>
+          <div class="intuition-box"><strong>排塑（#33）：</strong>${fmtKw('排除{{黏合剂}} · 获一定{{机械强度}} · 防烧成{{还原作用}}')}。</div>`;
+
+        case 'd8': return `
+          <div class="note-box">
+            <div class="row-between"><span class="note-label" style="color:var(--sage);">烧结温度</span><span class="note-label" style="color:var(--amber);">烧结范围</span><span class="note-label" style="color:var(--brick);">软化温度</span></div>
+            <div class="grad-bar" style="background:linear-gradient(90deg,var(--sage),var(--amber),var(--brick));"></div>
+            <span class="note-text" style="font-size:12px;color:var(--muted);">驱动力：致密化 + 晶粒长大 → ${fmtKw('{{总界面能降低}}')}；固相(全固相) vs 液相(有液相参与)。</span>
+          </div>
+          <div class="note-grid">
+            <div class="note-box"><span class="note-label" style="color:var(--sky);">蒸发-凝聚</span><span class="note-text">${fmtKw('{{不收缩、密度不变}}，需蒸气压')}</span></div>
+            <div class="note-box"><span class="note-label" style="color:var(--sage);">扩散传质(后期)</span><span class="note-text">${fmtKw('{{晶界/体积扩散}}排孔，收缩小')}</span></div>
+          </div>
+          <div class="intuition-box"><strong>缺陷：</strong>团聚→速率差→${fmtKw('{{内应力、缝隙裂纹大孔}}')}；快冷→玻璃相塑性转固态→${fmtKw('{{较大应力}}')}。</div>`;
+
+        case 'd9': {
+          const c = glazeState === 'compress';
+          return `
+            <div class="seg-group">
+              <button type="button" class="seg-btn ${c?'on-sage':''}" onclick="setGlazeState('compress')">α(釉) &lt; α(坯体)</button>
+              <button type="button" class="seg-btn ${!c?'on-brick':''}" onclick="setGlazeState('tension')">α(釉) &gt; α(坯体)</button>
+            </div>
+            <div class="intuition-box" style="border-color:${c?'var(--sage)':'var(--brick)'}">
+              <strong style="color:${c?'var(--sage)':'var(--brick)'}">${c?'口诀：釉小受压 → 釉层受压缩应力':'口诀：釉大受拉 → 釉层受拉伸应力'}</strong><br/>
+              <strong>中间层作用（#21）：</strong>${fmtKw('{{调节膨胀匹配}}、{{强化坯釉结合}}、{{提高黏附力}}')}。
+            </div>
+            <div class="note-box">
+              <div class="row-between"><span class="note-label" style="color:var(--amber);">始熔温度</span><span class="note-label" style="color:var(--brick);">完全熔融温度</span></div>
+              <div class="grad-bar" style="background:linear-gradient(90deg,var(--amber),var(--brick));"></div>
+              <span class="note-text" style="font-size:12px;color:var(--muted);">釉作用：装饰 · 强度 · 表面硬度 · 热稳定性（玻璃态/非均质/各向同性/无固定熔点）。</span>
+            </div>`;
+        }
+
+        case 'd10': return `
+          <div class="intuition-box"><strong>快烧五条件（#40）：</strong>${fmtKw('{{坯釉料}}适应 · {{水少温高}} · 控{{厚度形状大小}} · {{温差小保温好}}窑炉 · {{抗热震}}窑具')}。</div>
+          <div class="note-box"><span class="note-label" style="color:var(--sage);">固废绿色利用（#41）</span><span class="note-text">${fmtKw('废坯/废瓷/抛光渣 + {{粉煤灰、尾矿、煤矸石、废玻璃}} → 分类破碎除铁均化 → 重配坯釉 / 透水砖 / 发泡陶瓷；严控掺量防开裂变形。')}</span></div>`;
+      }
+    }
+
+    function openZoom(id) {
+      const m = DIAGRAM_META.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('zoomTitle').textContent = `${m.num}｜${m.title}`;
+      document.getElementById('zoomBody').innerHTML = buildCleanSVG(id, 'z-' + id);
+      document.getElementById('zoomModal').classList.remove('hidden');
+    }
+    function closeZoom() { document.getElementById('zoomModal').classList.add('hidden'); }
+
+    function refreshDiagramSlot(id) {
+      const el = document.getElementById('slot-' + id);
+      if (el) el.innerHTML = `<div class="svg-frame" onclick="openZoom('${id}')">${buildCleanSVG(id, 'm-' + id)}<span class="svg-zoom-badge">放大</span></div>${buildDiagramNotes(id)}`;
+    }
+    function setThixoState(s) { thixoState = s; refreshDiagramSlot('d2'); }
+    function setPressStage(n) { pressStage = n; refreshDiagramSlot('d6'); }
+    function setGlazeState(s) { glazeState = s; refreshDiagramSlot('d9'); }
+
+    // ================= RENDERERS =================
     function renderJumpStrips() {
       document.getElementById('stageJumpStrip').innerHTML =
-        `<button type="button" class="pill-btn active-celadon" onclick="scrollStage('all',this)">全部</button>` +
+        `<button type="button" class="pill-btn active-teal" onclick="scrollStage('all',this)">全部</button>` +
         STAGES.map(s => `<button type="button" class="pill-btn" onclick="scrollStage('${s.id}',this)">${s.short}</button>`).join('');
       document.getElementById('diagJumpStrip').innerHTML =
         DIAGRAM_META.map(m => `<button type="button" class="pill-btn" onclick="document.getElementById('diag-${m.id}').scrollIntoView({behavior:'smooth'})">${m.num}</button>`).join('');
     }
     function scrollStage(sid, btn) {
-      document.querySelectorAll('#stageJumpStrip .pill-btn').forEach(b => b.classList.remove('active-celadon'));
-      btn.classList.add('active-celadon');
+      document.querySelectorAll('#stageJumpStrip .pill-btn').forEach(b => b.classList.remove('active-teal'));
+      btn.classList.add('active-teal');
       if (sid === 'all') window.scrollTo({ top: 0, behavior: 'smooth' });
       else { const el = document.getElementById('mstage-' + sid); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }
@@ -1012,7 +1197,7 @@
       saveMastered(); renderRoadmap();
     }
     function renderRoadmap() {
-      document.querySelectorAll('.filter-chip').forEach(b => b.classList.toggle('active-celadon', b.dataset.filter === roadmapFilter));
+      document.querySelectorAll('.filter-chip').forEach(b => b.classList.toggle('active-teal', b.dataset.filter === roadmapFilter));
       const parts = [];
       for (const st of STAGES) {
         const list = st.ids.map(id => ITEM_MAP[id]).filter(item => {
@@ -1025,11 +1210,11 @@
           return true;
         });
         if (!list.length) continue;
-        parts.push(`<div id="mstage-${st.id}" style="scroll-margin-top:64px;" class="stack-col">
+        parts.push(`<div id="mstage-${st.id}" style="scroll-margin-top:66px;" class="stack-col">
           <div style="padding:4px 4px 0;">
             <div class="row-between">
               <span style="font-size:15px;font-weight:700;">${st.title}</span>
-              <span class="tag tag-celadon">${list.filter(x=>mastered.has(x.id)).length}/${list.length}</span>
+              <span class="tag tag-teal">${list.filter(x=>mastered.has(x.id)).length}/${list.length}</span>
             </div>
             <p style="margin:4px 0 0;font-size:12px;color:var(--muted);">${st.causal}</p>
           </div>
@@ -1046,11 +1231,11 @@
                 <button type="button" class="pill-btn ${done?'active-sage':''}" style="min-height:30px;padding:0 10px;" onclick="toggleMastered(${item.id})">${done?'已会':'打卡'}</button>
               </div>
               <ul class="point-list">
-                ${item.points.map(p => `<li class="point-item"><span style="color:#4f9da6;font-weight:700;">•</span><span>${fmtKw(p)}</span></li>`).join('')}
+                ${item.points.map(p => `<li class="point-item"><span style="color:var(--teal);font-weight:700;">•</span><span>${fmtKw(p)}</span></li>`).join('')}
               </ul>
               <div class="row-between" style="padding-top:8px;border-top:1px solid var(--card-border);font-size:12px;color:var(--muted);">
-                <span>${item.mnemonic ? `<strong style="color:#4f9da6;">口诀：</strong>${item.mnemonic}` : item.summary}</span>
-                ${did ? `<button type="button" onclick="jumpToDiagram('${did}')" style="border:0;background:transparent;color:#c47b53;font-weight:700;font-size:12px;white-space:nowrap;cursor:pointer;">看图解 →</button>` : ''}
+                <span>${item.mnemonic ? `<strong style="color:var(--teal);">口诀：</strong>${item.mnemonic}` : item.summary}</span>
+                ${did ? `<button type="button" onclick="jumpToDiagram('${did}')" style="border:0;background:transparent;color:var(--terra);font-weight:700;font-size:12px;white-space:nowrap;cursor:pointer;">看图解 →</button>` : ''}
               </div>
             </article>`;
           }).join('')}
@@ -1061,16 +1246,18 @@
 
     function renderDiagrams() {
       document.getElementById('diagramsGallery').innerHTML = DIAGRAM_META.map(m => `
-        <article id="diag-${m.id}" style="scroll-margin-top:64px;" class="card stack-col">
+        <article id="diag-${m.id}" style="scroll-margin-top:66px;gap:10px;" class="card stack-col">
           <div class="row-between">
             <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-              <span class="tag tag-celadon">${m.num}</span>
-              <h3 style="margin:0;font-size:14px;font-weight:700;">${m.title}</h3>
+              <span class="tag tag-teal">${m.num}</span>
+              <h3 style="margin:0;font-size:15px;font-weight:700;">${m.title}</h3>
             </div>
             <span class="tag ${m.interactive?'tag-sage':'tag-muted'}">${m.interactive?'可互动':m.ref}</span>
           </div>
-          <div id="slot-${m.id}">${buildSVG(m.id, 'o')}</div>
-          <div class="intuition-box"><strong style="color:#c47b53;">一句话看懂：</strong>${m.intuition}</div>
+          <div id="slot-${m.id}" class="stack-col" style="gap:10px;">
+            <div class="svg-frame" onclick="openZoom('${m.id}')">${buildCleanSVG(m.id, 'm-' + m.id)}<span class="svg-zoom-badge">放大</span></div>
+            ${buildDiagramNotes(m.id)}
+          </div>
         </article>`).join('');
     }
 
@@ -1082,7 +1269,7 @@
             <span class="tag tag-muted">${c.badge}</span>
           </div>
           <div class="stack-col" style="gap:8px;">
-            ${c.items.map(([k, v]) => `<div class="cmp-row"><span style="font-size:12px;font-weight:700;color:#4f9da6;">${k}</span><span style="font-size:13px;line-height:1.55;">${fmtKw(v)}</span></div>`).join('')}
+            ${c.items.map(([k, v]) => `<div class="cmp-row"><span style="font-size:12px;font-weight:700;color:var(--teal);">${k}</span><span style="font-size:13px;line-height:1.55;">${fmtKw(v)}</span></div>`).join('')}
           </div>
         </div>`).join('');
     }
@@ -1108,13 +1295,13 @@
       fcFlipped = false; renderFlashcard();
     }
     function renderFlashcard() {
-      document.querySelectorAll('.fc-chip').forEach(b => b.classList.toggle('active-celadon', b.dataset.fc === fcFilter));
+      document.querySelectorAll('.fc-chip').forEach(b => b.classList.toggle('active-teal', b.dataset.fc === fcFilter));
       const box = document.getElementById('fcContent');
       const cnt = document.getElementById('fcCounter');
       const hint = document.getElementById('fcHint');
       if (!fcDeck.length) {
         cnt.textContent = '0 / 0';
-        box.innerHTML = `<div style="text-align:center;padding:30px 0;"><div style="font-size:16px;font-weight:700;color:#4d9a6a;">本组已全部记住！</div><p style="font-size:12px;color:var(--muted);">切换其他筛选继续巩固。</p></div>`;
+        box.innerHTML = `<div style="text-align:center;padding:30px 0;"><div style="font-size:16px;font-weight:700;color:var(--sage);">本组已全部记住！</div><p style="font-size:12px;color:var(--muted);">切换其他筛选继续巩固。</p></div>`;
         hint.textContent = '暂无待刷卡片';
         return;
       }
@@ -1123,23 +1310,23 @@
       const cat = item.cat==='term'?'名词解释':item.cat==='pair'?'易混辨析':'高频简答';
       if (!fcFlipped) {
         box.innerHTML = `<div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;">
-          <div style="display:flex;gap:6px;"><span class="tag tag-muted">#${String(item.id).padStart(2,'0')}</span><span class="tag tag-celadon">${cat}</span>${mastered.has(item.id)?'<span class="tag tag-sage">已会</span>':''}</div>
+          <div style="display:flex;gap:6px;"><span class="tag tag-muted">#${String(item.id).padStart(2,'0')}</span><span class="tag tag-teal">${cat}</span>${mastered.has(item.id)?'<span class="tag tag-sage">已会</span>':''}</div>
           <div style="font-size:19px;font-weight:700;line-height:1.35;">${item.title}</div>
           <div style="font-size:13px;color:var(--muted);">${item.summary}</div>
           <span class="tag tag-terra" style="margin-top:6px;padding:6px 12px;">先想关键词，再点卡片翻面</span>
         </div>`;
         hint.textContent = '点击翻看答案 · 左右滑切题';
       } else {
-        const clean = t => t.replace(/\{\{([^}]+)\}\}/g, '<strong style="color:#4f9da6;">$1</strong>');
+        const clean = t => t.replace(/\{\{([^}]+)\}\}/g, '<strong style="color:var(--teal);">$1</strong>');
         box.innerHTML = `<div class="stack-col" style="gap:10px;">
           <div style="display:flex;align-items:center;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--card-border);">
             <span class="tag tag-muted">#${String(item.id).padStart(2,'0')}</span>
             <span style="font-size:15px;font-weight:700;">${item.title}</span>
           </div>
           <ul class="point-list">
-            ${item.points.map(p => `<li class="point-item"><span style="color:#4d9a6a;font-weight:700;">•</span><span>${clean(p)}</span></li>`).join('')}
+            ${item.points.map(p => `<li class="point-item"><span style="color:var(--sage);font-weight:700;">•</span><span>${clean(p)}</span></li>`).join('')}
           </ul>
-          ${item.mnemonic ? `<div class="intuition-box"><strong style="color:#c47b53;">口诀：</strong>${item.mnemonic}</div>` : ''}
+          ${item.mnemonic ? `<div class="intuition-box"><strong style="color:var(--terra);">口诀：</strong>${item.mnemonic}</div>` : ''}
         </div>`;
         hint.textContent = '点击翻回题目 · 左右滑切题';
       }
@@ -1156,6 +1343,7 @@
       }
     }, { passive: true });
 
+    syncThemeBtn();
     updateProgress();
     renderJumpStrips();
     renderDiagrams();
