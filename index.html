@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>《陶瓷工艺学》去重全考点背诵版</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>《陶瓷工艺学》双端自适应背诵与刷题系统</title>
   <meta name="theme-color" content="#0f8a8a" id="themeColorMeta" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -128,7 +128,7 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
     .app-shell {
-      max-width: 460px;
+      max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
       position: relative;
@@ -180,7 +180,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       z-index: 50;
       background: var(--card);
       border-top: 1px solid var(--border);
@@ -750,22 +750,178 @@
     .quiz-card-consolidating {
       border-left: 4px solid var(--amber);
     }
+
+    /* Unified Dual-Breakpoint Responsive System (v9) */
+    .desktop-nav { display: none; }
+    .desktop-only { display: none !important; }
+    .desktop-nav-btn {
+      min-height: 36px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .desktop-nav-btn:hover { color: var(--fg); background: var(--card); }
+    .desktop-nav-btn.active { background: var(--teal); color: var(--teal-on); }
+
+    .bank-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cards-grid,
+    .calc-templates-grid,
+    .calc-grid,
+    .diagrams-grid,
+    .modal-grid-2 {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .kbd-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+    .kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      margin: 0 2px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--fg);
+    }
+
+    @media (min-width: 781px) {
+      .app-shell {
+        max-width: 1240px;
+      }
+      .top-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 10px 20px;
+        min-height: 60px;
+        gap: 12px;
+      }
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        background: var(--content);
+        padding: 4px;
+        border-radius: 12px;
+        border: 1px solid var(--card-border);
+      }
+      .bottom-nav { display: none; }
+      .mobile-only { display: none !important; }
+      .desktop-only { display: inline-flex !important; }
+      .kbd-bar.desktop-only { display: flex !important; }
+      .page-body { padding: 18px 20px 44px; }
+      #searchWrap.hidden { display: block !important; }
+      .bank-toolbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.65fr);
+        gap: 10px;
+        align-items: center;
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        align-items: start;
+      }
+      .quiz-items-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        align-items: start;
+      }
+      .quiz-span-full { grid-column: 1 / -1; }
+      .calc-templates-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .calc-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        align-items: start;
+      }
+      .calc-span-full { grid-column: 1 / -1; }
+      .diagrams-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        align-items: start;
+      }
+      .flashcard-wrap {
+        max-width: 760px;
+        width: 100%;
+        margin: 0 auto;
+      }
+      .fc-surface {
+        min-height: 360px;
+        padding: 26px 28px;
+      }
+      #zoomModal .modal-card { max-width: 880px; }
+      #mnemonicModal .modal-card { max-width: 780px; }
+      .modal-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        align-items: stretch;
+      }
+    }
+    @media (min-width: 781px) and (max-width: 960px) {
+      .desktop-nav-btn { padding: 0 9px; font-size: 12px; }
+      .diagrams-grid,
+      .calc-grid,
+      .calc-templates-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <header class="top-bar">
       <div class="top-inner">
-        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <div style="display:flex;align-items:center;gap:9px;min-width:0;flex-shrink:0;">
           <div class="brand-icon">陶</div>
           <div style="min-width:0;">
-            <div style="font-size:15px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">陶瓷工艺学</div>
+            <div style="font-size:15px;font-weight:800;line-height:1.18;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">陶瓷工艺学</div>
             <div id="topProgressText" style="font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;">已掌握 0 / 40</div>
           </div>
         </div>
+        <nav class="desktop-nav" aria-label="顶部导航">
+          <button type="button" class="desktop-nav-btn active" data-tab="bank" onclick="switchTab('bank')">考点背诵</button>
+          <button type="button" class="desktop-nav-btn" data-tab="quiz" onclick="switchTab('quiz')">全题型刷题</button>
+          <button type="button" class="desktop-nav-btn" data-tab="calc" onclick="switchTab('calc')">计算母题</button>
+          <button type="button" class="desktop-nav-btn" data-tab="diagrams" onclick="switchTab('diagrams')">10大图解</button>
+          <button type="button" class="desktop-nav-btn" data-tab="flashcard" onclick="switchTab('flashcard')">莱特纳闪卡</button>
+        </nav>
         <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <button type="button" class="pill-btn active-teal desktop-only compact-toggle-btn" onclick="toggleCompactMode()" title="切换极简/全文">极简</button>
+          <button type="button" class="pill-btn desktop-only" style="border-color:var(--terra);color:var(--terra);" onclick="openMnemonicModal('mnemonic')">口诀·防串词</button>
           <button id="themeToggleBtn" type="button" class="pill-btn" onclick="toggleTheme()" style="padding:0 9px;" aria-label="切换日夜模式">夜</button>
-          <button id="searchToggleBtn" type="button" class="pill-btn" onclick="toggleSearchBar()" style="padding:0 9px;" aria-label="搜索">搜</button>
+          <button id="searchToggleBtn" type="button" class="pill-btn mobile-only" onclick="toggleSearchBar()" style="padding:0 9px;" aria-label="搜索">搜</button>
           <button id="maskToggleBtn" type="button" class="pill-btn" onclick="toggleMaskMode()">遮词</button>
         </div>
       </div>
@@ -786,16 +942,18 @@
 
       <!-- TAB 1: 37 ZERO-DUPLICATION KNOWLEDGE UNITS (COGNITIVE SCAFFOLDING) -->
       <section id="tab-bank" class="stack-col">
-        <div class="intuition-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:9px 11px;">
-          <span style="color:var(--muted);line-height:1.45;">已按<strong style="color:var(--fg);">认知心理学</strong>分级轻背：默认先记一句话核心，想看展开再点开。</span>
-          <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
-            <button id="compactToggleBtn" type="button" class="pill-btn active-teal" style="min-height:30px;padding:0 10px;" onclick="toggleCompactMode()">极简</button>
-            <button type="button" class="pill-btn" style="min-height:30px;padding:0 9px;border-color:var(--terra);color:var(--terra);" onclick="openMnemonicModal('mnemonic')">口诀·防串词</button>
+        <div class="bank-toolbar">
+          <div class="intuition-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:9px 11px;">
+            <span style="color:var(--muted);line-height:1.45;">已按<strong style="color:var(--fg);">认知心理学</strong>分级轻背：默认先记一句话核心，想看展开再点开。<span class="desktop-only">按 <span class="kbd">/</span> 直达搜索。</span></span>
+            <div class="mobile-only" style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+              <button type="button" class="pill-btn active-teal compact-toggle-btn" style="min-height:30px;padding:0 10px;" onclick="toggleCompactMode()">极简</button>
+              <button type="button" class="pill-btn" style="min-height:30px;padding:0 9px;border-color:var(--terra);color:var(--terra);" onclick="openMnemonicModal('mnemonic')">口诀·防串词</button>
+            </div>
           </div>
-        </div>
 
-        <div id="searchWrap" class="hidden">
-          <input id="searchInput" type="search" class="search-box" oninput="handleSearch(this.value)" placeholder="搜页码、编号或关键词，如 石英、P179…" />
+          <div id="searchWrap" class="hidden">
+            <input id="searchInput" type="search" class="search-box" oninput="handleSearch(this.value)" placeholder="搜页码、编号或关键词，如 石英、P179…" />
+          </div>
         </div>
 
         <div id="maskTipBar" class="hidden intuition-box" style="border-color:var(--teal);display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -875,34 +1033,36 @@
             <h2 style="margin:0;font-size:15px;font-weight:800;">万能三步模板（P105）</h2>
             <span class="tag tag-brick">必会套路</span>
           </div>
-          <div class="intuition-box">
-            <strong style="color:var(--teal);">类型 A（2-4、2-5 化学式配料）：</strong><br/>
-            ① 算目标物与各原料相对分子质量 <strong>M</strong><br/>
-            ② 算目标摩尔数 <strong>n = m(总) ÷ M(目标)</strong><br/>
-            ③ 按元素守恒：<strong>m(原料) = n × (目标元素数 ÷ 原料元素数) × M(原料)</strong>
-          </div>
-          <div class="intuition-box">
-            <strong style="color:var(--amber);">类型 B（2-6 化学组成 → 实验式）：</strong><br/>
-            ① <strong>先撇掉灼减</strong>，各氧化物质量分数 ÷ 自身摩尔质量得摩尔份数<br/>
-            ② 找基准值归一（坯料实验式按 <strong>Al₂O₃ + Fe₂O₃ = 1</strong>；若指定 Al₂O₃ = 1 则改除 Al₂O₃）<br/>
-            ③ 按 <strong>碱性(RO+R₂O) · 中性(R₂O₃) · 酸性(RO₂)</strong> 排序书写
+          <div class="calc-templates-grid">
+            <div class="intuition-box">
+              <strong style="color:var(--teal);">类型 A（2-4、2-5 化学式配料）：</strong><br/>
+              ① 算目标物与各原料相对分子质量 <strong>M</strong><br/>
+              ② 算目标摩尔数 <strong>n = m(总) ÷ M(目标)</strong><br/>
+              ③ 按元素守恒：<strong>m(原料) = n × (目标元素数 ÷ 原料元素数) × M(原料)</strong>
+            </div>
+            <div class="intuition-box">
+              <strong style="color:var(--amber);">类型 B（2-6 化学组成 → 实验式）：</strong><br/>
+              ① <strong>先撇掉灼减</strong>，各氧化物质量分数 ÷ 自身摩尔质量得摩尔份数<br/>
+              ② 找基准值归一（坯料实验式按 <strong>Al₂O₃ + Fe₂O₃ = 1</strong>；若指定 Al₂O₃ = 1 则改除 Al₂O₃）<br/>
+              ③ 按 <strong>碱性(RO+R₂O) · 中性(R₂O₃) · 酸性(RO₂)</strong> 排序书写
+            </div>
           </div>
           <div class="intuition-box" style="font-size:12px;color:var(--muted);">
             考场提醒：按卷面给定原子量计算；若 2-5 题干给出六水 <strong>Zn(NO₃)₂·6H₂O</strong>，M 需加 108 变为 <strong>297.40</strong>。
           </div>
         </div>
-        <div id="calcContainer" class="stack-col"></div>
+        <div id="calcContainer" class="calc-grid"></div>
       </section>
 
       <!-- TAB 3: 10 CLEAN VISUAL DIAGRAMS -->
       <section id="tab-diagrams" class="stack-col hidden">
         <div class="h-scroll no-scrollbar" id="diagJumpStrip"></div>
         <div class="intuition-box" style="font-size:12px;color:var(--muted);">「画归画，字归字」高对比插画，点击任意图可全屏放大；图 2、图 6、图 9 支持点击互动切换。</div>
-        <div id="diagramsGallery" class="stack-col"></div>
+        <div id="diagramsGallery" class="diagrams-grid"></div>
       </section>
 
       <!-- TAB 4: SWIPEABLE FLASHCARDS (40 UNIFIED UNITS + LEITNER SPACING) -->
-      <section id="tab-flashcard" class="stack-col hidden">
+      <section id="tab-flashcard" class="stack-col flashcard-wrap hidden">
         <div class="row-between" style="gap:6px;">
           <div class="h-scroll no-scrollbar" style="flex:1;min-width:0;">
             <button type="button" class="pill-btn fc-chip" data-fc="all" onclick="setFlashcardFilter('all')">全部40</button>
@@ -947,6 +1107,14 @@
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <button type="button" class="thumb-btn" style="min-height:38px;font-size:12px;color:var(--muted);" onclick="moveFlashcard(-1)">← 上一张</button>
           <button type="button" class="thumb-btn" style="min-height:38px;font-size:12px;color:var(--muted);" onclick="moveFlashcard(1)">下一张 →</button>
+        </div>
+        <div class="kbd-bar desktop-only">
+          <span><span class="kbd">空格</span>翻面</span>
+          <span><span class="kbd">H</span>画面提示</span>
+          <span><span class="kbd">1</span>忘掉(3张后)</span>
+          <span><span class="kbd">2</span>模糊(放队尾)</span>
+          <span><span class="kbd">3</span>稳了</span>
+          <span><span class="kbd">←</span><span class="kbd">→</span>切题</span>
         </div>
       </section>
     </main>
@@ -997,7 +1165,7 @@
         <button id="modalTabMnemonic" type="button" class="seg-btn on-teal" onclick="switchMnemonicTab('mnemonic')">考前 8 条总口诀</button>
         <button id="modalTabContrast" type="button" class="seg-btn" onclick="switchMnemonicTab('contrast')">8 组防串词对照</button>
       </div>
-      <div id="mnemonicTabBody" class="stack-col" style="gap:8px;font-size:13px;line-height:1.58;">
+      <div id="mnemonicTabBody" class="modal-grid-2" style="font-size:13px;line-height:1.58;">
         <div class="note-box"><span class="note-label" style="color:var(--teal);">1. 黏土性能与成分</span><span>可结耐烧吸；硅铝水 + 钾钠（碱金属）+ 钙镁（碱土）+ 铁钛（着色）。</span></div>
         <div class="note-box"><span class="note-label" style="color:var(--teal);">2. 可塑性调节</span><span>粒小、交大、液黏大；增塑 4 剂＝糊胶铝纤（糊精、胶体SiO₂、Al(OH)₃、羧甲基纤维素）；降塑 4 料＝石熟瓷瘠（石英、熟料、瓷粉、瘠性黏土）。</span></div>
         <div class="note-box"><span class="note-label" style="color:var(--teal);">3. 离子交换与触变</span><span>阳氢大锂小，阴羟大硫小；过小软塌难脱修，过大堵管也变形。</span></div>
@@ -1007,8 +1175,8 @@
         <div class="note-box"><span class="note-label" style="color:var(--teal);">7. 快速烧成自身 4 条</span><span>两缩一膨小（干燥收缩、烧成收缩、热膨胀系数），导热性能好，含晶变成分少。</span></div>
         <div class="note-box"><span class="note-label" style="color:var(--terra);">8. 压轴论述两大题</span><span>固废＝一理、四用、一控、四益；流程＝原→料→成→干→釉→烧→冷（两除铁、三料三型、干提强、烧玻化、冷检加）。</span></div>
       </div>
-      <div id="contrastTabBody" class="stack-col hidden" style="gap:8px;">
-        <div style="font-size:12px;color:var(--muted);">教育心理学「抑制前摄/倒摄干扰」：把最易串词的成对概念并排锚定，只记正确对应关系。</div>
+      <div id="contrastTabBody" class="modal-grid-2 hidden">
+        <div style="grid-column:1 / -1;font-size:12px;color:var(--muted);">教育心理学「抑制前摄/倒摄干扰」：把最易串词的成对概念并排锚定，只记正确对应关系。</div>
         <div class="contrast-card">
           <span class="note-label" style="color:var(--teal);">1. 两个温度范围（看清上限）</span>
           <div class="contrast-pair">
@@ -1502,10 +1670,10 @@
       if (!w.classList.contains('hidden')) document.getElementById('searchInput').focus();
     }
     function syncCompactBtn() {
-      const btn = document.getElementById('compactToggleBtn');
-      if (!btn) return;
-      btn.textContent = compactMode ? '极简' : '全文';
-      btn.classList.toggle('active-teal', compactMode);
+      document.querySelectorAll('.compact-toggle-btn').forEach(btn => {
+        btn.textContent = compactMode ? '极简' : '全文';
+        btn.classList.toggle('active-teal', compactMode);
+      });
     }
     function toggleCompactMode() {
       compactMode = !compactMode;
@@ -1534,8 +1702,10 @@
     function switchTab(tab, jumpId) {
       activeTab = tab;
       ['bank','quiz','calc','diagrams','flashcard'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab));
+      document.querySelectorAll('.desktop-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      document.getElementById('searchToggleBtn').classList.toggle('hidden', tab !== 'bank');
+      const sb = document.getElementById('searchToggleBtn');
+      if (sb) sb.classList.toggle('hidden', tab !== 'bank');
       if (tab === 'bank') renderBank();
       if (tab === 'quiz') renderQuiz();
       if (tab === 'calc') renderCalc();
@@ -1697,7 +1867,7 @@
               <div class="mini-rail"><div class="mini-fill" style="width:${pct}%"></div></div>
             </div>
             ${calcJump}
-            ${items.map(renderCard).join('')}
+            <div class="cards-grid">${items.map(renderCard).join('')}</div>
           </div>`);
         }
         el.innerHTML = blocks.join('');
@@ -1711,12 +1881,12 @@
               <span style="font-size:15px;font-weight:800;">${ch.short}｜${ch.title}</span>
               <span class="tag tag-teal">${items.filter(x=>mastered.has(x.id)).length}/${items.length}</span>
             </div>
-            ${items.map(renderCard).join('')}
+            <div class="cards-grid">${items.map(renderCard).join('')}</div>
           </div>`);
         }
         el.innerHTML = blocks.join('');
       } else {
-        el.innerHTML = list.map(renderCard).join('');
+        el.innerHTML = `<div class="cards-grid">${list.map(renderCard).join('')}</div>`;
       }
     }
 
@@ -2623,7 +2793,7 @@
           </div>
         </article>
 
-        <article class="card ${d3?'card-mastered':''} stack-col" style="gap:10px;">
+        <article class="card ${d3?'card-mastered':''} stack-col calc-span-full" style="gap:10px;">
           <div class="row-between" style="align-items:flex-start;">
             <div>
               <div style="display:flex;gap:5px;margin-bottom:4px;"><span class="tag tag-amber">母题 2-6</span><span class="tag tag-brick">先撇灼减 4.90%</span></div>
@@ -3105,6 +3275,47 @@
     updateProgress();
     renderPrimaryFilterStrip();
     switchTab('bank');
+
+    // Desktop keyboard shortcuts (active on wide viewports / keyboards)
+    document.addEventListener('keydown', e => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      const inInput = tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+      if (e.key === 'Escape') {
+        closeZoom();
+        closeMnemonicModal();
+        if (inInput && e.target.blur) e.target.blur();
+        return;
+      }
+      if (inInput) return;
+      if (e.key === '/') {
+        e.preventDefault();
+        if (activeTab !== 'bank') switchTab('bank');
+        const sw = document.getElementById('searchWrap');
+        if (sw) sw.classList.remove('hidden');
+        const si = document.getElementById('searchInput');
+        if (si) si.focus();
+        return;
+      }
+      const zoomOpen = !document.getElementById('zoomModal').classList.contains('hidden');
+      const mnOpen = !document.getElementById('mnemonicModal').classList.contains('hidden');
+      if (activeTab !== 'flashcard' || zoomOpen || mnOpen) return;
+      if (e.code === 'Space' || e.key === 'Enter') {
+        e.preventDefault();
+        flipFlashcard();
+      } else if (e.key === 'ArrowLeft') {
+        moveFlashcard(-1);
+      } else if (e.key === 'ArrowRight') {
+        moveFlashcard(1);
+      } else if (e.key === 'h' || e.key === 'H') {
+        revealFcHint();
+      } else if (e.key === '1') {
+        markFlashcardLeitner('again');
+      } else if (e.key === '2') {
+        markFlashcardLeitner('hard');
+      } else if (e.key === '3') {
+        markFlashcardLeitner('good');
+      }
+    });
 
     // PWA offline cache & Android install prompt
     if ('serviceWorker' in navigator) {
