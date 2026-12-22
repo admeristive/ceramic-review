@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ceramic-review-pwa-v6';
+const CACHE_NAME = 'ceramic-review-pwa-v7';
 const ASSETS = [
   './',
   './index.html',

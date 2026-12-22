@@ -731,6 +731,25 @@
       flex-direction: column;
       gap: 12px;
     }
+    .mini-exam-banner {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber);
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--fg);
+    }
+    .quiz-card-wrong {
+      border-left: 4px solid var(--brick);
+    }
+    .quiz-card-consolidating {
+      border-left: 4px solid var(--amber);
+    }
   </style>
 </head>
 <body>
@@ -805,28 +824,41 @@
         <div id="bankContainer" class="stack-col"></div>
       </section>
 
-      <!-- TAB: FULL QUESTION BANK BY EXAM TYPE (90 QUESTIONS) -->
+      <!-- TAB: FULL QUESTION BANK BY EXAM TYPE (160 QUESTIONS + SCIENCE ENGINE) -->
       <section id="tab-quiz" class="stack-col hidden">
         <div class="card stack-col" style="gap:10px;padding:12px 13px;">
           <div class="row-between" style="flex-wrap:wrap;gap:6px;">
             <div>
-              <div style="font-size:15px;font-weight:800;">全题型题库（按考卷 6 大题型）</div>
-              <div id="quizSummaryText" style="font-size:12px;color:var(--muted);">已刷 0 / 90 · 错题 0</div>
+              <div style="font-size:15px;font-weight:800;">全题型题库（160 题 · 科学刷题）</div>
+              <div id="quizSummaryText" style="font-size:12px;color:var(--muted);">已稳 0 / 160 · 待巩固错题 0</div>
             </div>
-            <span class="tag tag-teal">允许跨题型重复强化</span>
+            <button type="button" class="pill-btn" style="border-color:var(--amber);background:var(--amber-soft);color:var(--amber);font-weight:700;" onclick="startMiniExam()">25题模拟小卷</button>
           </div>
           <div class="seg-group">
             <button id="quizModeTestBtn" type="button" class="seg-btn on-teal" onclick="setQuizStudyMode('test')">做题自测</button>
             <button id="quizModeStudyBtn" type="button" class="seg-btn" onclick="setQuizStudyMode('study')">背答案模式</button>
           </div>
+          <div id="miniExamBanner" class="mini-exam-banner hidden">
+            <span id="miniExamText" style="font-weight:700;">模拟小卷（25题：10选+6填+3名+4简+1算+1论）</span>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button type="button" class="pill-btn" style="min-height:28px;padding:0 9px;border-color:var(--amber);color:var(--amber);" onclick="startMiniExam()">换一套新卷</button>
+              <button type="button" class="pill-btn" style="min-height:28px;padding:0 9px;" onclick="exitMiniExam()">返回全题库</button>
+            </div>
+          </div>
           <div id="quizTypeStrip" class="h-scroll no-scrollbar"></div>
+          <div class="seg-group-3">
+            <button id="quizOrdSeqBtn" type="button" class="seg-btn on-teal" onclick="setQuizOrderMode('seq')">按顺序·建框架</button>
+            <button id="quizOrdShufBtn" type="button" class="seg-btn" onclick="setQuizOrderMode('shuffle')">乱序·防串词</button>
+            <button id="quizOrdWrongBtn" type="button" class="seg-btn" onclick="setQuizOrderMode('wrongFirst')">错题优先</button>
+          </div>
           <div class="quiz-meta-row">
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <button type="button" class="pill-btn quiz-st-chip" data-qs="all" style="min-height:30px;padding:0 10px;" onclick="setQuizStatusFilter('all')">全部</button>
-              <button type="button" class="pill-btn quiz-st-chip" data-qs="todo" style="min-height:30px;padding:0 10px;" onclick="setQuizStatusFilter('todo')">仅未做</button>
-              <button type="button" class="pill-btn quiz-st-chip" data-qs="wrong" style="min-height:30px;padding:0 10px;" onclick="setQuizStatusFilter('wrong')">错题本 <span id="quizWrongCount">0</span></button>
+              <button type="button" class="pill-btn quiz-st-chip" data-qs="todo" style="min-height:30px;padding:0 10px;" onclick="setQuizStatusFilter('todo')">仅未稳</button>
+              <button type="button" class="pill-btn quiz-st-chip" data-qs="wrong" style="min-height:30px;padding:0 10px;" onclick="setQuizStatusFilter('wrong')">错题巩固 <span id="quizWrongCount">0</span></button>
             </div>
-            <div style="display:flex;gap:10px;align-items:center;">
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="link-btn" style="color:var(--terra);" onclick="retryWrongQuestions()">重练错题</button>
               <button type="button" class="link-btn" style="color:var(--teal);" onclick="expandAllQuiz(true)">全展开</button>
               <button type="button" class="link-btn" style="color:var(--muted);" onclick="expandAllQuiz(false)">全收起</button>
               <button type="button" class="link-btn" style="color:var(--brick);" onclick="resetQuizProgress()">清空记录</button>
@@ -1787,6 +1819,133 @@
       { id:'C28', type:'choice', page:'P189', level:'must', q:'与固相烧结相比，液相烧结最显著的两个优势是？',
         opts:['提高烧结温度、降低坯体密度','降低烧结温度、提高坯体密度','消除所有玻璃相、抑制液相传质','扩大团聚体间隙、减缓收缩'], ans:1,
         exp:'液相烧结有液相生成参与反应，可显著降低烧结温度并提高坯体密度。' },
+      // === 新增选择题 42 道 (C29-C70) ===
+      { id:'C29', type:'choice', page:'P8', level:'must', q:'黏土作为陶瓷主要原料，其最核心的两大工艺性能是？',
+        opts:['高透光性与低熔点','可塑性与结合性','高硬度与强耐磨性','导电性与磁导率'], ans:1,
+        exp:'黏土具有层状晶体结构，最核心的工艺性能是良好的可塑性与结合性。' },
+      { id:'C30', type:'choice', page:'P9', level:'must', q:'黏土化学组成中，下列哪组属于碱土金属氧化物？',
+        opts:['K₂O、Na₂O','Fe₂O₃、TiO₂','CaO、MgO','SiO₂、Al₂O₃'], ans:2,
+        exp:'CaO、MgO 属于碱土金属氧化物；K₂O、Na₂O 属于碱金属氧化物；Fe₂O₃、TiO₂ 为着色氧化物。' },
+      { id:'C31', type:'choice', page:'P9', level:'must', q:'【反向排除】下列哪种物质不属于黏土的常见化学组成成分？',
+        opts:['SiO₂ 与 Al₂O₃','K₂O 与 Na₂O','Fe₂O₃ 与 TiO₂','H₂O₂（过氧化氢）'], ans:3,
+        exp:'黏土化学组成包括 SiO₂、Al₂O₃、结晶水 H₂O，以及 K₂O、Na₂O、CaO、MgO、Fe₂O₃、TiO₂，不含过氧化氢。' },
+      { id:'C32', type:'choice', page:'P17', level:'must', q:'黏土制陶瓷成型基础“可塑性”的大小主要取决于？',
+        opts:['仅仅取决于固相颗粒的密度','仅仅取决于烧成最高温度','固相和液相的性质和数量','坯体干燥时的风速大小'], ans:2,
+        exp:'可塑性大小取决于固相和液相的性质和数量（别漏“数量”）。' },
+      { id:'C33', type:'choice', page:'P136', level:'must', q:'评价泥料成型性能的“可塑性指标”，通常近似表示为？',
+        opts:['σ_y ÷ ε_p','σ_y × ε_p','σ_y + ε_p','ε_p ÷ σ_y'], ans:1,
+        exp:'可塑性指标一般近似用屈服强度与塑性应变的乘积 σ_y × ε_p 表示。' },
+      { id:'C34', type:'choice', page:'P17', level:'must', q:'下列关于二氧化硅形态与可塑性调节作用的说法，正确的是？',
+        opts:['普通石英粉提高可塑性，胶体 SiO₂ 降低可塑性','胶体 SiO₂ 可作塑化剂提高可塑性，普通石英降低可塑性','两者都显著提高可塑性','两者都仅作高温着色剂'], ans:1,
+        exp:'胶体 SiO₂ 属于增塑剂（糊胶铝纤）；普通石英粉属于瘠性料（石熟瓷瘠），降低可塑性。' },
+      { id:'C35', type:'choice', page:'P18', level:'must', q:'关于黏土离子交换性发生的部位与影响，下列说法正确的是？',
+        opts:['深入铝硅酸盐晶格内部并破坏晶体','仅发生于颗粒表面，不影响铝硅酸盐晶体本身','仅在 1200℃ 高温熔融阶段发生','只能吸附同电荷的阴离子'], ans:1,
+        exp:'离子交换仅发生于颗粒表面部分，吸附异号离子补偿电价，不影响晶体本身。' },
+      { id:'C36', type:'choice', page:'P19', level:'key', q:'黏土吸附的阳离子中（除极值 H⁺、Li⁺ 外），一般规律是？',
+        opts:['价态越高，交换能力越强','价态越低，交换能力越强','与离子价态完全无关','只有一价阳离子能参与交换'], ans:0,
+        exp:'阳离子交换能力 H⁺ 最大、Li⁺ 最小，其余一般价态越高，交换能力越强。' },
+      { id:'C37', type:'choice', page:'P20', level:'must', q:'黏土泥浆触变性在静置复原变稠的过程中，其显著特征是？',
+        opts:['水分大量蒸发后不可逆固化','水分不变，黏度重新升高变稠，且可反复出现','必须升高温度才能复原','仅在干压粉料中出现'], ans:1,
+        exp:'触变性的核心特征：振/搅变稀，静置且“水分不变”时变稠固化，且可反复出现。' },
+      { id:'C38', type:'choice', page:'P20', level:'must', q:'生产中若泥料触变性过小，会直接导致什么后果？',
+        opts:['泥浆无法通过管道输送','成型后生坯强度不够，影响成型、脱模与修坯','坯体在窑内发生还原反应','釉面热膨胀系数急剧下降'], ans:1,
+        exp:'口诀“过小软塌难脱修，过大堵管也变形”。触变性过小→生坯强度不够，影响成型、脱模与修坯。' },
+      { id:'C39', type:'choice', page:'P20', level:'must', q:'生产中若泥浆触变性过大，最容易带来哪种问题？',
+        opts:['生坯无法脱模','泥浆管道输送不便且生坯易变形','烧成后白度显著降低','干燥时化学结合水大量流失'], ans:1,
+        exp:'触变性过大→泥浆流动性差、管道输送不便，且生坯易变形，须控制在合适范围。' },
+      { id:'C40', type:'choice', page:'P29/P52', level:'must', q:'关于石英及大块石英岩原料的工艺特征，说法正确的是？',
+        opts:['石英在生坯中增加干燥收缩','高温下石英能改善瓷坯透光度和白度；大块石英岩质地坚硬粉碎困难','滑石具有层状结构，无需预烧','石英在陶瓷中主要起助熔剂作用'], ans:1,
+        exp:'石英烧前作骨架缩干防变形，高温改善白度和透光度，在釉中降膨胀；大块石英岩质地坚硬粉碎困难。' },
+      { id:'C41', type:'choice', page:'P32', level:'key', q:'长石在陶瓷生坯及高温烧成阶段的综合作用，下列说法正确的是？',
+        opts:['仅在高温下起作用，不影响干燥','高温助熔并填隙致密增加透明度，生坯中也能缩短干燥时间、减少干缩变形','提高坯体可塑性并降低透明度','破坏片状结构并增强坯体触变性'], ans:1,
+        exp:'长石既是高温助熔填隙增透剂，在生坯中也像瘠性料一样能缩短干燥时间、减少干燥收缩变形。' },
+      { id:'C42', type:'choice', page:'P58', level:'must', q:'球磨机对物料实现粉碎主要依靠哪两种作用？',
+        opts:['剪切作用与溶解作用','研磨作用与冲击作用','挥发作用与凝聚作用','压滤作用与真空作用'], ans:1,
+        exp:'球磨机两大粉碎作用是研磨作用（研磨体间及与筒壁）和冲击作用（研磨体下落）。' },
+      { id:'C43', type:'choice', page:'P58', level:'must', q:'关于球磨机转速与效率的关系，下列说法正确的是？',
+        opts:['转速越高粉碎效率一定越高','转速越慢装料量越小','转速须适当（与内径有关），未必越大越好','转速只影响釉面光泽'], ans:2,
+        exp:'球磨机转速须适当（与筒体内径有关），未必越大越好。' },
+      { id:'C44', type:'choice', page:'P58', level:'key', q:'在球磨工艺中，增大研磨体的密度可以带来什么效果？',
+        opts:['减弱冲击力并降低效率','加强冲击作用、提高装料量与研磨效率','使湿法球磨变成干法球磨','增加浆料气泡含量'], ans:1,
+        exp:'增大研磨体密度 → 加强冲击作用、提高装料量与研磨效率。' },
+      { id:'C45', type:'choice', page:'P58', level:'key', q:'球磨机中，哪种形状的研磨体主要体现出更强的“研磨作用”？',
+        opts:['圆柱状或扁平状','正圆球状','空心管状','细长棒状'], ans:0,
+        exp:'圆球状冲击力强；圆柱状/扁平状研磨作用强。' },
+      { id:'C46', type:'choice', page:'P59', level:'supp', q:'关于湿法球磨与常规料球比的说法，正确的是？',
+        opts:['湿法粉尘大、出料不能用管道输送','常规料球比为 1:(1.5~2.0)，难磨或细度要求高时提至 1:(4~8)','磨球越多越能提高物料装料量','常规料球比为 1:(10~12)'], ans:1,
+        exp:'湿法球磨颗粒细、产量大、粉尘小，出料可用管道输送；常规料球比 1:(1.5~2.0)，难磨提至 1:(4~8)；磨球过多会占有效空间降装料量。' },
+      { id:'C47', type:'choice', page:'P59', level:'supp', q:'湿法球磨时，如果加水量控制不当，会分别出现什么现象？',
+        opts:['水过少易打滑，水过多易粘团','水过少浆料粘团降低效果，水过多磨球与粉料易打滑','加水量只影响烧成温度','软质料应少加水，硬质料应多加水'], ans:1,
+        exp:'口诀“水少粘成团，水多全打滑；软料多加水，硬料少加水”。' },
+      { id:'C48', type:'choice', page:'P59', level:'supp', q:'下列原料在湿法球磨时，属于“吸水性强、应多加水”的软质料是？',
+        opts:['石英与方解石','长石与燧石','黏土与 TiO₂','大块石英岩'], ans:2,
+        exp:'软质料（黏土、TiO₂）多加水；硬质料（长石、石英、方解石）少加水。' },
+      { id:'C49', type:'choice', page:'P60', level:'must', q:'球磨时“一次加料”比“二次加料”效率低、耗能大的主要原因是？',
+        opts:['一次加料无法加入硬质原料','软质黏土先被磨细后会包裹缓冲硬质原料，影响粉碎效果','一次加料会产生大量气体','二次加料不需要用水'], ans:1,
+        exp:'二次加料先磨硬质或难磨原料，再加黏土原料，避免软料包裹缓冲硬质料干扰粉碎。' },
+      { id:'C50', type:'choice', page:'P102', level:'must', q:'在坯料陈腐的 4 条机理中，有机物发酵会生成什么物质以进一步提高可塑性？',
+        opts:['偏硅酸镁','腐殖酸类物质','硫酸钙','过氧化氢'], ans:1,
+        exp:'陈腐口诀“毛匀水、电解水、发酵酸、氧化气”：有机物发酵生成腐殖酸类物质，进一步提高可塑性。' },
+      { id:'C51', type:'choice', page:'P102', level:'must', q:'坯料陈腐过程中，哪种作用能直接使水分分布更均匀？',
+        opts:['高温熔融作用','毛细管作用','蒸发-凝聚作用','单面加压作用'], ans:1,
+        exp:'毛细管作用促使水分在坯料内部扩散并分布均匀。' },
+      { id:'C52', type:'choice', page:'P102', level:'must', q:'真空练泥主要用于消除压滤泥饼存在的哪三大缺陷？',
+        opts:['含水过高、石英过多、铁杂质过多','水粒分布不均、存在很多气泡、带定向结构','颗粒太粗、温度太高、烧成过快','釉层太厚、膨胀过大、透明度低'], ans:1,
+        exp:'口诀“匀水粒、排气泡、破定向、防开裂”：消除水粒不均、气泡和定向结构，改善成型性能。' },
+      { id:'C53', type:'choice', page:'P144~145', level:'must', q:'【反向辨析】下列哪项情况会导致陶瓷泥浆流动性变差？',
+        opts:['适当加热升温','颗粒变细、形状更不规则或水化膜变厚','加入适量碳酸钠（Na₂CO₃）','加入适量偏硅酸钠（Na₂SiO₃）'], ans:1,
+        exp:'细、不规则、水化膜厚（结合水多自由水少）都会降低泥浆流动性；升温及加两钠能改善流动性。' },
+      { id:'C54', type:'choice', page:'P145', level:'must', q:'工业泥浆制备中，尤其不能选用含钙盐（如 Ca(OH)₂）作电解质的主要原因是？',
+        opts:['挥发性太强','易生成沉淀使泥浆流动性变差','会提高烧成温度至 2000℃','会破坏硅氧四面体'], ans:1,
+        exp:'常用碳酸钠与偏硅酸钠，一般不用 NaOH，尤其不能用含钙盐（易沉淀使流动性变差）。' },
+      { id:'C55', type:'choice', page:'P146', level:'must', q:'脱模时坯体具有足够硬度或湿强度、不致变形的能力称为？',
+        opts:['触变性','挺实能力','膨胀性','烧结性'], ans:1,
+        exp:'挺实能力三要素：脱模时、足够的硬度或湿强度、不致变形。' },
+      { id:'C56', type:'choice', page:'P152', level:'key', q:'干压成型时，如果粉料含水率偏高，会出现哪种不利后果？',
+        opts:['内摩擦显著增大','干燥收缩增大','成型所需压力大幅升高','粉料流动性完全丧失'], ans:1,
+        exp:'口诀“水高 3 利（摩擦小/流塑好/压低）+ 1 弊（干缩大）”，必须严控含水率波动与分布均匀度。' },
+      { id:'C57', type:'choice', page:'P153', level:'must', q:'干压粉料致密化第 2 阶段（继续加压区）的典型特征是？',
+        opts:['密度急剧增加，强度变化不大','密度增加缓慢，强度直线提高','密度又迅速增大，强度趋于平缓','密度与强度同时下降'], ans:1,
+        exp:'口诀“密度急→缓→快；强度小→直线↑→平”。第 2 阶段密度缓增、强度直线提高。' },
+      { id:'C58', type:'choice', page:'P153~155', level:'must', q:'干压成型中，坯体内部压力分布不均匀的主要原因及最均匀的加压方式分别是？',
+        opts:['温度不均；单面加压','摩擦所致；等静压（四周加压）最均匀，双面优于单面','含水过低；一次高速压实','气泡过多；单面顶压'], ans:1,
+        exp:'摩擦导致压力分布不均；加压原则中双面同时加压优于单面，四周加压（等静压）最均匀。' },
+      { id:'C59', type:'choice', page:'P174', level:'must', q:'干燥过程中，内扩散与外扩散各自的作用力分别是？',
+        opts:['内扩散靠水蒸气分压差；外扩散靠毛细管力','内扩散靠扩散渗透力和毛细管力；外扩散靠表面与介质的水蒸气分压差','两者均只靠热传导','两者均只靠重力和压力'], ans:1,
+        exp:'内扩散作用力＝扩散渗透力 + 毛细管力；外扩散作用力＝坯体表面与周围介质的水蒸气分压差。' },
+      { id:'C60', type:'choice', page:'P179', level:'must', q:'【生产诊断】坯体中增加粗颗粒瘠性料，会对干燥内扩散产生什么影响？',
+        opts:['毛细管径变细，内扩散变慢','毛细管径变粗，阻力减小，内扩散加快','彻底阻止水分外移','使化学结合水在室温排出'], ans:1,
+        exp:'瘠性料多、颗粒粗 → 毛细管径粗 → 阻力小 → 内扩散加快。' },
+      { id:'C61', type:'choice', page:'P179', level:'must', q:'下列哪种干燥条件下能实现“热扩散与湿扩散方向一致”，显著加强内扩散？',
+        opts:['表面温度高于内部温度','内部温度高于表面温度（如电热、微波、远红外干燥）','提高空气相对湿度至 100%','降低坯体温度并停止通风'], ans:1,
+        exp:'内部温度高于表面温度时，热扩散与湿扩散方向一致，加强内扩散（电热、微波、远红外干燥）。' },
+      { id:'C62', type:'choice', page:'P179', level:'must', q:'为了加快干燥的“外扩散”速度，合理的风场与介质条件是？',
+        opts:['空气低温高湿、静止无风','空气高温低湿、加快流速并与坯体逆向移动、加大流量','空气低温高湿、与坯体同速同向','完全密闭无气流交换'], ans:1,
+        exp:'外扩散口诀“高温低湿 / 快风逆流 / 大流量”。' },
+      { id:'C63', type:'choice', page:'P187', level:'must', q:'排塑（排胶）的三大作用不包括下列哪一项？',
+        opts:['排除坯体中的黏合剂，为烧成创造条件','使坯体获得一定的机械强度','避免黏合剂在烧成时的还原作用','将黏土中的滑石转化为偏硅酸镁'], ans:3,
+        exp:'排塑三大作用：排黏合剂、获机械强度、防烧成还原。滑石预烧才是转变为偏硅酸镁。' },
+      { id:'C64', type:'choice', page:'P22', level:'must', q:'关于“烧结温度（完全烧结温度）”的判断指标，下列说法正确的是？',
+        opts:['开口气孔率最高、收缩率最小、致密度最低','开口气孔率降至最低、收缩率最大、致密度最高','完全熔融成低黏度液体','开始排出自由水'], ans:1,
+        exp:'烧结温度记“三极”：开口气孔率最低、收缩率最大、致密度最高。' },
+      { id:'C65', type:'choice', page:'P190', level:'must', q:'从热力学观点看，烧结的根本驱动力来自？',
+        opts:['系统总界面能增大','致密化和晶粒长大共同作用使总界面能降低、系统总能量减小','原料内部水分快速沸腾','坯釉膨胀系数相等'], ans:1,
+        exp:'烧结是系统总能量减小的过程，由致密化与晶粒长大共同作用使总界面能降低。' },
+      { id:'C66', type:'choice', page:'P194', level:'must', q:'烧结后期气孔完全孤立，气孔排除方式与本阶段收缩特征分别是？',
+        opts:['蒸发-凝聚；收缩率最大','晶界扩散或体积扩散；累计总收缩率达 90%~100%，本阶段收缩率比较小','毛细管流动；不发生任何收缩','黏性流动；体积急剧膨胀'], ans:1,
+        exp:'后期孤立气孔仅能通过晶界扩散或体积扩散排除；累计收缩达 90%~100%，故本阶段收缩率比较小。' },
+      { id:'C67', type:'choice', page:'P197/P205', level:'key', q:'关于粉体团聚和冷却过快带来的共同风险，说法正确的是？',
+        opts:['都会提高瓷坯致密度与可靠性','都会引发应力不均并容易导致界面缝隙、裂纹等缺陷','都能消除残余气孔','都会降低坯釉膨胀差'], ans:1,
+        exp:'团聚导致密度不均、烧结速率不同生内应力裂纹大孔；冷却过快使玻璃相塑性→固态及内外散热不均生应力开裂。' },
+      { id:'C68', type:'choice', page:'P205+', level:'must', q:'快速烧成对坯釉料自身提出的 4 项要求是？',
+        opts:['干燥收缩与烧成收缩小、热膨胀系数小、导热性好、含晶型转变成分少','干燥收缩大、热膨胀系数大、导热性差、多含晶变成分','水分高、厚度大、温差大','仅需提高入窑湿度'], ans:0,
+        exp:'口诀“两缩一膨小，导热好，晶变少”；外部窑具要求抗热震性能良好。' },
+      { id:'C69', type:'choice', page:'P107/P115', level:'must', q:'釉层中通常含有较多的 Al₂O₃，且当 α(釉) << α(坯) 压应力过大时会出现什么现象？',
+        opts:['降低釉黏度；单面下凹网裂','增黏防流釉；单面上凸并出现圆圈状裂纹/脱落','变成完全均质单晶；无应力','促进液体渗入坯体；无裂纹'], ans:1,
+        exp:'釉层含较多 Al₂O₃ 可增黏防流釉；α(釉) << α(坯) 压应力过大时单面上凸、圆圈状裂纹/脱落。' },
+      { id:'C70', type:'choice', page:'课堂点名', level:'must', q:'关于陶瓷固废利用与 7 步制备流程的组合表述，正确的是？',
+        opts:['固废直接不处理全量替代；流程只除铁 1 次','固废先分类破碎除铁均化，废玻璃助熔降能耗，严控成分波动；流程两除铁在①原料预处理与②坯料制备','固废开裂原因是水分低；陈腐在冷却阶段','废坯废瓷属于外三废，尾矿属于内三废'], ans:1,
+        exp:'固废口诀“一理四用一控四益”；内三废（废坯/废瓷/抛光废渣），外三废（粉煤灰/尾矿/煤矸石）；两除铁在①②步，陈腐在②步。' },
 
       // === 填空题 24 道 (F01-F24) ===
       { id:'F01', type:'fill', page:'P2', level:'key', q:'按坯体物理性能，陶瓷分为 {{陶器}} 和 {{瓷器}} 两大类。' },
@@ -1813,6 +1972,25 @@
       { id:'F22', type:'fill', page:'P190', level:'must', q:'热力学上，烧结是 {{系统总能量减小}} 的过程；由 {{致密化}} 和 {{晶粒长大}} 共同作用，使 {{总界面能降低}}。' },
       { id:'F23', type:'fill', page:'P194', level:'must', q:'烧结后期气孔完全孤立，仅能通过 {{晶界扩散}} 或 {{体积扩散}} 排除；累计总收缩率达 {{90%~100%}}，因此本阶段收缩率 {{比较小}}。' },
       { id:'F24', type:'fill', page:'课堂点名', level:'must', q:'陶瓷流程中两次除铁在 {{原料预处理}} 与 {{坯料制备}}；固废预处理 4 步是 {{分类、破碎、除铁、均化}}；废玻璃作用是 {{助熔降能耗}}。' },
+      // === 新增填空题 18 道 (F25-F42) ===
+      { id:'F25', type:'fill', page:'P17', level:'must', q:'坯料可塑性规律：固相颗粒越 {{小}}、离子交换能力越 {{强}}、所加液体黏度越 {{大}}，可塑性越 {{好}}。' },
+      { id:'F26', type:'fill', page:'P20', level:'key', q:'黏土的膨胀性是指黏土 {{吸水后体积增大}} 的现象。' },
+      { id:'F27', type:'fill', page:'P20', level:'must', q:'触变性过小导致生坯 {{强度不够}}，影响成型、脱模与修坯；过大导致泥浆 {{管道输送不便}} 且生坯 {{易变形}}。' },
+      { id:'F28', type:'fill', page:'P29', level:'must', q:'石英烧前作 {{瘠性原料}} 调节可塑性，作 {{骨架}} 缩短干时减干缩；高温改善瓷坯 {{透光度和白度}}；釉中减小 {{热膨胀系数}}。' },
+      { id:'F29', type:'fill', page:'P32', level:'must', q:'长石作 {{助熔剂}} 降低 {{熔化温度和烧成温度}}；液相填隙使坯体 {{致密、减少空隙}}，并增加 {{透明度}}。' },
+      { id:'F30', type:'fill', page:'P58', level:'key', q:'球磨机转速须 {{适当}}（与内径有关）；增大研磨体密度可加强 {{冲击作用}}、提高 {{装料量}} 与 {{研磨效率}}。' },
+      { id:'F31', type:'fill', page:'P59', level:'supp', q:'料球比选择规律是 {{密度大取下限、小取上限}}；磨球过多会占有效空间，从而 {{降低物料装料量}}。' },
+      { id:'F32', type:'fill', page:'P102', level:'must', q:'陈腐宏观目的：{{水分和组分更均匀、可塑性提高}}、黏度降低；4 条机理为 {{毛细管作用}}、{{水与电解质作用}}、{{有机物发酵生成腐殖酸类物质}}、{{氧化还原反应产气排出}}。' },
+      { id:'F33', type:'fill', page:'P102', level:'must', q:'真空练泥可消除压滤泥饼的三大问题：{{水粒分布不均}}、{{很多气泡}} 和 {{定向结构}}，防止干烧开裂并改善 {{成型性能}}。' },
+      { id:'F34', type:'fill', page:'P108', level:'key', q:'釉的作用：① 表面平滑有光泽、具良好 {{装饰效果}}；② {{阻止液体和气体渗入}}；③ 提高 {{强度、表面硬度及热稳定性}}。' },
+      { id:'F35', type:'fill', page:'P116', level:'key', q:'坯釉中间层 3 作用：① {{调节膨胀匹配}}；② {{强化坯釉结合}}；③ 使 {{接触面粗糙}} 以增加 {{黏附力}}。' },
+      { id:'F36', type:'fill', page:'P144', level:'must', q:'泥浆流动性规律：颗粒越 {{细}}、越 {{不规则}}、水化膜越 {{厚}}，流动性越差；对泥浆 {{加热（升温）}}，流动性越大。' },
+      { id:'F37', type:'fill', page:'P146/P152', level:'key', q:'挺实能力是指 {{脱模时}} 坯体有足够硬度或湿强度不致变形。干压水分偏高时内摩擦小、流塑好、压低，但 {{干燥收缩增大}}。' },
+      { id:'F38', type:'fill', page:'P154~155', level:'must', q:'干压核心问题是摩擦导致 {{坯体压力分布不均匀}}；加压四原则：{{足够大但忌过大}}、{{双面胜单面（等静压最匀）}}、{{初压小排气}}、{{多次加压}}。' },
+      { id:'F39', type:'fill', page:'P187', level:'must', q:'排塑（排胶）三大作用：{{排除黏合剂}}、使坯体获得 {{机械强度}}、避免黏合剂在烧成时的 {{还原作用}}。' },
+      { id:'F40', type:'fill', page:'P189', level:'must', q:'{{固相烧结}} 是完全在固相情况下致密化；{{液相烧结}} 有液相生成参与反应，可 {{降低烧结温度}}、{{提高坯体密度}}。' },
+      { id:'F41', type:'fill', page:'P192/P197', level:'must', q:'蒸发-凝聚传质特点：坯体 {{不发生收缩}}、{{密度不变}}、需产生 {{足够蒸气压}}；团聚是指颗粒经 {{牢固结合}} 和/或 {{化学反应}} 形成的巨大颗粒。' },
+      { id:'F42', type:'fill', page:'P205+', level:'must', q:'快速烧成坯釉料自身 4 项：{{干燥和烧成收缩均小}}、{{热膨胀系数小}}、{{导热性能好}}、{{含晶型转变成分少}}；窑具须 {{抗热震性}} 良好。' },
 
       // === 名词解释 10 道 (T01-T10) ===
       { id:'T01', type:'term', page:'P18', level:'must', q:'名词解释：离子交换性',
@@ -1907,6 +2085,22 @@
       { id:'S21', type:'short', page:'P144~145', level:'must', q:'简述泥浆流动性的影响规律及常用电解质。',
         ansPoints:['颗粒越{{细}}、越{{不规则}} → 流动性越{{小}}；{{加热（升温）}} → 流动性越{{大}}；水化膜越{{厚}} → 流动性越{{差}}；','常用电解质：{{碳酸钠（Na₂CO₃）}}、{{偏硅酸钠（Na₂SiO₃）}}；','一般不用 NaOH，尤其不能用 {{含钙盐（如 Ca(OH)₂）}}。'],
         mnemonic:'细不规则水膜厚→差；常用两钠，禁含钙盐。' },
+      // === 新增简答题 5 道 (S22-S26) ===
+      { id:'S22', type:'short', page:'P29/P32', level:'must', q:'比较石英与长石在陶瓷生产中的共同点与不同点。',
+        ansPoints:['共同点：① 生坯中均能 {{缩短干燥时间、减少干燥收缩变形}}；② 高温均能改善瓷坯 {{透明度（透光度）}}；','石英独有：① 烧前作 {{瘠性料调节（降低）可塑性}}、作骨架；② 改善瓷坯 {{白度}}；③ 在釉中 {{减小釉的热膨胀系数}}；','长石独有：① 作 {{助熔剂，降低熔化与烧成温度}}；② 熔融液相 {{填隙致密、减少空隙}}。'],
+        mnemonic:'同缩干增透；石调白降釉膨，长助熔填隙密。' },
+      { id:'S23', type:'short', page:'P153', level:'must', q:'简述干压粉料致密化三个阶段中密度与强度的变化规律。',
+        ansPoints:['第 1 阶段（加压初期）：密度 {{急剧增加}}，强度 {{变化不大}}；','第 2 阶段（继续加压）：密度 {{增加缓慢}}，强度 {{直线提高}}；','第 3 阶段（高压区）：密度 {{又迅速增大}}，强度 {{趋于平缓}}（压力过大不能继续提高强度）。'],
+        mnemonic:'密度急→缓→快；强度小→直线↑→平。' },
+      { id:'S24', type:'short', page:'P190/P194', level:'must', q:'简述烧结的热力学驱动力及烧结后期扩散传质的特征。',
+        ansPoints:['热力学驱动力：烧结是 {{系统总能量减小}} 的过程；由 {{致密化}} 和 {{晶粒长大}} 共同作用，使 {{总界面能降低}}；','烧结后期特征：气孔完全孤立，仅能通过 {{晶界扩散}} 或 {{体积扩散}} 排除；晶粒明显长大；累计总收缩率达 {{90%~100%}}，因此 {{本阶段收缩率比较小}}。'],
+        mnemonic:'总能量降、界面能降；后期晶界/体积扩散，累计 90%~100%。' },
+      { id:'S25', type:'short', page:'P8~9', level:'must', q:'简述黏土的晶体结构、核心性能及四类化学组成。',
+        ansPoints:['晶体结构：{{硅氧四面体}} 与 {{铝氧八面体}} 以 {{顶角}} 连接成 {{层状结构}}；','核心性能：良好的 {{可塑性}} 与 {{结合性}}；','四类化学组成：主成分 {{SiO₂、Al₂O₃}}（含结晶水 H₂O）；着色氧化物 {{Fe₂O₃、TiO₂}}；碱金属 {{K₂O、Na₂O}}；碱土金属 {{CaO、MgO}}。'],
+        mnemonic:'硅四铝八顶角连成层；主硅铝水、铁钛着色、钾钠碱、钙镁碱土。' },
+      { id:'S26', type:'short', page:'P189', level:'must', q:'简述固相烧结与液相烧结的区别及液相烧结的优势。',
+        ansPoints:['固相烧结：粉末 {{完全在固相情况}} 下达到致密化的烧结过程；','液相烧结：烧结过程中 {{有液相生成参与反应}}；','液相烧结优势：可 {{降低烧结温度}}、{{提高坯体密度}}。'],
+        mnemonic:'全固相 vs 有液相（降烧温、提密度）。' },
 
       // === 计算题 5 道 (QC01-QC05) ===
       { id:'QC01', type:'calc', page:'P105', level:'must', goCalc:true,
@@ -1929,6 +2123,27 @@
         q:'【母题 2-6 原题】表 2.23 已知坯料化学组成（wt%）：SiO₂ 70.51、Al₂O₃ 19.31、Fe₂O₃ 0.88、CaO 1.17、MgO 0.04、K₂O 2.75、Na₂O 0.44、灼减 4.90%，改写为实验式。',
         ansPoints:['① {{先撇掉灼减 4.90%}}，各 wt% ÷ 摩尔质量得摩尔份数（SiO₂ 1.1736、Al₂O₃ 0.1894、Fe₂O₃ 0.0055、CaO 0.0209、MgO 0.0010、K₂O 0.0292、Na₂O 0.0071）；','② 按默认基准 {{Al₂O₃+Fe₂O₃=0.19490}} 归一：{{(0.107 CaO · 0.005 MgO · 0.150 K₂O · 0.036 Na₂O) · (0.972 Al₂O₃ · 0.028 Fe₂O₃) · 6.022 SiO₂}}；','③ 若题目指定仅 {{Al₂O₃=1}}（改除 0.18939）：{{(0.110 CaO · 0.005 MgO · 0.154 K₂O · 0.037 Na₂O) · (1.000 Al₂O₃ · 0.029 Fe₂O₃) · 6.197 SiO₂}}。'],
         mnemonic:'先撇灼减 → 除摩尔质量 → 归一 → 碱·中·酸排序。' },
+      // === 新增计算题 5 道 (QC06-QC10) ===
+      { id:'QC06', type:'calc', page:'P105', level:'key', goCalc:true,
+        q:'【母题 2-4 换数变式】若改为配制 200 g 的 Mg₂Al₄[Si₅O₁₈]，三种原料 3MgCO₃·Mg(OH)₂·3H₂O、Al(OH)₃、SiO₂ 各需多少克？',
+        ansPoints:['① 目标摩尔数 n = 200 ÷ 584 ≈ {{0.34247 mol}}；','② 碱式碳酸镁 = n×(2÷4)×364 ≈ {{62.33 g}}；','③ Al(OH)₃ = n×4×78 ≈ {{106.85 g}}；SiO₂ = n×5×60 ≈ {{102.74 g}}。'],
+        mnemonic:'碱式碳酸镁系数永远是 2÷4=0.5，去计算页改 200g 即可核对。' },
+      { id:'QC07', type:'calc', page:'P105', level:'key', goCalc:true,
+        q:'【母题 2-5 换数变式】若改为配制 50 g 的 Li₂ZnTi₃O₈，原料 Li₂CO₃、Zn(NO₃)₂、TiO₂ 各需多少克？',
+        ansPoints:['① 目标摩尔数 n = 50 ÷ 350.98 ≈ {{0.14246 mol}}；','② Li₂CO₃ = n×(2÷2)×73.88 ≈ {{10.52 g}}；','③ Zn(NO₃)₂ = n×1×189.40 ≈ {{26.98 g}}；TiO₂ = n×3×79.90 ≈ {{34.15 g}}。'],
+        mnemonic:'Li₂CO₃ 含 2 个 Li，系数 2÷2=1。' },
+      { id:'QC08', type:'calc', page:'P105', level:'key', goCalc:true,
+        q:'【母题 2-5 换数变式】若改为配制 200 g 的 Li₂ZnTi₃O₈，原料 Li₂CO₃、Zn(NO₃)₂、TiO₂ 各需多少克？',
+        ansPoints:['① 目标摩尔数 n = 200 ÷ 350.98 ≈ {{0.56983 mol}}；','② Li₂CO₃ = n×(2÷2)×73.88 ≈ {{42.10 g}}；','③ Zn(NO₃)₂ = n×1×189.40 ≈ {{107.93 g}}；TiO₂ = n×3×79.90 ≈ {{136.59 g}}。'],
+        mnemonic:'200g 是原题 100g 的 2 倍（注意四舍五入末位差 0.01g 属正常）。' },
+      { id:'QC09', type:'calc', page:'P105', level:'must', goCalc:true,
+        q:'【母题 2-6 原理必问】化学组成改写为实验式时为何要先撇掉灼减？坯料实验式的归一基准与书写顺序是什么？',
+        ansPoints:['① 灼减主要为 {{结晶水及挥发分}}，烧成后不留在氧化物实验式中，因此计算第一步必须 {{先撇掉灼减}}；','② 坯料实验式默认按 {{Al₂O₃ + Fe₂O₃ = 1}} 归一（若题干指定只按 Al₂O₃ = 1，则改除 Al₂O₃ 的摩尔份数）；','③ 书写顺序固定为 {{碱性(RO+R₂O) · 中性(R₂O₃) · 酸性(RO₂)}}。'],
+        mnemonic:'撇灼减 → 除 M → 归一 → 碱·中·酸。' },
+      { id:'QC10', type:'calc', page:'P105', level:'key', goCalc:true,
+        q:'【母题 2-4 换原料守恒专练】若将镁源改为无水 MgCO₃（M=84 g/mol，含 1 个 Mg），配制 50 g Mg₂Al₄[Si₅O₁₈] 需 MgCO₃ 多少克？',
+        ansPoints:['① 目标摩尔数 n = 50 ÷ 584 ≈ {{0.08562 mol}}；','② 目标含 2 个 Mg，MgCO₃ 含 1 个 Mg，守恒系数为 {{2 ÷ 1 = 2}}；','③ MgCO₃ 质量 = 0.08562 × 2 × 84 ≈ {{14.38 g}}。'],
+        mnemonic:'牢记通式：m(原料) = n × (目标元素数 ÷ 原料元素数) × M(原料)。' },
 
       // === 论述题 2 道 (EQ01-EQ02) ===
       { id:'EQ01', type:'essay', page:'课堂点名', level:'must',
@@ -1941,18 +2156,34 @@
         mnemonic:'原→料→成→干→釉→烧→冷（两除铁、三料三型）。' }
     ];
 
-    const QUIZ_STORAGE_KEY = 'ceramic_quiz_v6';
-    let quizState = { done: new Set(), wrong: new Set(), picked: {} };
+    const QUIZ_STORAGE_KEY = 'ceramic_quiz_v7';
+    let quizState = { done: new Set(), wrong: new Set(), picked: {}, wrongStreak: {} };
     try {
-      const qs = JSON.parse(localStorage.getItem(QUIZ_STORAGE_KEY) || '{}');
-      if (Array.isArray(qs.done)) quizState.done = new Set(qs.done);
-      if (Array.isArray(qs.wrong)) quizState.wrong = new Set(qs.wrong);
-      if (qs.picked && typeof qs.picked === 'object') quizState.picked = qs.picked;
+      const rawV7 = localStorage.getItem(QUIZ_STORAGE_KEY);
+      if (rawV7) {
+        const qs = JSON.parse(rawV7);
+        if (Array.isArray(qs.done)) quizState.done = new Set(qs.done);
+        if (Array.isArray(qs.wrong)) quizState.wrong = new Set(qs.wrong);
+        if (qs.picked && typeof qs.picked === 'object') quizState.picked = qs.picked;
+        if (qs.wrongStreak && typeof qs.wrongStreak === 'object') quizState.wrongStreak = qs.wrongStreak;
+      } else {
+        // One-time migration from v6
+        const rawV6 = localStorage.getItem('ceramic_quiz_v6');
+        if (rawV6) {
+          const old = JSON.parse(rawV6);
+          if (Array.isArray(old.done)) quizState.done = new Set(old.done);
+          if (Array.isArray(old.wrong)) quizState.wrong = new Set(old.wrong);
+          if (old.picked && typeof old.picked === 'object') quizState.picked = old.picked;
+        }
+      }
     } catch (_) {}
 
     let quizTypeFilter = 'all';
     let quizStatusFilter = 'all';
     let quizStudyMode = 'test'; // 'test' | 'study'
+    let quizOrderMode = 'seq'; // 'seq' | 'shuffle' | 'wrongFirst'
+    let quizShuffleSeed = 1;
+    let miniExamIds = null; // null or array of 25 IDs
     let quizOpenIds = new Set();
     let quizRevealFillIds = new Set();
 
@@ -1961,16 +2192,63 @@
         localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify({
           done: Array.from(quizState.done),
           wrong: Array.from(quizState.wrong),
-          picked: quizState.picked
+          picked: quizState.picked,
+          wrongStreak: quizState.wrongStreak
         }));
       } catch (_) {}
     }
+    function hashOrder(str, seed) {
+      let h = seed * 2654435761 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h = Math.imul(h ^ str.charCodeAt(i), 1597334677) >>> 0;
+      }
+      return h;
+    }
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
     function setQuizTypeFilter(t) { quizTypeFilter = t; renderQuiz(); }
     function setQuizStatusFilter(s) { quizStatusFilter = s; renderQuiz(); }
+    function setQuizOrderMode(m) {
+      if (m === 'shuffle') quizShuffleSeed = Math.floor(Math.random() * 99999) + 1;
+      quizOrderMode = m;
+      renderQuiz();
+    }
     function setQuizStudyMode(m) {
       quizStudyMode = m;
-      document.getElementById('quizModeTestBtn').classList.toggle('on-teal', m === 'test');
-      document.getElementById('quizModeStudyBtn').classList.toggle('on-teal', m === 'study');
+      renderQuiz();
+    }
+    function startMiniExam() {
+      const quotas = [['choice',10], ['fill',6], ['term',3], ['short',4], ['calc',1], ['essay',1]];
+      const pickedIds = [];
+      for (const [tp, n] of quotas) {
+        const pool = QUIZ_BANK.filter(x => x.type === tp);
+        const w = shuffleArr(pool.filter(x => quizState.wrong.has(x.id)));
+        const u = shuffleArr(pool.filter(x => !quizState.wrong.has(x.id) && !quizState.done.has(x.id)));
+        const d = shuffleArr(pool.filter(x => !quizState.wrong.has(x.id) && quizState.done.has(x.id)));
+        const chosen = [...w, ...u, ...d].slice(0, n);
+        chosen.forEach(item => {
+          pickedIds.push(item.id);
+          if (item.type === 'choice') delete quizState.picked[item.id];
+          else if (item.type === 'fill') quizRevealFillIds.delete(item.id);
+          else quizOpenIds.delete(item.id);
+        });
+      }
+      miniExamIds = pickedIds;
+      quizStudyMode = 'test';
+      quizStatusFilter = 'all';
+      quizTypeFilter = 'all';
+      saveQuizState();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function exitMiniExam() {
+      miniExamIds = null;
       renderQuiz();
     }
     function pickChoice(id, idx) {
@@ -1978,14 +2256,75 @@
       if (!item) return;
       quizState.picked[id] = idx;
       if (idx === item.ans) {
-        quizState.done.add(id);
-        quizState.wrong.delete(id);
+        if (quizState.wrong.has(id)) {
+          const s = (quizState.wrongStreak[id] || 0) + 1;
+          if (s >= 2) {
+            quizState.wrong.delete(id);
+            delete quizState.wrongStreak[id];
+            quizState.done.add(id);
+          } else {
+            quizState.wrongStreak[id] = s;
+          }
+        } else {
+          quizState.done.add(id);
+        }
       } else {
         quizState.wrong.add(id);
         quizState.done.delete(id);
+        quizState.wrongStreak[id] = 0;
       }
       saveQuizState();
       renderQuiz();
+    }
+    function retryOneChoice(id) {
+      delete quizState.picked[id];
+      saveQuizState();
+      renderQuiz();
+    }
+    function markQuizWrong(id) {
+      quizState.wrong.add(id);
+      quizState.done.delete(id);
+      quizState.wrongStreak[id] = 0;
+      saveQuizState();
+      renderQuiz();
+    }
+    function markQuizGood(id) {
+      if (quizState.wrong.has(id)) {
+        const s = (quizState.wrongStreak[id] || 0) + 1;
+        if (s >= 2) {
+          quizState.wrong.delete(id);
+          delete quizState.wrongStreak[id];
+          quizState.done.add(id);
+        } else {
+          quizState.wrongStreak[id] = s;
+        }
+      } else if (quizState.done.has(id)) {
+        quizState.done.delete(id);
+      } else {
+        quizState.done.add(id);
+      }
+      saveQuizState();
+      renderQuiz();
+    }
+    function retryWrongQuestions() {
+      if (!quizState.wrong.size) {
+        alert('目前没有待巩固错题，继续保持！');
+        return;
+      }
+      miniExamIds = null;
+      quizState.wrong.forEach(id => {
+        delete quizState.picked[id];
+        quizOpenIds.delete(id);
+        quizRevealFillIds.delete(id);
+      });
+      quizStudyMode = 'test';
+      quizTypeFilter = 'all';
+      quizStatusFilter = 'wrong';
+      quizOrderMode = 'shuffle';
+      quizShuffleSeed = Math.floor(Math.random() * 99999) + 1;
+      saveQuizState();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function toggleFillBlank(ev, el) {
       ev.stopPropagation();
@@ -1999,12 +2338,6 @@
     function toggleQuizOpen(id) {
       if (quizOpenIds.has(id)) quizOpenIds.delete(id);
       else quizOpenIds.add(id);
-      renderQuiz();
-    }
-    function toggleQuizDone(id) {
-      if (quizState.done.has(id)) quizState.done.delete(id);
-      else { quizState.done.add(id); quizState.wrong.delete(id); }
-      saveQuizState();
       renderQuiz();
     }
     function expandAllQuiz(show) {
@@ -2021,7 +2354,8 @@
     }
     function resetQuizProgress() {
       if (!confirm('确认清空全部刷题记录与错题本吗？')) return;
-      quizState = { done: new Set(), wrong: new Set(), picked: {} };
+      quizState = { done: new Set(), wrong: new Set(), picked: {}, wrongStreak: {} };
+      miniExamIds = null;
       quizOpenIds.clear();
       quizRevealFillIds.clear();
       saveQuizState();
@@ -2038,13 +2372,28 @@
     function renderQuiz() {
       document.getElementById('quizModeTestBtn').classList.toggle('on-teal', quizStudyMode === 'test');
       document.getElementById('quizModeStudyBtn').classList.toggle('on-teal', quizStudyMode === 'study');
-      document.getElementById('quizSummaryText').textContent = `已刷 ${quizState.done.size} / ${QUIZ_BANK.length} · 错题 ${quizState.wrong.size}`;
+      document.getElementById('quizOrdSeqBtn').classList.toggle('on-teal', quizOrderMode === 'seq');
+      document.getElementById('quizOrdShufBtn').classList.toggle('on-teal', quizOrderMode === 'shuffle');
+      document.getElementById('quizOrdWrongBtn').classList.toggle('on-teal', quizOrderMode === 'wrongFirst');
+
+      document.getElementById('quizSummaryText').textContent = `已稳 ${quizState.done.size} / ${QUIZ_BANK.length} · 待巩固错题 ${quizState.wrong.size}`;
       document.getElementById('quizWrongCount').textContent = String(quizState.wrong.size);
 
-      document.getElementById('quizTypeStrip').innerHTML = QUIZ_TYPES.map(t => {
-        const cnt = t.id === 'all' ? QUIZ_BANK.length : QUIZ_BANK.filter(x => x.type === t.id).length;
-        return `<button type="button" class="pill-btn ${quizTypeFilter===t.id?'active-teal':''}" onclick="setQuizTypeFilter('${t.id}')">${t.label} ${cnt}</button>`;
-      }).join('');
+      const banner = document.getElementById('miniExamBanner');
+      const typeStrip = document.getElementById('quizTypeStrip');
+      if (miniExamIds) {
+        const doneInMini = miniExamIds.filter(id => quizState.done.has(id)).length;
+        banner.classList.remove('hidden');
+        document.getElementById('miniExamText').textContent = `模拟小卷（25题：10选+6填+3名+4简+1算+1论）· 已稳 ${doneInMini}/${miniExamIds.length}`;
+        typeStrip.classList.add('hidden');
+      } else {
+        banner.classList.add('hidden');
+        typeStrip.classList.remove('hidden');
+        typeStrip.innerHTML = QUIZ_TYPES.map(t => {
+          const cnt = t.id === 'all' ? QUIZ_BANK.length : QUIZ_BANK.filter(x => x.type === t.id).length;
+          return `<button type="button" class="pill-btn ${quizTypeFilter===t.id?'active-teal':''}" onclick="setQuizTypeFilter('${t.id}')">${t.label} ${cnt}</button>`;
+        }).join('');
+      }
 
       document.querySelectorAll('.quiz-st-chip').forEach(b => {
         const s = b.dataset.qs;
@@ -2052,16 +2401,30 @@
         b.classList.toggle('active-teal', s !== 'wrong' && quizStatusFilter === s);
       });
 
-      const list = QUIZ_BANK.filter(x => {
-        if (quizTypeFilter !== 'all' && x.type !== quizTypeFilter) return false;
+      const basePool = miniExamIds
+        ? miniExamIds.map(id => QUIZ_BANK.find(x => x.id === id)).filter(Boolean)
+        : QUIZ_BANK.slice();
+
+      let list = basePool.filter(x => {
+        if (!miniExamIds && quizTypeFilter !== 'all' && x.type !== quizTypeFilter) return false;
         if (quizStatusFilter === 'todo' && quizState.done.has(x.id)) return false;
         if (quizStatusFilter === 'wrong' && !quizState.wrong.has(x.id)) return false;
         return true;
       });
 
+      if (quizOrderMode === 'shuffle') {
+        list.sort((a, b) => hashOrder(a.id, quizShuffleSeed) - hashOrder(b.id, quizShuffleSeed));
+      } else if (quizOrderMode === 'wrongFirst') {
+        list.sort((a, b) => {
+          const aw = quizState.wrong.has(a.id) ? 0 : (quizState.done.has(a.id) ? 2 : 1);
+          const bw = quizState.wrong.has(b.id) ? 0 : (quizState.done.has(b.id) ? 2 : 1);
+          return aw - bw;
+        });
+      }
+
       const container = document.getElementById('quizContainer');
       if (!list.length) {
-        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选下暂无题目</div>`;
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">${quizStatusFilter==='wrong'?'错题本已清空！连续巩固成功，继续保持。':'当前筛选下暂无题目'}</div>`;
         return;
       }
 
@@ -2069,22 +2432,35 @@
       const renderItem = item => {
         const done = quizState.done.has(item.id);
         const isWrong = quizState.wrong.has(item.id);
+        const streak = quizState.wrongStreak[item.id] || 0;
         const lvTag = item.level === 'must' ? '<span class="tag tag-brick">必考</span>' : item.level === 'supp' ? '<span class="tag tag-sky">补·书页</span>' : '';
-        const head = `<div class="row-between" style="align-items:flex-start;">
+        const wrongBadge = isWrong
+          ? (streak >= 1
+            ? '<span class="tag tag-amber">巩固 1/2</span>'
+            : '<span class="tag tag-brick">需连对2次</span>')
+          : '';
+        const cardStateCls = isWrong ? (streak >= 1 ? ' quiz-card-consolidating' : ' quiz-card-wrong') : (done ? ' card-mastered' : '');
+
+        const head = `<div class="row-between" style="align-items:flex-start;flex-wrap:wrap;gap:6px;">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0;">
             <span class="tag ${QUIZ_TYPE_CLS[item.type]}">${QUIZ_TYPE_LABEL[item.type]}</span>
             <span class="tag tag-muted">${item.id}</span>
             ${lvTag}
             <span class="tag tag-muted">${item.page}</span>
+            ${wrongBadge}
           </div>
           ${item.type === 'choice'
-            ? (done ? '<span class="tag tag-sage">答对</span>' : isWrong ? '<span class="tag tag-brick">再练</span>' : '')
-            : `<button type="button" class="pill-btn ${done?'active-sage':''}" style="min-height:30px;padding:0 10px;" onclick="toggleQuizDone('${item.id}')">${done?'已过':'打卡'}</button>`}
+            ? (done ? '<span class="tag tag-sage">已稳</span>' : '')
+            : `<div style="display:flex;gap:4px;flex-shrink:0;">
+                <button type="button" class="pill-btn ${isWrong?'active-brick':''}" style="min-height:28px;padding:0 9px;" onclick="markQuizWrong('${item.id}')">不熟</button>
+                <button type="button" class="pill-btn ${done?'active-sage':''}" style="min-height:28px;padding:0 9px;" onclick="markQuizGood('${item.id}')">${isWrong?(streak>=1?'再稳毕业':'稳1/2'):(done?'已稳':'稳了')}</button>
+              </div>`}
         </div>`;
 
         if (item.type === 'choice') {
           const picked = quizState.picked[item.id];
-          const showResult = quizStudyMode === 'study' || typeof picked === 'number';
+          const hasPicked = typeof picked === 'number';
+          const showResult = quizStudyMode === 'study' || hasPicked;
           const optsHtml = item.opts.map((opt, idx) => {
             let cls = 'quiz-opt';
             if (showResult) {
@@ -2093,17 +2469,17 @@
             }
             return `<button type="button" class="${cls}" onclick="pickChoice('${item.id}',${idx})"><span class="quiz-opt-key">${letters[idx]}</span><span>${opt}</span></button>`;
           }).join('');
-          return `<article class="card ${done?'card-mastered':''} stack-col" style="gap:9px;padding:13px;">
+          return `<article class="card${cardStateCls} stack-col" style="gap:9px;padding:13px;">
             ${head}
             <div style="font-size:14px;font-weight:700;line-height:1.45;">${item.q}</div>
             <div class="stack-col" style="gap:6px;">${optsHtml}</div>
-            ${showResult ? `<div class="quiz-exp-box"><strong style="color:var(--teal);">解析：</strong>${item.exp}</div>` : ''}
+            ${showResult ? `<div class="quiz-exp-box"><div class="row-between" style="align-items:flex-start;gap:8px;"><span><strong style="color:var(--teal);">解析：</strong>${item.exp}</span>${hasPicked?`<button type="button" class="link-btn" style="color:var(--terra);" onclick="retryOneChoice('${item.id}')">重做</button>`:''}</div></div>` : ''}
           </article>`;
         }
 
         if (item.type === 'fill') {
           const showFill = quizStudyMode === 'study' || quizRevealFillIds.has(item.id);
-          return `<article class="card ${done?'card-mastered':''} stack-col" style="gap:9px;padding:13px;">
+          return `<article class="card${cardStateCls} stack-col" style="gap:9px;padding:13px;">
             ${head}
             <div style="font-size:14px;line-height:1.78;">${fmtFillBlanks(item.q, showFill)}</div>
             <div class="row-between" style="padding-top:4px;">
@@ -2115,7 +2491,7 @@
 
         const isOpen = quizStudyMode === 'study' || quizOpenIds.has(item.id);
         const spanCls = (item.type === 'calc' || item.type === 'essay') ? ' quiz-span-full' : '';
-        return `<article class="card ${done?'card-mastered':''}${spanCls} stack-col" style="gap:9px;padding:13px;">
+        return `<article class="card${cardStateCls}${spanCls} stack-col" style="gap:9px;padding:13px;">
           ${head}
           <div style="font-size:14px;font-weight:700;line-height:1.48;">${item.q}</div>
           <div class="row-between" style="gap:8px;flex-wrap:wrap;">
@@ -2131,7 +2507,7 @@
         </article>`;
       };
 
-      if (quizTypeFilter === 'all') {
+      if (!miniExamIds && quizOrderMode === 'seq' && quizTypeFilter === 'all') {
         const blocks = [];
         for (const t of QUIZ_TYPES.slice(1)) {
           const items = list.filter(x => x.type === t.id);
